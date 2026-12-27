@@ -133,6 +133,7 @@ export function App() {
   // Selected Library Item metadata for Left Detail Sidebar
   const [activePreviewId, setActivePreviewId] = useState<string | null>(null);
   const [selectedAlg, setSelectedAlg] = useState<AlgorithmEntry | null>(null);
+  const [activeFormulaMoves, setActiveFormulaMoves] = useState<string | null>(null);
   const [selectedStage, setSelectedStage] = useState<AlgorithmsCatalog['stages'][number] | null>(
     null
   );
@@ -378,13 +379,15 @@ export function App() {
   );
 
   const handleSelectAlgorithm = useCallback(
-    (alg: AlgorithmEntry, autoPlay = false) => {
+    (alg: AlgorithmEntry, autoPlay = false, overrideMoves?: string) => {
+      const movesToPlay = overrideMoves ?? alg.moves;
       setSelectedAlg(alg);
+      setActiveFormulaMoves(movesToPlay);
       setSelectedStage(null);
       loadMovesPreview(
         alg.id,
         alg.nameTh,
-        alg.moves,
+        movesToPlay,
         alg.whenToUseTh,
         autoPlay,
         alg.category === 'beginner' || alg.category === 'f2l' || alg.category === 'pattern'
@@ -399,6 +402,7 @@ export function App() {
     (stage: AlgorithmsCatalog['stages'][number], autoPlay = false) => {
       setSelectedStage(stage);
       setSelectedAlg(null);
+      setActiveFormulaMoves(null);
       loadMovesPreview(
         `stage-${stage.id}`,
         stage.titleTh,
@@ -899,9 +903,16 @@ export function App() {
                       <div className="rounded-xl bg-slate-900/90 border border-slate-800 p-3 flex flex-col gap-2.5">
                         <div className="flex items-start justify-between gap-2">
                           <div>
-                            <span className="text-[10px] uppercase font-mono px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-300">
-                              {selectedAlg.category}
-                            </span>
+                            <div className="flex items-center gap-1.5 flex-wrap">
+                              <span className="text-[10px] uppercase font-mono px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-300">
+                                {selectedAlg.category}
+                              </span>
+                              {selectedAlg.shapeGroup && (
+                                <span className="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-300">
+                                  {selectedAlg.shapeGroup}
+                                </span>
+                              )}
+                            </div>
                             <h3 className="text-sm font-bold text-white mt-1">
                               {selectedAlg.nameTh}
                             </h3>
@@ -924,8 +935,56 @@ export function App() {
                           </button>
                         </div>
 
-                        <div className="rounded-lg bg-slate-950 border border-slate-800 px-3 py-2 font-mono text-sm font-bold text-amber-300">
-                          {selectedAlg.moves}
+                        {/* Formula Variant Selector (Primary + Verified Alternatives) */}
+                        <div className="flex flex-col gap-1.5">
+                          <div className="text-[10px] font-semibold text-slate-400">
+                            {selectedAlg.alternatives?.length
+                              ? `สูตรที่ใช้ได้ (${1 + selectedAlg.alternatives.length} แบบ — คลิกสลับดู 3D ได้):`
+                              : 'สูตรสำหรับรูปแบบนี้:'}
+                          </div>
+                          {[
+                            {
+                              label: 'สูตรหลัก (แนะนำ)',
+                              moves: selectedAlg.moves,
+                              noteTh: undefined,
+                            },
+                            ...(selectedAlg.alternatives ?? []),
+                          ].map((variant, vIdx) => {
+                            const isActiveVar =
+                              (activeFormulaMoves ?? selectedAlg.moves) === variant.moves;
+                            return (
+                              <button
+                                key={`${selectedAlg.id}-var-${vIdx}`}
+                                type="button"
+                                onClick={() =>
+                                  handleSelectAlgorithm(selectedAlg, true, variant.moves)
+                                }
+                                className={`w-full text-left rounded-lg border px-2.5 py-2 transition cursor-pointer ${
+                                  isActiveVar
+                                    ? 'bg-cyan-950/50 border-cyan-400 ring-1 ring-cyan-400/30'
+                                    : 'bg-slate-950/80 border-slate-800 hover:border-cyan-500/50'
+                                }`}
+                              >
+                                <div className="flex items-center justify-between gap-2">
+                                  <span className="text-[10px] font-semibold text-cyan-300">
+                                    {variant.label}
+                                  </span>
+                                  <span className="text-[10px] text-slate-400 inline-flex items-center gap-1">
+                                    <Play className="w-2.5 h-2.5 fill-current text-cyan-400" />
+                                    ดู 3D
+                                  </span>
+                                </div>
+                                <div className="font-mono text-xs font-bold text-amber-300 mt-0.5 break-words">
+                                  {variant.moves}
+                                </div>
+                                {variant.noteTh && (
+                                  <div className="text-[10px] text-slate-400 mt-0.5">
+                                    {variant.noteTh}
+                                  </div>
+                                )}
+                              </button>
+                            );
+                          })}
                         </div>
 
                         <p className="text-xs text-slate-300 leading-relaxed">

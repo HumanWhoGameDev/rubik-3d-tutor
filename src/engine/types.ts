@@ -62,12 +62,21 @@ export interface SolveResult {
   durationMs: number;
 }
 
+export interface AlgorithmAlternative {
+  label: string;
+  moves: string;
+  noteTh?: string;
+}
+
 export interface AlgorithmEntry {
   id: string;
   category: 'notation' | 'beginner' | 'f2l' | 'oll' | 'pll' | 'pattern';
+  shapeGroup?: string;
+  sortOrder?: number;
   name: string;
   nameTh: string;
   moves: string;
+  alternatives?: AlgorithmAlternative[];
   setupMoves?: string;
   triggerHint?: string;
   whenToUseTh: string;

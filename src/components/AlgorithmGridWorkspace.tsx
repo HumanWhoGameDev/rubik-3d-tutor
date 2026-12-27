@@ -106,22 +106,39 @@ export const AlgorithmGridWorkspace: React.FC<AlgorithmGridWorkspaceProps> = ({
     const groups: Array<{
       key: string;
       title: string;
-      items: AlgorithmEntry[];
+      subGroups: Array<{ subKey: string; subTitle: string | null; items: AlgorithmEntry[] }>;
+      totalCount: number;
     }> = [];
 
     const buckets: Array<{ key: AlgorithmEntry['category']; title: string }> = [
       { key: 'beginner', title: 'สูตรพื้นฐาน (ชั้นที่ 1 – ชั้นสุดท้าย)' },
       { key: 'f2l', title: 'F2L — เก็บชั้น 1+2 พร้อมกัน (ครบ 41 กรณี)' },
-      { key: 'oll', title: 'OLL — ทำให้หน้าบนสีเหลืองเต็ม (ครบ 57 สูตร)' },
-      { key: 'pll', title: 'PLL — เรียงชิ้นชั้นสุดท้าย (ครบ 21 สูตร)' },
+      { key: 'oll', title: 'OLL — เรียงตามรูปร่างที่คล้ายกัน (ครบ 57 สูตร)' },
+      { key: 'pll', title: 'PLL — เรียงตามรูปแบบจุดสังเกต (ครบ 21 สูตร)' },
       { key: 'pattern', title: 'ลวดลายพิเศษบนลูก 3x3 (Patterns)' },
     ];
 
     for (const b of buckets) {
-      const items = filteredAlgorithms.filter((a) => a.category === b.key);
-      if (items.length > 0) {
-        groups.push({ key: b.key, title: b.title, items });
+      const items = filteredAlgorithms
+        .filter((a) => a.category === b.key)
+        .sort((a, bItem) => (a.sortOrder ?? 9999) - (bItem.sortOrder ?? 9999));
+      if (items.length === 0) continue;
+
+      const subMap = new Map<string, AlgorithmEntry[]>();
+      for (const item of items) {
+        const sg = item.shapeGroup ?? '__default__';
+        const list = subMap.get(sg);
+        if (list) list.push(item);
+        else subMap.set(sg, [item]);
       }
+
+      const subGroups = Array.from(subMap.entries()).map(([sg, subItems]) => ({
+        subKey: sg,
+        subTitle: sg === '__default__' ? null : sg,
+        items: subItems,
+      }));
+
+      groups.push({ key: b.key, title: b.title, subGroups, totalCount: items.length });
     }
     return groups;
   }, [filteredAlgorithms]);
@@ -306,99 +323,123 @@ export const AlgorithmGridWorkspace: React.FC<AlgorithmGridWorkspaceProps> = ({
 
         {/* Section 2: Grouped Algorithm Cards [Image] -> <Name> -> Solution */}
         {groupedAlgorithms.map((grp) => (
-          <section key={grp.key} className="flex flex-col gap-3">
-            <div className="flex items-center gap-2 text-xs font-bold text-slate-300 border-b border-slate-800/70 pb-1.5">
+          <section key={grp.key} className="flex flex-col gap-4">
+            <div className="flex items-center gap-2 text-xs font-bold text-slate-200 border-b border-slate-800/80 pb-1.5">
               <span>{grp.title}</span>
-              <span className="text-slate-500 font-mono">{grp.items.length}</span>
+              <span className="text-slate-500 font-mono">{grp.totalCount}</span>
             </div>
-            <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-3.5">
-              {grp.items.map((alg) => {
-                const isSelected = activePreviewId === alg.id;
-                const isFav = favSet.has(alg.id);
-                return (
-                  <div
-                    key={alg.id}
-                    role="button"
-                    tabIndex={0}
-                    onClick={() => onSelectAlgorithm(alg, false)}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault();
-                        onSelectAlgorithm(alg, false);
-                      }
-                    }}
-                    className={`group relative rounded-2xl border p-3 flex flex-col items-center text-center gap-1.5 transition cursor-pointer ${
-                      isSelected
-                        ? 'bg-cyan-950/35 border-cyan-400 ring-2 ring-cyan-400/30 shadow-lg shadow-cyan-500/10'
-                        : 'bg-slate-900/60 border-slate-800/80 hover:border-cyan-500/50 hover:bg-slate-900'
-                    }`}
-                  >
-                    {/* Top-left Favorite & Popular badge */}
-                    <div className="absolute top-2.5 left-2.5 z-10 flex items-center gap-1">
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          onToggleFavorite(alg.id);
+
+            {grp.subGroups.map((sub) => (
+              <div key={sub.subKey} className="flex flex-col gap-2.5">
+                {sub.subTitle && (
+                  <div className="flex items-center gap-2 text-[11px] font-semibold text-cyan-300/90 pl-1">
+                    <span className="w-1.5 h-1.5 rounded-full bg-cyan-400" />
+                    <span>{sub.subTitle}</span>
+                    <span className="text-slate-500 font-mono text-[10px]">
+                      ({sub.items.length})
+                    </span>
+                  </div>
+                )}
+
+                <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-3.5">
+                  {sub.items.map((alg) => {
+                    const isSelected = activePreviewId === alg.id;
+                    const isFav = favSet.has(alg.id);
+                    const altCount = alg.alternatives?.length ?? 0;
+                    return (
+                      <div
+                        key={alg.id}
+                        role="button"
+                        tabIndex={0}
+                        onClick={() => onSelectAlgorithm(alg, false)}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            onSelectAlgorithm(alg, false);
+                          }
                         }}
-                        title={isFav ? 'นำออกจากรายการโปรด' : 'บันทึกเป็นรายการโปรด'}
-                        className={`p-1 rounded-md transition cursor-pointer ${
-                          isFav
-                            ? 'text-yellow-400 bg-yellow-500/10'
-                            : 'text-slate-600 hover:text-yellow-400 opacity-0 group-hover:opacity-100'
+                        className={`group relative rounded-2xl border p-3 flex flex-col items-center text-center gap-1.5 transition cursor-pointer ${
+                          isSelected
+                            ? 'bg-cyan-950/35 border-cyan-400 ring-2 ring-cyan-400/30 shadow-lg shadow-cyan-500/10'
+                            : 'bg-slate-900/60 border-slate-800/80 hover:border-cyan-500/50 hover:bg-slate-900'
                         }`}
                       >
-                        <Star className={`w-3.5 h-3.5 ${isFav ? 'fill-current' : ''}`} />
-                      </button>
-                      {alg.popular && (
-                        <span
-                          title="สูตรยอดนิยม"
-                          className="text-[9px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 font-semibold"
+                        {/* Top-left Favorite, Popular & Alternative Count badges */}
+                        <div className="absolute top-2.5 left-2.5 z-10 flex items-center gap-1 flex-wrap max-w-[75%]">
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              onToggleFavorite(alg.id);
+                            }}
+                            title={isFav ? 'นำออกจากรายการโปรด' : 'บันทึกเป็นรายการโปรด'}
+                            className={`p-1 rounded-md transition cursor-pointer ${
+                              isFav
+                                ? 'text-yellow-400 bg-yellow-500/10'
+                                : 'text-slate-600 hover:text-yellow-400 opacity-0 group-hover:opacity-100'
+                            }`}
+                          >
+                            <Star className={`w-3.5 h-3.5 ${isFav ? 'fill-current' : ''}`} />
+                          </button>
+                          {alg.popular && (
+                            <span
+                              title="สูตรยอดนิยม"
+                              className="text-[9px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 font-semibold"
+                            >
+                              ฮิต
+                            </span>
+                          )}
+                          {altCount > 0 && (
+                            <span
+                              title={`มี ${1 + altCount} สูตรทางเลือกสำหรับรูปนี้ — คลิกการ์ดเพื่อเลือกดู`}
+                              className="text-[9px] px-1.5 py-0.5 rounded bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 font-semibold"
+                            >
+                              {1 + altCount} สูตร
+                            </span>
+                          )}
+                        </div>
+
+                        {/* Top-right Quick Play */}
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            onSelectAlgorithm(alg, true);
+                          }}
+                          title="เล่นท่าหมุนนี้บน 3D ทันที"
+                          className="absolute top-2.5 right-2.5 z-10 p-1.5 rounded-lg bg-slate-800/80 hover:bg-cyan-600 text-cyan-300 hover:text-white opacity-70 group-hover:opacity-100 transition cursor-pointer"
                         >
-                          ฮิต
-                        </span>
-                      )}
-                    </div>
+                          <Play className="w-3.5 h-3.5 fill-current" />
+                        </button>
 
-                    {/* Top-right Quick Play */}
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        onSelectAlgorithm(alg, true);
-                      }}
-                      title="เล่นท่าหมุนนี้บน 3D ทันที"
-                      className="absolute top-2.5 right-2.5 z-10 p-1.5 rounded-lg bg-slate-800/80 hover:bg-cyan-600 text-cyan-300 hover:text-white opacity-70 group-hover:opacity-100 transition cursor-pointer"
-                    >
-                      <Play className="w-3.5 h-3.5 fill-current" />
-                    </button>
+                        {/* 1. Prominent Visual Diagram */}
+                        <div className="flex items-center justify-center py-1">
+                          {renderBigDiagram(alg)}
+                        </div>
 
-                    {/* 1. Prominent Visual Diagram (No inner card border) */}
-                    <div className="flex items-center justify-center py-1">
-                      {renderBigDiagram(alg)}
-                    </div>
+                        {/* 2. Name */}
+                        <div className="w-full">
+                          <div className="text-xs font-bold text-white line-clamp-1" title={alg.nameTh}>
+                            {alg.name}
+                          </div>
+                          <div className="text-[11px] text-slate-400 line-clamp-1 mt-0.5" title={alg.nameTh}>
+                            {alg.nameTh}
+                          </div>
+                        </div>
 
-                    {/* 2. Name */}
-                    <div className="w-full">
-                      <div className="text-xs font-bold text-white line-clamp-1" title={alg.nameTh}>
-                        {alg.name}
+                        {/* 3. Solution Formula */}
+                        <div
+                          className="w-full mt-auto rounded-lg bg-slate-950 border border-slate-800 px-2 py-1.5 font-mono text-[11px] font-semibold text-amber-300 break-words leading-snug"
+                          title={alg.moves}
+                        >
+                          {alg.moves}
+                        </div>
                       </div>
-                      <div className="text-[11px] text-slate-400 line-clamp-1 mt-0.5" title={alg.nameTh}>
-                        {alg.nameTh}
-                      </div>
-                    </div>
-
-                    {/* 3. Solution Formula */}
-                    <div
-                      className="w-full mt-auto rounded-lg bg-slate-950 border border-slate-800 px-2 py-1.5 font-mono text-[11px] font-semibold text-amber-300 break-words leading-snug"
-                      title={alg.moves}
-                    >
-                      {alg.moves}
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
+                    );
+                  })}
+                </div>
+              </div>
+            ))}
           </section>
         ))}
 
