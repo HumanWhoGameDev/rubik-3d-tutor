@@ -128,10 +128,10 @@ export const AlgorithmGridWorkspace: React.FC<AlgorithmGridWorkspaceProps> = ({
 
   const renderBigDiagram = (alg: AlgorithmEntry) => {
     if (!force3DAllCards && alg.category === 'oll') {
-      return <TopCaseDiagram moves={alg.moves} variant="oll" size={136} />;
+      return <TopCaseDiagram moves={alg.moves} variant="oll" size={118} />;
     }
     if (!force3DAllCards && alg.category === 'pll') {
-      return <TopCaseDiagram moves={alg.moves} variant="pll" size={136} />;
+      return <TopCaseDiagram moves={alg.moves} variant="pll" size={118} />;
     }
     return <LiveMiniCube3D moves={alg.moves} mode="sequence" size={148} />;
   };

@@ -1446,7 +1446,7 @@
       "category": "pll",
       "name": "Z Perm",
       "nameTh": "PLL: Z Perm (สลับขอบคู่เฉียง)",
-      "moves": "M' U M2 U M2 U M' U2 M2",
+      "moves": "M' U M2 U M2 U M' U2 M2 U'",
       "whenToUseTh": "มุมครบแล้ว ขอบหน้า-ขวา และ ซ้าย-หลัง สลับกัน",
       "tipsTh": "จับแนวเฉียงที่ต้องการสลับให้อยู่ด้าน หน้า-ขวา",
       "difficulty": "กลาง"

@@ -136,23 +136,23 @@ export const TopCaseDiagram: React.FC<TopCaseDiagramProps> = ({
       <defs>
         <marker
           id={`arrow-${variant}-${size}`}
-          markerWidth="6"
-          markerHeight="6"
-          refX="4.2"
-          refY="3"
+          markerWidth="3.2"
+          markerHeight="3.2"
+          refX="2.4"
+          refY="1.6"
           orient="auto"
         >
-          <path d="M0,0.4 L5.4,3 L0,5.6 z" fill="#0f172a" stroke="#ffffff" strokeWidth="0.7" strokeLinejoin="round" />
+          <path d="M0,0.3 L2.9,1.6 L0,2.9 z" fill="#f8fafc" stroke="#020617" strokeWidth="0.45" strokeLinejoin="round" />
         </marker>
         <marker
           id={`arrow-rev-${variant}-${size}`}
-          markerWidth="6"
-          markerHeight="6"
-          refX="1.2"
-          refY="3"
+          markerWidth="3.2"
+          markerHeight="3.2"
+          refX="0.8"
+          refY="1.6"
           orient="auto"
         >
-          <path d="M5.4,0.4 L0,3 L5.4,5.6 z" fill="#0f172a" stroke="#ffffff" strokeWidth="0.7" strokeLinejoin="round" />
+          <path d="M2.9,0.3 L0,1.6 L2.9,2.9 z" fill="#f8fafc" stroke="#020617" strokeWidth="0.45" strokeLinejoin="round" />
         </marker>
       </defs>
 
@@ -168,7 +168,7 @@ export const TopCaseDiagram: React.FC<TopCaseDiagramProps> = ({
             width={cellSize - 5}
             height={barThick}
             rx={2}
-            fill={variant === 'oll' ? '#FACC15' : COLOR_META[colKey].hex}
+            fill={variant === 'oll' ? '#d4a72c' : COLOR_META[colKey].hex}
           />
         );
       })}
@@ -185,7 +185,7 @@ export const TopCaseDiagram: React.FC<TopCaseDiagramProps> = ({
             width={cellSize - 5}
             height={barThick}
             rx={2}
-            fill={variant === 'oll' ? '#FACC15' : COLOR_META[colKey].hex}
+            fill={variant === 'oll' ? '#d4a72c' : COLOR_META[colKey].hex}
           />
         );
       })}
@@ -202,7 +202,7 @@ export const TopCaseDiagram: React.FC<TopCaseDiagramProps> = ({
             width={barThick}
             height={cellSize - 5}
             rx={2}
-            fill={variant === 'oll' ? '#FACC15' : COLOR_META[colKey].hex}
+            fill={variant === 'oll' ? '#d4a72c' : COLOR_META[colKey].hex}
           />
         );
       })}
@@ -219,12 +219,12 @@ export const TopCaseDiagram: React.FC<TopCaseDiagramProps> = ({
             width={barThick}
             height={cellSize - 5}
             rx={2}
-            fill={variant === 'oll' ? '#FACC15' : COLOR_META[colKey].hex}
+            fill={variant === 'oll' ? '#d4a72c' : COLOR_META[colKey].hex}
           />
         );
       })}
 
-      {/* 3x3 Top Face Grid */}
+      {/* 3x3 Top Face Grid (soft muted gold so side colors & arrows stay effortless to read) */}
       {data.uCells.map((colKey, idx) => {
         const r = Math.floor(idx / 3);
         const c = idx % 3;
@@ -232,9 +232,11 @@ export const TopCaseDiagram: React.FC<TopCaseDiagramProps> = ({
         const fill =
           variant === 'oll'
             ? isYellow
-              ? '#FACC15'
-              : '#334155'
-            : COLOR_META[colKey].hex;
+              ? '#ca9e28'
+              : '#283344'
+            : isYellow
+              ? '#8a7024'
+              : COLOR_META[colKey].hex;
         return (
           <rect
             key={idx}
@@ -250,14 +252,14 @@ export const TopCaseDiagram: React.FC<TopCaseDiagramProps> = ({
         );
       })}
 
-      {/* PLL Permutation Arrows (with crisp white halo) */}
+      {/* PLL Permutation Arrows (slim, clean, low-clutter) */}
       {data.arrows.map((ar, idx) => {
         const [x1, y1] = cellCenter(ar.from[0], ar.from[1]);
         const [x2, y2] = cellCenter(ar.to[0], ar.to[1]);
         const dx = x2 - x1;
         const dy = y2 - y1;
         const len = Math.hypot(dx, dy) || 1;
-        const trim = 4.8;
+        const trim = 6.2;
         const sx = x1 + (dx / len) * trim;
         const sy = y1 + (dy / len) * trim;
         const ex = x2 - (dx / len) * trim;
@@ -269,18 +271,18 @@ export const TopCaseDiagram: React.FC<TopCaseDiagramProps> = ({
               y1={sy}
               x2={ex}
               y2={ey}
-              stroke="#ffffff"
-              strokeWidth={4.6}
+              stroke="#020617"
+              strokeWidth={2.7}
               strokeLinecap="round"
-              opacity={0.9}
+              opacity={0.78}
             />
             <line
               x1={sx}
               y1={sy}
               x2={ex}
               y2={ey}
-              stroke="#0f172a"
-              strokeWidth={2.4}
+              stroke="#f8fafc"
+              strokeWidth={1.35}
               strokeLinecap="round"
               markerEnd={`url(#arrow-${variant}-${size})`}
               markerStart={ar.bidir ? `url(#arrow-rev-${variant}-${size})` : undefined}
