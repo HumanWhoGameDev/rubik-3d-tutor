@@ -1,14 +1,16 @@
 import React, { useMemo, useState } from 'react';
 import {
   BookOpen,
+  Box,
   Flame,
   Layers,
   Play,
   Search,
   Star,
 } from 'lucide-react';
-import type { AlgorithmEntry, AlgorithmsCatalog, FaceKey } from '../engine/types';
-import { IsometricCubeDiagram, TopCaseDiagram } from './AlgorithmCaseDiagram';
+import type { AlgorithmEntry, AlgorithmsCatalog } from '../engine/types';
+import { TopCaseDiagram } from './AlgorithmCaseDiagram';
+import { LiveMiniCube3D } from './LiveMiniCube3D';
 
 export type GridCategory =
   | 'all'
@@ -33,19 +35,6 @@ interface AlgorithmGridWorkspaceProps {
   onSelectNotation: (symbol: string) => void;
 }
 
-function notationToHighlightLayer(symbol: string): FaceKey | 'M' | 'x' | 'y' | 'z' {
-  const base = symbol.replace(/['2]/g, '').toLowerCase();
-  if (base === 'r') return 'R';
-  if (base === 'l') return 'L';
-  if (base === 'u') return 'U';
-  if (base === 'd') return 'D';
-  if (base === 'f') return 'F';
-  if (base === 'b') return 'B';
-  if (base === 'm') return 'M';
-  if (base === 'x' || base === 'y' || base === 'z') return base;
-  return 'U';
-}
-
 export const AlgorithmGridWorkspace: React.FC<AlgorithmGridWorkspaceProps> = ({
   catalog,
   catalogSource,
@@ -59,6 +48,7 @@ export const AlgorithmGridWorkspace: React.FC<AlgorithmGridWorkspaceProps> = ({
 }) => {
   const [category, setCategory] = useState<GridCategory>('all');
   const [query, setQuery] = useState('');
+  const [force3DAllCards, setForce3DAllCards] = useState(false);
 
   const favSet = useMemo(() => new Set(favorites), [favorites]);
   const q = query.trim().toLowerCase();
@@ -135,13 +125,13 @@ export const AlgorithmGridWorkspace: React.FC<AlgorithmGridWorkspaceProps> = ({
   }, [filteredAlgorithms]);
 
   const renderBigDiagram = (alg: AlgorithmEntry) => {
-    if (alg.category === 'oll') {
+    if (!force3DAllCards && alg.category === 'oll') {
       return <TopCaseDiagram moves={alg.moves} variant="oll" size={96} />;
     }
-    if (alg.category === 'pll') {
+    if (!force3DAllCards && alg.category === 'pll') {
       return <TopCaseDiagram moves={alg.moves} variant="pll" size={96} />;
     }
-    return <IsometricCubeDiagram movesToInvert={alg.moves} size={96} />;
+    return <LiveMiniCube3D moves={alg.moves} mode="sequence" size={96} />;
   };
 
   const tabs: Array<{ key: GridCategory; label: string; icon?: React.ReactNode }> = [
@@ -185,7 +175,20 @@ export const AlgorithmGridWorkspace: React.FC<AlgorithmGridWorkspaceProps> = ({
           </div>
 
           <div className="flex items-center gap-2">
-            <div className="relative w-56 sm:w-64">
+            <button
+              type="button"
+              onClick={() => setForce3DAllCards((v) => !v)}
+              className={`px-2.5 py-1.5 rounded-lg text-[11px] font-semibold border inline-flex items-center gap-1.5 transition cursor-pointer ${
+                force3DAllCards
+                  ? 'bg-cyan-500/20 border-cyan-400 text-cyan-200'
+                  : 'bg-slate-900 border-slate-800 text-slate-300 hover:border-slate-700'
+              }`}
+              title="สลับการ์ด OLL/PLL ระหว่างแผนภาพ Top-View กับ 3D หมุนโชว์"
+            >
+              <Box className="w-3.5 h-3.5 text-cyan-400" />
+              {force3DAllCards ? '3D หมุนทุกการ์ด' : 'OLL/PLL: Top-View'}
+            </button>
+            <div className="relative w-48 sm:w-56">
               <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
@@ -277,8 +280,10 @@ export const AlgorithmGridWorkspace: React.FC<AlgorithmGridWorkspaceProps> = ({
                     </button>
 
                     <div className="pt-1">
-                      <IsometricCubeDiagram
-                        movesToInvert={st.demoMoves ?? "R U R' U'"}
+                      <LiveMiniCube3D
+                        moves={st.demoMoves ?? "R U R' U'"}
+                        mode="sequence"
+                        cameraView={st.id <= 2 ? 'bottom-front' : 'default'}
                         size={96}
                       />
                     </div>
@@ -422,10 +427,10 @@ export const AlgorithmGridWorkspace: React.FC<AlgorithmGridWorkspaceProps> = ({
                         : 'bg-slate-900/70 border-slate-800/90 hover:border-cyan-500/50 hover:bg-slate-900'
                     }`}
                   >
-                    <IsometricCubeDiagram
-                      highlightLayer={notationToHighlightLayer(n.symbol)}
-                      notationSymbol={n.symbol}
-                      size={88}
+                    <LiveMiniCube3D
+                      moves={n.symbol}
+                      mode="notation"
+                      size={92}
                     />
                     <div className="w-full">
                       <div className="text-xs font-bold text-white truncate">{n.titleTh}</div>
