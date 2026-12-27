@@ -109,8 +109,8 @@ class SharedMiniCubePool {
     scene.add(rimLight);
     this.scene = scene;
 
-    const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 50);
-    camera.position.set(3.55, 2.95, 3.95);
+    const camera = new THREE.PerspectiveCamera(44, 1, 0.1, 50);
+    camera.position.set(4.5, 3.7, 5.0);
     camera.lookAt(0, 0, 0);
     this.camera = camera;
 
@@ -251,11 +251,11 @@ class SharedMiniCubePool {
       stateCubies = cube;
     }
 
-    // Set camera angle (closer framing so cube fills card prominently)
+    // Set camera angle (fits all corners cleanly even at 45-degree mid-turn peak)
     if (task.cameraView === 'bottom-front') {
-      this.camera.position.set(3.45, -2.55, 3.95);
+      this.camera.position.set(4.4, -3.2, 5.0);
     } else {
-      this.camera.position.set(3.55, 2.95, 3.95);
+      this.camera.position.set(4.5, 3.7, 5.0);
     }
     this.camera.lookAt(0, 0, 0);
 
