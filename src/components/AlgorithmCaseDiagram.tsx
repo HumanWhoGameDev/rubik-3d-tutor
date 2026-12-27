@@ -114,17 +114,186 @@ export const TopCaseDiagram: React.FC<TopCaseDiagramProps> = ({
     return { uColor, uCells, topBars, rightBars, bottomBars, leftBars, arrows };
   }, [moves, variant]);
 
-  // SVG coordinate system 0..100
-  const pad = 13;
-  const gridSize = 74;
+  // SVG coordinate system 0..100 (extra outer padding for merged bars & headlight brackets)
+  const pad = 16;
+  const gridSize = 68;
   const cellSize = gridSize / 3;
-  const barThick = 6;
-  const barGap = 2.5;
+  const barGap = 2.2;
 
   const cellCenter = (col: number, row: number): [number, number] => [
     pad + col * cellSize + cellSize / 2,
     pad + row * cellSize + cellSize / 2,
   ];
+
+  // Render one side's 3 stickers for PLL with visual landmarks:
+  // - Full 3-Bar (c0===c1===c2): merged giant bar + crisp outline
+  // - 2-Block (c0===c1 or c1===c2): merged 2-cell thick bar
+  // - Headlights (c0===c2!==c1): prominent corners + subtle outer connecting bracket
+  // - Unmatched singletons: slim & subdued so landmarks stand out immediately
+  const renderPllSideStrip = (
+    side: 'top' | 'bottom' | 'left' | 'right',
+    colors: [ColorKey, ColorKey, ColorKey]
+  ) => {
+    const [c0, c1, c2] = colors;
+    const isFullBar = c0 === c1 && c1 === c2;
+    const isLeftBlock = !isFullBar && c0 === c1;
+    const isRightBlock = !isFullBar && c1 === c2;
+    const isHeadlights = !isFullBar && c0 === c2;
+
+    const isHorizontal = side === 'top' || side === 'bottom';
+    const makeRect = (
+      key: string,
+      startIdx: number,
+      spanCells: number,
+      thick: number,
+      colKey: ColorKey,
+      emphasized: boolean,
+      dimmed: boolean
+    ) => {
+      const spanLen = spanCells * cellSize - 3.6;
+      const alongStart = pad + startIdx * cellSize + 1.8;
+      let x = 0;
+      let y = 0;
+      let w = 0;
+      let h = 0;
+      if (isHorizontal) {
+        x = alongStart;
+        w = spanLen;
+        h = thick;
+        y = side === 'top' ? pad - barGap - thick : pad + gridSize + barGap;
+      } else {
+        y = alongStart;
+        h = spanLen;
+        w = thick;
+        x = side === 'left' ? pad - barGap - thick : pad + gridSize + barGap;
+      }
+      return (
+        <rect
+          key={key}
+          x={x}
+          y={y}
+          width={w}
+          height={h}
+          rx={emphasized ? 2.6 : 1.8}
+          fill={COLOR_META[colKey].hex}
+          fillOpacity={dimmed ? 0.58 : 1}
+          stroke={emphasized ? '#f8fafc' : 'none'}
+          strokeOpacity={emphasized ? (spanCells === 3 ? 0.85 : 0.55) : 0}
+          strokeWidth={spanCells === 3 ? 0.9 : 0.65}
+        />
+      );
+    };
+
+    if (isFullBar) {
+      return makeRect(`${side}-full`, 0, 3, 8.6, c0, true, false);
+    }
+
+    if (isLeftBlock) {
+      return (
+        <g key={`${side}-lb`}>
+          {makeRect(`${side}-b01`, 0, 2, 7.6, c0, true, false)}
+          {makeRect(`${side}-s2`, 2, 1, 4.2, c2, false, true)}
+        </g>
+      );
+    }
+
+    if (isRightBlock) {
+      return (
+        <g key={`${side}-rb`}>
+          {makeRect(`${side}-s0`, 0, 1, 4.2, c0, false, true)}
+          {makeRect(`${side}-b12`, 1, 2, 7.6, c1, true, false)}
+        </g>
+      );
+    }
+
+    if (isHeadlights) {
+      // Connect the two matching corner headlights with a clean outer bracket
+      const hlThick = 6.4;
+      const cA = pad + 0.5 * cellSize;
+      const cB = pad + 2.5 * cellSize;
+      let bracketD = '';
+      if (side === 'top') {
+        const yIn = pad - barGap - hlThick - 0.5;
+        const yOut = yIn - 2.4;
+        bracketD = `M ${cA} ${yIn} L ${cA} ${yOut} L ${cB} ${yOut} L ${cB} ${yIn}`;
+      } else if (side === 'bottom') {
+        const yIn = pad + gridSize + barGap + hlThick + 0.5;
+        const yOut = yIn + 2.4;
+        bracketD = `M ${cA} ${yIn} L ${cA} ${yOut} L ${cB} ${yOut} L ${cB} ${yIn}`;
+      } else if (side === 'left') {
+        const xIn = pad - barGap - hlThick - 0.5;
+        const xOut = xIn - 2.4;
+        bracketD = `M ${xIn} ${cA} L ${xOut} ${cA} L ${xOut} ${cB} L ${xIn} ${cB}`;
+      } else {
+        const xIn = pad + gridSize + barGap + hlThick + 0.5;
+        const xOut = xIn + 2.4;
+        bracketD = `M ${xIn} ${cA} L ${xOut} ${cA} L ${xOut} ${cB} L ${xIn} ${cB}`;
+      }
+      return (
+        <g key={`${side}-hl`}>
+          {makeRect(`${side}-h0`, 0, 1, hlThick, c0, true, false)}
+          {makeRect(`${side}-m1`, 1, 1, 3.8, c1, false, true)}
+          {makeRect(`${side}-h2`, 2, 1, hlThick, c2, true, false)}
+          <path
+            d={bracketD}
+            fill="none"
+            stroke="#cbd5e1"
+            strokeWidth={1.05}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            opacity={0.78}
+          />
+        </g>
+      );
+    }
+
+    return (
+      <g key={`${side}-all3`}>
+        {makeRect(`${side}-0`, 0, 1, 4.4, c0, false, true)}
+        {makeRect(`${side}-1`, 1, 1, 4.4, c1, false, true)}
+        {makeRect(`${side}-2`, 2, 1, 4.4, c2, false, true)}
+      </g>
+    );
+  };
+
+  const renderOllSideStrip = (
+    side: 'top' | 'bottom' | 'left' | 'right',
+    colors: [ColorKey, ColorKey, ColorKey]
+  ) => {
+    const flags = colors.map((c) => c === data.uColor);
+    const [b0, b1, b2] = flags;
+    const isHorizontal = side === 'top' || side === 'bottom';
+    const thick = 6.2;
+
+    const makeOllBar = (key: string, startIdx: number, spanCells: number) => {
+      const spanLen = spanCells * cellSize - 3.6;
+      const alongStart = pad + startIdx * cellSize + 1.8;
+      const x = isHorizontal ? alongStart : side === 'left' ? pad - barGap - thick : pad + gridSize + barGap;
+      const y = isHorizontal ? (side === 'top' ? pad - barGap - thick : pad + gridSize + barGap) : alongStart;
+      return (
+        <rect
+          key={key}
+          x={x}
+          y={y}
+          width={isHorizontal ? spanLen : thick}
+          height={isHorizontal ? thick : spanLen}
+          rx={2.2}
+          fill="#d4a72c"
+        />
+      );
+    };
+
+    if (b0 && b1 && b2) return makeOllBar(`${side}-all`, 0, 3);
+    if (b0 && b1) return makeOllBar(`${side}-01`, 0, 2);
+    if (b1 && b2) return makeOllBar(`${side}-12`, 1, 2);
+    return (
+      <g key={`${side}-ind`}>
+        {b0 && makeOllBar(`${side}-0`, 0, 1)}
+        {b1 && makeOllBar(`${side}-1`, 1, 1)}
+        {b2 && makeOllBar(`${side}-2`, 2, 1)}
+      </g>
+    );
+  };
 
   return (
     <svg
@@ -156,73 +325,22 @@ export const TopCaseDiagram: React.FC<TopCaseDiagramProps> = ({
         </marker>
       </defs>
 
-      {/* Top (B) Side Bars */}
-      {data.topBars.map((colKey, i) => {
-        const show = variant === 'pll' || colKey === data.uColor;
-        if (!show) return null;
-        return (
-          <rect
-            key={`t-${i}`}
-            x={pad + i * cellSize + 2.5}
-            y={pad - barGap - barThick}
-            width={cellSize - 5}
-            height={barThick}
-            rx={2}
-            fill={variant === 'oll' ? '#d4a72c' : COLOR_META[colKey].hex}
-          />
-        );
-      })}
-
-      {/* Bottom (F) Side Bars */}
-      {data.bottomBars.map((colKey, i) => {
-        const show = variant === 'pll' || colKey === data.uColor;
-        if (!show) return null;
-        return (
-          <rect
-            key={`b-${i}`}
-            x={pad + i * cellSize + 2.5}
-            y={pad + gridSize + barGap}
-            width={cellSize - 5}
-            height={barThick}
-            rx={2}
-            fill={variant === 'oll' ? '#d4a72c' : COLOR_META[colKey].hex}
-          />
-        );
-      })}
-
-      {/* Left (L) Side Bars */}
-      {data.leftBars.map((colKey, i) => {
-        const show = variant === 'pll' || colKey === data.uColor;
-        if (!show) return null;
-        return (
-          <rect
-            key={`l-${i}`}
-            x={pad - barGap - barThick}
-            y={pad + i * cellSize + 2.5}
-            width={barThick}
-            height={cellSize - 5}
-            rx={2}
-            fill={variant === 'oll' ? '#d4a72c' : COLOR_META[colKey].hex}
-          />
-        );
-      })}
-
-      {/* Right (R) Side Bars */}
-      {data.rightBars.map((colKey, i) => {
-        const show = variant === 'pll' || colKey === data.uColor;
-        if (!show) return null;
-        return (
-          <rect
-            key={`r-${i}`}
-            x={pad + gridSize + barGap}
-            y={pad + i * cellSize + 2.5}
-            width={barThick}
-            height={cellSize - 5}
-            rx={2}
-            fill={variant === 'oll' ? '#d4a72c' : COLOR_META[colKey].hex}
-          />
-        );
-      })}
+      {/* Side Bars (PLL uses landmark grouping: 3-bar, 2-block, headlights; OLL uses yellow orientation bars) */}
+      {variant === 'pll' ? (
+        <>
+          {renderPllSideStrip('top', data.topBars as [ColorKey, ColorKey, ColorKey])}
+          {renderPllSideStrip('bottom', data.bottomBars as [ColorKey, ColorKey, ColorKey])}
+          {renderPllSideStrip('left', data.leftBars as [ColorKey, ColorKey, ColorKey])}
+          {renderPllSideStrip('right', data.rightBars as [ColorKey, ColorKey, ColorKey])}
+        </>
+      ) : (
+        <>
+          {renderOllSideStrip('top', data.topBars as [ColorKey, ColorKey, ColorKey])}
+          {renderOllSideStrip('bottom', data.bottomBars as [ColorKey, ColorKey, ColorKey])}
+          {renderOllSideStrip('left', data.leftBars as [ColorKey, ColorKey, ColorKey])}
+          {renderOllSideStrip('right', data.rightBars as [ColorKey, ColorKey, ColorKey])}
+        </>
+      )}
 
       {/* 3x3 Top Face Grid (soft muted gold so side colors & arrows stay effortless to read) */}
       {data.uCells.map((colKey, idx) => {
