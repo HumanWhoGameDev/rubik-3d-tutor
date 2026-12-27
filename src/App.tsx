@@ -2,17 +2,25 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
   BookOpen,
   Boxes,
+  ChevronLeft,
+  ChevronRight,
   Compass,
   GitBranch,
+  Maximize2,
+  Minimize2,
   Palette,
+  PanelLeftClose,
+  PanelLeftOpen,
+  Pause,
+  Play,
   RotateCcw,
   Shuffle,
+  Sparkles,
+  Star,
   Timer,
 } from 'lucide-react';
 import bundledCatalog from '../data/algorithms.json';
-import {
-  AlgorithmLibraryPanel,
-} from './components/AlgorithmLibraryPanel';
+import { AlgorithmGridWorkspace } from './components/AlgorithmGridWorkspace';
 import { ColorInputPanel } from './components/ColorInputPanel';
 import {
   type CameraViewPreset,
@@ -46,17 +54,45 @@ import type {
 } from './engine/types';
 import { validateFacelets } from './engine/validator';
 
-type MainTab = 'tutor' | 'input' | 'library' | 'timer';
+type SidebarMenu = 'library' | 'tutor' | 'input' | 'timer';
+
+const FAVORITES_STORAGE_KEY = 'rubik-3d-tutor-favorites-v1';
 
 export function App() {
   const viewerRef = useRef<Cube3DViewerHandle | null>(null);
   const optimalWorkerRef = useRef<Worker | null>(null);
 
-  const [activeTab, setActiveTab] = useState<MainTab>('tutor');
+  const [activeMenu, setActiveMenu] = useState<SidebarMenu>('library');
+  const [sidebarOpen, setSidebarOpen] = useState(true);
+  const [is3DFullscreen, setIs3DFullscreen] = useState(false);
+
   const [catalog, setCatalog] = useState<AlgorithmsCatalog>(
     bundledCatalog as AlgorithmsCatalog
   );
   const [catalogSource, setCatalogSource] = useState<'github' | 'bundled'>('bundled');
+
+  const [favorites, setFavorites] = useState<string[]>(() => {
+    try {
+      const raw = localStorage.getItem(FAVORITES_STORAGE_KEY);
+      return raw ? (JSON.parse(raw) as string[]) : ['beg-right-trigger', 'beg-sune', 'pll-t'];
+    } catch {
+      return ['beg-right-trigger', 'beg-sune', 'pll-t'];
+    }
+  });
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(FAVORITES_STORAGE_KEY, JSON.stringify(favorites));
+    } catch {
+      // Ignore storage quota errors
+    }
+  }, [favorites]);
+
+  const toggleFavorite = useCallback((id: string) => {
+    setFavorites((prev) =>
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
+    );
+  }, []);
 
   // Initial state: check ?cube=... URL param for shareable states
   const initialStartCube = useMemo(() => {
@@ -75,31 +111,34 @@ export function App() {
     return createSolvedCube();
   }, []);
 
-  // Base scrambled cube (stepIdx === -1) and current displayed cube
   const [baseCubies, setBaseCubies] = useState<Cubie[]>(initialStartCube);
   const [displayCubies, setDisplayCubies] = useState<Cubie[]>(initialStartCube);
   const [editorFacelets, setEditorFacelets] = useState<Array<ColorKey | null>>(() =>
     cubeToFacelets(initialStartCube)
   );
 
-  // Solver playback state
+  // Solver / Preview playback state
   const [solveResult, setSolveResult] = useState<SolveResult | null>(() => {
-    const validOnStart = initialStartCube;
     const isInitialScrambled =
-      cubeToFacelets(validOnStart).join('') !==
+      cubeToFacelets(initialStartCube).join('') !==
       cubeToFacelets(createSolvedCube()).join('');
-    return isInitialScrambled ? solveBeginnerLayerByLayer(validOnStart) : null;
+    return isInitialScrambled ? solveBeginnerLayerByLayer(initialStartCube) : null;
   });
   const [currentStepIdx, setCurrentStepIdx] = useState<number>(-1);
   const [isPlaying, setIsPlaying] = useState(false);
   const [speedMultiplier, setSpeedMultiplier] = useState(1);
   const [isOptimalLoading, setIsOptimalLoading] = useState(false);
   const [copiedShare, setCopiedShare] = useState(false);
+
+  // Selected Library Item metadata for Left Detail Sidebar
   const [activePreviewId, setActivePreviewId] = useState<string | null>(null);
-  const [activePreviewTitle, setActivePreviewTitle] = useState<string | null>(null);
+  const [selectedAlg, setSelectedAlg] = useState<AlgorithmEntry | null>(null);
+  const [selectedStage, setSelectedStage] = useState<AlgorithmsCatalog['stages'][number] | null>(
+    null
+  );
+  const [activeNotationSymbol, setActiveNotationSymbol] = useState<string | null>(null);
   const [lastPreviewArrow, setLastPreviewArrow] = useState<string | null>(null);
 
-  // Smooth single-move transition event
   const transitionSeqRef = useRef(0);
   const [transitionEvent, setTransitionEvent] = useState<{
     id: number;
@@ -118,14 +157,13 @@ export function App() {
         setCatalogSource(payload.source === 'github' ? 'github' : 'bundled');
       })
       .catch(() => {
-        // Silently keep bundled catalog in offline/dev mode
+        // Keep bundled catalog in offline/dev mode
       });
     return () => {
       active = false;
     };
   }, []);
 
-  // Cleanup Web Worker on unmount
   useEffect(() => {
     return () => {
       optimalWorkerRef.current?.terminate();
@@ -142,7 +180,9 @@ export function App() {
     (targetCubies: Cubie[], mode: 'beginner' | 'optimal') => {
       setIsPlaying(false);
       setActivePreviewId(null);
-      setActivePreviewTitle(null);
+      setSelectedAlg(null);
+      setSelectedStage(null);
+      setActiveNotationSymbol(null);
       setLastPreviewArrow(null);
       setBaseCubies(targetCubies);
       setDisplayCubies(targetCubies);
@@ -152,11 +192,11 @@ export function App() {
       if (mode === 'beginner') {
         const res = solveBeginnerLayerByLayer(targetCubies);
         setSolveResult(res);
-        setActiveTab('tutor');
+        setActiveMenu('tutor');
+        setSidebarOpen(true);
         return;
       }
 
-      // Optimal Two-Phase via Web Worker so UI stays 60fps
       setIsOptimalLoading(true);
       if (!optimalWorkerRef.current) {
         optimalWorkerRef.current = new Worker(
@@ -172,7 +212,8 @@ export function App() {
         setIsOptimalLoading(false);
         if (ev.data.result) {
           setSolveResult(ev.data.result);
-          setActiveTab('tutor');
+          setActiveMenu('tutor');
+          setSidebarOpen(true);
         }
       };
       worker.addEventListener('message', handleMsg);
@@ -215,9 +256,7 @@ export function App() {
       if (!solveResult) return;
       setIsPlaying(false);
       const clamped = Math.max(-1, Math.min(targetIdx, solveResult.steps.length - 1));
-      const movesToApply = solveResult.steps
-        .slice(0, clamped + 1)
-        .map((s) => s.move);
+      const movesToApply = solveResult.steps.slice(0, clamped + 1).map((s) => s.move);
       const targetState = applyMoves(baseCubies, movesToApply);
       setCurrentStepIdx(clamped);
       setDisplayCubies(targetState);
@@ -239,7 +278,7 @@ export function App() {
     return () => clearTimeout(timer);
   }, [currentStepIdx, handleStepNext, isPlaying, solveResult, speedMultiplier]);
 
-  // Keyboard shortcuts (Left/Right arrows when not in Timer or Input)
+  // Keyboard shortcuts: ArrowLeft/Right, F (Fullscreen 3D), Esc (Exit Fullscreen)
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (
@@ -248,8 +287,17 @@ export function App() {
       ) {
         return;
       }
-      if (activeTab === 'timer') return;
-      if (e.key === 'ArrowRight') {
+      if (e.key === 'Escape' && is3DFullscreen) {
+        e.preventDefault();
+        setIs3DFullscreen(false);
+        return;
+      }
+      if (activeMenu === 'timer' && !is3DFullscreen) return;
+
+      if (e.key === 'f' || e.key === 'F') {
+        e.preventDefault();
+        setIs3DFullscreen((v) => !v);
+      } else if (e.key === 'ArrowRight') {
         e.preventDefault();
         handleStepNext();
       } else if (e.key === 'ArrowLeft') {
@@ -259,7 +307,7 @@ export function App() {
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [activeTab, handleStepNext, handleStepPrev]);
+  }, [activeMenu, handleStepNext, handleStepPrev, is3DFullscreen]);
 
   const handleTestNotationMove = useCallback(
     (mv: string) => {
@@ -267,8 +315,11 @@ export function App() {
       setSolveResult(null);
       setCurrentStepIdx(-1);
       setActivePreviewId(null);
-      setActivePreviewTitle(null);
+      setSelectedAlg(null);
+      setSelectedStage(null);
+      setActiveNotationSymbol(mv);
       setLastPreviewArrow(mv);
+      setSidebarOpen(true);
       const next = applyMove(displayCubies, mv);
       setBaseCubies(next);
       setEditorFacelets(cubeToFacelets(next));
@@ -277,7 +328,7 @@ export function App() {
     [displayCubies, triggerSingleMoveAnimation]
   );
 
-  const loadMovesPreviewInLibrary = useCallback(
+  const loadMovesPreview = useCallback(
     (
       previewId: string,
       title: string,
@@ -288,6 +339,7 @@ export function App() {
     ) => {
       setIsPlaying(false);
       setLastPreviewArrow(null);
+      setActiveNotationSymbol(null);
       const moves = parseAlgorithm(movesStr);
       const setup = invertAlgorithm(moves);
       const prepared = applyMoves(createSolvedCube(), setup);
@@ -308,7 +360,6 @@ export function App() {
       setEditorFacelets(cubeToFacelets(prepared));
       setCurrentStepIdx(-1);
       setActivePreviewId(previewId);
-      setActivePreviewTitle(title);
       setSolveResult({
         mode: 'beginner',
         steps,
@@ -316,6 +367,7 @@ export function App() {
         alreadySolved: false,
         durationMs: 0,
       });
+      setSidebarOpen(true);
       setCameraPreset(recommendedView);
       viewerRef.current?.setCameraPreset(recommendedView);
       if (autoPlay) {
@@ -325,9 +377,11 @@ export function App() {
     []
   );
 
-  const handlePreviewAlgorithmInPlace = useCallback(
+  const handleSelectAlgorithm = useCallback(
     (alg: AlgorithmEntry, autoPlay = false) => {
-      loadMovesPreviewInLibrary(
+      setSelectedAlg(alg);
+      setSelectedStage(null);
+      loadMovesPreview(
         alg.id,
         alg.nameTh,
         alg.moves,
@@ -336,12 +390,14 @@ export function App() {
         alg.category === 'beginner' || alg.category === 'f2l' ? 'default' : 'top-front'
       );
     },
-    [loadMovesPreviewInLibrary]
+    [loadMovesPreview]
   );
 
-  const handlePreviewStageInPlace = useCallback(
+  const handleSelectStage = useCallback(
     (stage: AlgorithmsCatalog['stages'][number], autoPlay = false) => {
-      loadMovesPreviewInLibrary(
+      setSelectedStage(stage);
+      setSelectedAlg(null);
+      loadMovesPreview(
         `stage-${stage.id}`,
         stage.titleTh,
         stage.demoMoves ?? "R U R' U'",
@@ -350,30 +406,14 @@ export function App() {
         stage.id <= 2 ? 'bottom-front' : stage.id >= 4 ? 'top-front' : 'default'
       );
     },
-    [loadMovesPreviewInLibrary]
-  );
-
-  const handlePreviewTriggerMoves = useCallback(
-    (trigId: string, title: string, moves: string, autoPlay = true) => {
-      loadMovesPreviewInLibrary(
-        trigId,
-        title,
-        moves,
-        `ทริกเกอร์ยอดนิยม: ${moves}`,
-        autoPlay,
-        'default'
-      );
-    },
-    [loadMovesPreviewInLibrary]
+    [loadMovesPreview]
   );
 
   const handleEditorChange = useCallback((next: Array<ColorKey | null>) => {
     setEditorFacelets(next);
-    // Live update 3D cube whenever all 54 slots are filled
     if (next.every((c) => c !== null)) {
       try {
-        const rebuilt = faceletsToCube(next as ColorKey[]);
-        setDisplayCubies(rebuilt);
+        setDisplayCubies(faceletsToCube(next as ColorKey[]));
       } catch {
         // Ignore partial invalid display
       }
@@ -394,285 +434,664 @@ export function App() {
     }
   }, [baseCubies]);
 
+  const resetCubeAll = useCallback(() => {
+    const solved = createSolvedCube();
+    setIsPlaying(false);
+    setBaseCubies(solved);
+    setDisplayCubies(solved);
+    setEditorFacelets(cubeToFacelets(solved));
+    setSolveResult(null);
+    setCurrentStepIdx(-1);
+    setActivePreviewId(null);
+    setSelectedAlg(null);
+    setSelectedStage(null);
+    setActiveNotationSymbol(null);
+    setLastPreviewArrow(null);
+  }, []);
+
+  const totalSteps = solveResult?.steps.length ?? 0;
   const upcomingStep =
-    solveResult && currentStepIdx + 1 < solveResult.steps.length
+    solveResult && currentStepIdx + 1 < totalSteps
       ? solveResult.steps[currentStepIdx + 1]
       : null;
-
+  const activeNotationMeta = useMemo(
+    () => catalog.notations.find((n) => n.symbol === activeNotationSymbol) ?? null,
+    [activeNotationSymbol, catalog.notations]
+  );
   const animDurationMs = Math.max(140, Math.round(380 / speedMultiplier));
 
-  return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col">
-      {/* Top Navbar */}
-      <header className="border-b border-slate-800/80 bg-slate-950/90 backdrop-blur-md sticky top-0 z-20">
-        <div className="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-400 via-blue-500 to-emerald-400 p-0.5 shadow-lg shadow-cyan-500/20">
-              <div className="w-full h-full bg-slate-950 rounded-[10px] flex items-center justify-center">
-                <Boxes className="w-5 h-5 text-cyan-400" />
-              </div>
-            </div>
-            <div>
-              <h1 className="text-base sm:text-lg font-bold tracking-tight text-white">
-                Rubik&apos;s 3D Tutor &amp; Solver
-              </h1>
-              <p className="text-[11px] text-slate-400">
-                สอนแก้รูบิก 3x3 ทีละชั้นแบบ 3D • ใส่สีทีละหน้า • คลังสูตรครบ • ตัวจับเวลา
-              </p>
-            </div>
-          </div>
+  const menuItems: Array<{
+    key: SidebarMenu;
+    label: string;
+    icon: React.ComponentType<{ className?: string }>;
+  }> = [
+    { key: 'library', label: 'คลังสูตร 3D', icon: BookOpen },
+    { key: 'tutor', label: 'สอนแก้ 3D', icon: Boxes },
+    { key: 'input', label: 'ใส่สีทีละหน้า', icon: Palette },
+    { key: 'timer', label: 'จับเวลา', icon: Timer },
+  ];
 
-          <div className="flex items-center gap-2 text-[11px]">
-            <span className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-900 border border-slate-800 text-slate-300">
-              <span className="w-2 h-2 rounded-full bg-amber-400" />
-              Cloudflare Frontend
-            </span>
-            <span className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-900 border border-slate-800 text-slate-300">
-              <GitBranch className="w-3 h-3 text-slate-300" />
-              GitHub Backend
-            </span>
+  const handleMenuClick = (key: SidebarMenu) => {
+    if (activeMenu === key && sidebarOpen) {
+      // Keep sidebar open if toggling? Better: always ensure open when switching
+      setSidebarOpen(true);
+    } else {
+      setActiveMenu(key);
+      setSidebarOpen(true);
+    }
+  };
+
+  return (
+    <div className="min-h-screen lg:h-screen bg-slate-950 text-slate-100 flex flex-col lg:overflow-hidden">
+      {/* VS Code Slim Title Bar */}
+      <header className="h-11 shrink-0 border-b border-slate-800/90 bg-slate-950 px-3 flex items-center justify-between gap-2 z-20">
+        <div className="flex items-center gap-2.5 min-w-0">
+          <button
+            type="button"
+            onClick={() => setSidebarOpen((v) => !v)}
+            className="hidden lg:inline-flex p-1.5 rounded-lg hover:bg-slate-800 text-slate-400 hover:text-white transition cursor-pointer"
+            title={sidebarOpen ? 'ซ่อนแถบซ้าย' : 'แสดงแถบซ้าย'}
+          >
+            {sidebarOpen ? (
+              <PanelLeftClose className="w-4 h-4" />
+            ) : (
+              <PanelLeftOpen className="w-4 h-4" />
+            )}
+          </button>
+          <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-cyan-400 via-blue-500 to-emerald-400 p-0.5 shrink-0">
+            <div className="w-full h-full bg-slate-950 rounded-[6px] flex items-center justify-center">
+              <Boxes className="w-4 h-4 text-cyan-400" />
+            </div>
           </div>
+          <h1 className="text-xs sm:text-sm font-bold tracking-tight text-white truncate">
+            Rubik&apos;s 3D Tutor &amp; Solver
+          </h1>
+          <span className="hidden md:inline-block text-[11px] text-slate-500 truncate">
+            — VS Code Split View &amp; YouTube Fullscreen 3D
+          </span>
+        </div>
+
+        <div className="flex items-center gap-1.5">
+          <button
+            type="button"
+            onClick={handleQuickScrambleAndSolve}
+            className="px-2.5 py-1 rounded-lg bg-cyan-600/90 hover:bg-cyan-500 text-white text-[11px] font-semibold inline-flex items-center gap-1.5 transition cursor-pointer"
+          >
+            <Shuffle className="w-3 h-3" />
+            <span className="hidden sm:inline">สุ่ม &amp; สอนแก้</span>
+            <span className="sm:hidden">สุ่มแก้</span>
+          </button>
+          <button
+            type="button"
+            onClick={resetCubeAll}
+            className="p-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 hover:text-white transition cursor-pointer"
+            title="รีเซ็ตลูกบาศก์เต็ม 6 หน้า"
+          >
+            <RotateCcw className="w-3.5 h-3.5" />
+          </button>
+          <button
+            type="button"
+            onClick={() => setIs3DFullscreen(true)}
+            className="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-cyan-300 text-[11px] font-semibold inline-flex items-center gap-1 transition cursor-pointer"
+            title="ขยาย 3D เต็มจอเหมือน YouTube (กด F)"
+          >
+            <Maximize2 className="w-3.5 h-3.5" />
+            <span className="hidden sm:inline">3D เต็มจอ</span>
+          </button>
+          <span className="hidden xl:inline-flex items-center gap-1 px-2 py-1 rounded-md bg-slate-900 border border-slate-800 text-[10px] text-slate-400">
+            <GitBranch className="w-3 h-3" />
+            GitHub + Cloudflare
+          </span>
         </div>
       </header>
 
-      {/* Main Workspace Grid */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-4 py-4 grid grid-cols-1 lg:grid-cols-12 gap-4">
-        {/* Left/Center: 3D Interactive Stage */}
-        <section className="lg:col-span-7 flex flex-col gap-3">
-          <div className="relative rounded-2xl border border-slate-800 bg-[radial-gradient(ellipse_at_top,_rgba(34,211,238,0.12),_rgba(15,23,42,0.95)_65%)] overflow-hidden h-[390px] sm:h-[490px] lg:h-[560px] shadow-2xl">
-            <Cube3DViewer
-              ref={viewerRef}
-              cubies={displayCubies}
-              transitionEvent={transitionEvent}
-              previewArrowMove={upcomingStep?.move ?? lastPreviewArrow}
-              highlightCubieIds={upcomingStep?.highlightCubieIds}
-              animationDurationMs={animDurationMs}
-              cameraPreset={cameraPreset}
-            />
+      {/* Mobile Menu Strip */}
+      <nav className="lg:hidden grid grid-cols-4 gap-1 border-b border-slate-800 bg-slate-900/90 p-1.5">
+        {menuItems.map(({ key, label, icon: Icon }) => (
+          <button
+            key={key}
+            type="button"
+            onClick={() => setActiveMenu(key)}
+            className={`py-1.5 px-1 rounded-lg flex flex-col items-center gap-0.5 text-[10px] font-semibold ${
+              activeMenu === key
+                ? 'bg-cyan-500/20 text-cyan-200 border border-cyan-500/40'
+                : 'text-slate-400'
+            }`}
+          >
+            <Icon className="w-3.5 h-3.5" />
+            <span className="truncate max-w-full">{label}</span>
+          </button>
+        ))}
+      </nav>
 
-            {/* Top-left HUD: Live upcoming move callout */}
-            <div className="absolute top-3 left-3 right-3 flex items-start justify-between pointer-events-none gap-2">
-              <div className="pointer-events-auto rounded-xl bg-slate-950/80 backdrop-blur-md border border-slate-800/90 px-3 py-2 shadow-lg">
-                {upcomingStep ? (
-                  <div className="flex items-center gap-2.5">
-                    <span className="px-2.5 py-1 rounded-lg bg-cyan-500/20 border border-cyan-400/50 font-mono text-lg font-bold text-amber-300">
-                      {upcomingStep.move}
-                    </span>
-                    <div>
-                      <div className="text-[11px] font-bold text-cyan-300">
-                        ท่าถัดไป (ลูกศรสีฟ้าบน 3D)
-                      </div>
-                      <div className="text-xs text-slate-200">
-                        {describeMoveTh(upcomingStep.move)}
-                      </div>
-                    </div>
-                  </div>
-                ) : (
-                  <div className="text-xs text-slate-300 flex items-center gap-1.5">
-                    <Compass className="w-3.5 h-3.5 text-cyan-400" />
-                    ลากเพื่อหมุนมุมมอง 360° • ซูมด้วยล้อเมาส์
-                  </div>
-                )}
-              </div>
-
-              {/* Quick 3D Action Buttons */}
-              <div className="pointer-events-auto flex items-center gap-1.5">
-                <button
-                  type="button"
-                  onClick={handleQuickScrambleAndSolve}
-                  className="px-2.5 py-1.5 rounded-xl bg-slate-950/85 hover:bg-slate-800 border border-slate-700 text-xs text-cyan-300 font-medium inline-flex items-center gap-1.5 shadow cursor-pointer transition"
-                  title="สุ่มสลับลูกบาศก์และสร้างขั้นตอนสอนแก้ทันที"
-                >
-                  <Shuffle className="w-3.5 h-3.5" />
-                  สุ่ม &amp; สอนแก้
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    const solved = createSolvedCube();
-                    setIsPlaying(false);
-                    setBaseCubies(solved);
-                    setDisplayCubies(solved);
-                    setEditorFacelets(cubeToFacelets(solved));
-                    setSolveResult(null);
-                    setCurrentStepIdx(-1);
-                    setActivePreviewId(null);
-                    setActivePreviewTitle(null);
-                    setLastPreviewArrow(null);
-                  }}
-                  className="p-1.5 rounded-xl bg-slate-950/85 hover:bg-slate-800 border border-slate-700 text-slate-300 hover:text-white shadow cursor-pointer transition"
-                  title="รีเซ็ตลูกบาศก์เต็ม 6 หน้า"
-                >
-                  <RotateCcw className="w-4 h-4" />
-                </button>
-              </div>
-            </div>
-
-            {/* Bottom HUD: Camera angle presets + quick move pad */}
-            <div className="absolute bottom-3 left-3 right-3 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
-              <div className="pointer-events-auto flex items-center gap-1 rounded-xl bg-slate-950/85 backdrop-blur-md border border-slate-800 p-1">
-                {(
-                  [
-                    ['default', 'มุมหลัก'],
-                    ['bottom-front', 'มองชั้นล่าง (ขาว)'],
-                    ['top-front', 'มองชั้นบน (เหลือง)'],
-                  ] as Array<[CameraViewPreset, string]>
-                ).map(([preset, label]) => (
-                  <button
-                    key={preset}
-                    type="button"
-                    onClick={() => {
-                      setCameraPreset(preset);
-                      viewerRef.current?.setCameraPreset(preset);
-                    }}
-                    className={`px-2 py-1 rounded-lg text-[11px] font-medium transition cursor-pointer ${
-                      cameraPreset === preset
-                        ? 'bg-cyan-500/20 text-cyan-300'
-                        : 'text-slate-400 hover:text-slate-200'
-                    }`}
-                  >
-                    {label}
-                  </button>
-                ))}
-              </div>
-
-              <div className="pointer-events-auto hidden sm:flex items-center gap-1 rounded-xl bg-slate-950/85 backdrop-blur-md border border-slate-800 p-1">
-                {['R', "R'", 'U', "U'", 'F', "F'"].map((mv) => (
-                  <button
-                    key={mv}
-                    type="button"
-                    onClick={() => handleTestNotationMove(mv)}
-                    className="w-7 h-7 rounded-lg bg-slate-900 hover:bg-cyan-600 text-amber-300 hover:text-white font-mono text-xs font-bold transition cursor-pointer"
-                    title={`ลองหมุน ${mv}`}
-                  >
-                    {mv}
-                  </button>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Right Panel: Navigation Tabs & Tool Panels */}
-        <aside className="lg:col-span-5 flex flex-col gap-3">
-          {/* 4 Main Tabs */}
-          <div className="grid grid-cols-4 gap-1.5 rounded-2xl bg-slate-900/90 border border-slate-800 p-1.5">
-            {(
-              [
-                ['tutor', 'สอนแก้ 3D', Boxes],
-                ['input', 'ใส่สีทีละหน้า', Palette],
-                ['library', 'คลังสูตร', BookOpen],
-                ['timer', 'จับเวลา', Timer],
-              ] as Array<[MainTab, string, React.ComponentType<{ className?: string }>]>
-            ).map(([tabKey, label, Icon]) => {
-              const active = activeTab === tabKey;
+      {/* VS Code Main Body */}
+      <div className="flex-1 flex flex-col lg:flex-row min-h-0 lg:overflow-hidden">
+        {/* 1. Far-Left VS Code Activity Bar (Desktop) */}
+        <aside className="hidden lg:flex w-14 shrink-0 border-r border-slate-800/90 bg-slate-950 flex-col items-center justify-between py-2">
+          <div className="flex flex-col items-center gap-1 w-full">
+            {menuItems.map(({ key, label, icon: Icon }) => {
+              const active = activeMenu === key;
               return (
                 <button
-                  key={tabKey}
+                  key={key}
                   type="button"
-                  onClick={() => setActiveTab(tabKey)}
-                  className={`py-2 px-1.5 rounded-xl flex flex-col items-center justify-center gap-1 text-[11px] font-semibold transition cursor-pointer ${
+                  onClick={() => handleMenuClick(key)}
+                  title={label}
+                  className={`relative w-full py-3 flex flex-col items-center justify-center gap-1 transition cursor-pointer ${
                     active
-                      ? 'bg-gradient-to-b from-cyan-500/25 to-blue-600/20 text-cyan-200 border border-cyan-500/40 shadow'
-                      : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/50'
+                      ? 'text-cyan-300 bg-slate-900/80'
+                      : 'text-slate-500 hover:text-slate-200 hover:bg-slate-900/40'
                   }`}
                 >
-                  <Icon className="w-4 h-4" />
-                  <span className="truncate max-w-full">{label}</span>
+                  {active && (
+                    <span className="absolute left-0 top-1.5 bottom-1.5 w-0.5 bg-cyan-400 rounded-r" />
+                  )}
+                  <Icon className="w-5 h-5" />
+                  <span className="text-[9px] font-medium leading-none">{label.split(' ')[0]}</span>
                 </button>
               );
             })}
           </div>
 
-          {/* Active Panel Container */}
-          <div className="rounded-2xl border border-slate-800 bg-slate-900/40 p-3.5 sm:p-4 flex-1">
-            {activeTab === 'tutor' && (
-              <StepControllerPanel
-                solveResult={solveResult}
-                currentStepIdx={currentStepIdx}
-                isPlaying={isPlaying}
-                speedMultiplier={speedMultiplier}
-                isOptimalLoading={isOptimalLoading}
-                onPrev={handleStepPrev}
-                onNext={handleStepNext}
-                onTogglePlay={() => setIsPlaying((p) => !p)}
-                onJumpToStep={handleJumpToStep}
-                onChangeSpeed={setSpeedMultiplier}
-                onSolveCurrent={(mode) => solveCubeWithMode(baseCubies, mode)}
-                onQuickScrambleAndSolve={handleQuickScrambleAndSolve}
-                onCopyShareLink={handleCopyShareLink}
-                copiedShare={copiedShare}
-              />
-            )}
-
-            {activeTab === 'input' && (
-              <ColorInputPanel
-                facelets={editorFacelets}
-                onChangeFacelets={handleEditorChange}
-                onApplyAndSolve={(validFacelets, mode) =>
-                  solveCubeWithMode(faceletsToCube(validFacelets), mode)
-                }
-                onRandomScramble={() => {
-                  const scrambled = applyMoves(
-                    createSolvedCube(),
-                    generateRandomScramble(20)
-                  );
-                  const f = cubeToFacelets(scrambled);
-                  setEditorFacelets(f);
-                  setBaseCubies(scrambled);
-                  setDisplayCubies(scrambled);
-                  setSolveResult(null);
-                  setCurrentStepIdx(-1);
-                }}
-                onResetSolved={() => {
-                  const solved = createSolvedCube();
-                  const f = cubeToFacelets(solved);
-                  setEditorFacelets(f);
-                  setBaseCubies(solved);
-                  setDisplayCubies(solved);
-                  setSolveResult(null);
-                  setCurrentStepIdx(-1);
-                }}
-              />
-            )}
-
-            {activeTab === 'library' && (
-              <AlgorithmLibraryPanel
-                catalog={catalog}
-                catalogSource={catalogSource}
-                activePreviewId={activePreviewId}
-                activePreviewTitle={activePreviewTitle}
-                activeStepIdx={currentStepIdx}
-                activeTotalSteps={solveResult?.steps.length ?? 0}
-                isPlaying={isPlaying}
-                onTestMove={handleTestNotationMove}
-                onPreviewAlgorithmInPlace={handlePreviewAlgorithmInPlace}
-                onPreviewStageInPlace={handlePreviewStageInPlace}
-                onPreviewTriggerMoves={handlePreviewTriggerMoves}
-                onDemoPrev={handleStepPrev}
-                onDemoNext={handleStepNext}
-                onDemoTogglePlay={() => setIsPlaying((p) => !p)}
-                onDemoReset={() => handleJumpToStep(-1)}
-                onOpenFullTutor={() => setActiveTab('tutor')}
-              />
-            )}
-
-            {activeTab === 'timer' && (
-              <SpeedcubeTimerPanel
-                onApplyScrambleTo3D={(moves) => {
-                  const scrambled = applyMoves(createSolvedCube(), moves);
-                  setIsPlaying(false);
-                  setBaseCubies(scrambled);
-                  setDisplayCubies(scrambled);
-                  setEditorFacelets(cubeToFacelets(scrambled));
-                  setSolveResult(null);
-                  setCurrentStepIdx(-1);
-                }}
-              />
-            )}
-          </div>
+          <button
+            type="button"
+            onClick={() => setIs3DFullscreen((v) => !v)}
+            title="ขยาย 3D เต็มจอเหมือน YouTube (F)"
+            className="w-full py-3 flex flex-col items-center gap-1 text-slate-400 hover:text-cyan-300 transition cursor-pointer"
+          >
+            <Maximize2 className="w-5 h-5" />
+            <span className="text-[9px]">เต็มจอ</span>
+          </button>
         </aside>
-      </main>
+
+        {/* 2. Left Primary Sidebar: 3D Cube Viewport + Details & Active Menu */}
+        {(sidebarOpen || is3DFullscreen) && (
+          <aside
+            className={
+              sidebarOpen
+                ? 'w-full lg:w-[370px] xl:w-[410px] shrink-0 border-b lg:border-b-0 lg:border-r border-slate-800/90 bg-slate-950/90 flex flex-col lg:min-h-0'
+                : 'contents'
+            }
+          >
+            {/* 3D Cube Container — Expands seamlessly into YouTube Fullscreen when is3DFullscreen=true! */}
+            <div
+              className={
+                is3DFullscreen
+                  ? 'fixed inset-0 z-50 bg-slate-950 flex flex-col'
+                  : 'relative shrink-0 h-[290px] sm:h-[320px] lg:h-[300px] xl:h-[325px] border-b border-slate-800/90 bg-[radial-gradient(ellipse_at_top,_rgba(34,211,238,0.13),_rgba(2,6,23,0.98)_70%)] overflow-hidden'
+              }
+            >
+              {/* Fullscreen Top Header */}
+              {is3DFullscreen && (
+                <div className="shrink-0 h-12 px-4 border-b border-slate-800/80 bg-slate-950/90 backdrop-blur-md flex items-center justify-between gap-3 z-10">
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <Boxes className="w-5 h-5 text-cyan-400 shrink-0" />
+                    <span className="text-sm font-bold text-white truncate">
+                      {selectedAlg?.nameTh ??
+                        selectedStage?.titleTh ??
+                        solveResult?.steps[Math.max(0, currentStepIdx + 1)]?.stageTitle ??
+                        'มุมมอง 3D เต็มจอ (YouTube Player Mode)'}
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <div className="hidden sm:flex items-center gap-1 rounded-lg bg-slate-900 border border-slate-800 p-0.5">
+                      {[0.5, 1, 1.5, 2].map((spd) => (
+                        <button
+                          key={spd}
+                          type="button"
+                          onClick={() => setSpeedMultiplier(spd)}
+                          className={`px-2 py-0.5 rounded text-[11px] font-mono cursor-pointer ${
+                            speedMultiplier === spd
+                              ? 'bg-cyan-500/25 text-cyan-300'
+                              : 'text-slate-400 hover:text-white'
+                          }`}
+                        >
+                          {spd}x
+                        </button>
+                      ))}
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setIs3DFullscreen(false)}
+                      className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+                    >
+                      <Minimize2 className="w-4 h-4" />
+                      ย่อกลับ (Esc)
+                    </button>
+                  </div>
+                </div>
+              )}
+
+              {/* The single live Three.js Canvas */}
+              <div
+                className={
+                  is3DFullscreen
+                    ? 'relative flex-1 min-h-0 bg-[radial-gradient(ellipse_at_center,_rgba(34,211,238,0.14),_rgba(2,6,23,1)_70%)]'
+                    : 'relative h-full w-full'
+                }
+              >
+                <Cube3DViewer
+                  ref={viewerRef}
+                  cubies={displayCubies}
+                  transitionEvent={transitionEvent}
+                  previewArrowMove={upcomingStep?.move ?? lastPreviewArrow}
+                  highlightCubieIds={upcomingStep?.highlightCubieIds}
+                  animationDurationMs={animDurationMs}
+                  cameraPreset={cameraPreset}
+                />
+
+                {/* Top HUD inside 3D stage */}
+                <div className="absolute top-2.5 left-2.5 right-2.5 flex items-start justify-between pointer-events-none gap-2">
+                  <div className="pointer-events-auto rounded-xl bg-slate-950/80 backdrop-blur-md border border-slate-800 px-2.5 py-1.5 shadow">
+                    {upcomingStep ? (
+                      <div className="flex items-center gap-2">
+                        <span className="px-2 py-0.5 rounded-md bg-cyan-500/20 border border-cyan-400/50 font-mono text-sm font-bold text-amber-300">
+                          {upcomingStep.move}
+                        </span>
+                        <div className="text-[11px] text-slate-200 leading-tight">
+                          {describeMoveTh(upcomingStep.move)}
+                        </div>
+                      </div>
+                    ) : lastPreviewArrow ? (
+                      <div className="flex items-center gap-2">
+                        <span className="px-2 py-0.5 rounded-md bg-cyan-500/20 border border-cyan-400/50 font-mono text-sm font-bold text-amber-300">
+                          {lastPreviewArrow}
+                        </span>
+                        <div className="text-[11px] text-slate-200">
+                          {describeMoveTh(lastPreviewArrow)}
+                        </div>
+                      </div>
+                    ) : (
+                      <div className="text-[11px] text-slate-300 flex items-center gap-1.5">
+                        <Compass className="w-3.5 h-3.5 text-cyan-400" />
+                        ลากเพื่อหมุน 360° • ซูมได้
+                      </div>
+                    )}
+                  </div>
+                </div>
+
+                {/* Bottom Overlay Bar (Normal sidebar view: Camera presets + YouTube Fullscreen icon) */}
+                {!is3DFullscreen && (
+                  <div className="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between gap-1.5 pointer-events-none">
+                    <div className="pointer-events-auto flex items-center gap-0.5 rounded-lg bg-slate-950/85 backdrop-blur-md border border-slate-800 p-0.5">
+                      {(
+                        [
+                          ['default', 'หลัก'],
+                          ['bottom-front', 'ล่าง (ขาว)'],
+                          ['top-front', 'บน (เหลือง)'],
+                        ] as Array<[CameraViewPreset, string]>
+                      ).map(([preset, label]) => (
+                        <button
+                          key={preset}
+                          type="button"
+                          onClick={() => {
+                            setCameraPreset(preset);
+                            viewerRef.current?.setCameraPreset(preset);
+                          }}
+                          className={`px-2 py-1 rounded-md text-[10px] font-medium transition cursor-pointer ${
+                            cameraPreset === preset
+                              ? 'bg-cyan-500/25 text-cyan-200'
+                              : 'text-slate-400 hover:text-white'
+                          }`}
+                        >
+                          {label}
+                        </button>
+                      ))}
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => setIs3DFullscreen(true)}
+                      title="ขยาย 3D เต็มจอเหมือน YouTube (F)"
+                      className="pointer-events-auto p-1.5 rounded-lg bg-slate-950/90 hover:bg-cyan-600 border border-slate-700 text-slate-200 hover:text-white shadow transition cursor-pointer"
+                    >
+                      <Maximize2 className="w-4 h-4" />
+                    </button>
+                  </div>
+                )}
+              </div>
+
+              {/* YouTube-Style Fullscreen Bottom Player Bar */}
+              {is3DFullscreen && (
+                <div className="shrink-0 border-t border-slate-800/90 bg-slate-950/95 px-4 py-3 flex flex-col gap-2.5 z-10">
+                  {/* Clickable Progress Bar like YouTube Timeline */}
+                  {totalSteps > 0 && (
+                    <div className="flex items-center gap-1.5 w-full">
+                      {solveResult!.steps.map((s, idx) => {
+                        const done = idx <= currentStepIdx;
+                        const isNext = idx === currentStepIdx + 1;
+                        return (
+                          <button
+                            key={s.index}
+                            type="button"
+                            onClick={() => handleJumpToStep(idx)}
+                            title={`${idx + 1}. ${s.move} — ${s.substepTitle}`}
+                            className={`h-2 flex-1 rounded-full transition cursor-pointer ${
+                              isNext
+                                ? 'bg-amber-400 scale-y-125'
+                                : done
+                                  ? 'bg-cyan-400'
+                                  : 'bg-slate-800 hover:bg-slate-600'
+                            }`}
+                          />
+                        );
+                      })}
+                    </div>
+                  )}
+
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    {/* Left YouTube Transport Buttons */}
+                    <div className="flex items-center gap-2">
+                      {totalSteps > 0 && (
+                        <>
+                          <button
+                            type="button"
+                            onClick={() => handleJumpToStep(-1)}
+                            className="p-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 cursor-pointer"
+                            title="เริ่มใหม่"
+                          >
+                            <RotateCcw className="w-4 h-4" />
+                          </button>
+                          <button
+                            type="button"
+                            disabled={currentStepIdx < 0}
+                            onClick={handleStepPrev}
+                            className="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 disabled:opacity-40 text-white text-xs font-bold inline-flex items-center gap-1 cursor-pointer"
+                          >
+                            <ChevronLeft className="w-4 h-4" />
+                            ย้อนกลับ
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setIsPlaying((p) => !p)}
+                            className={`px-4 py-2 rounded-lg text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer ${
+                              isPlaying
+                                ? 'bg-amber-500 hover:bg-amber-400 text-slate-950'
+                                : 'bg-cyan-600 hover:bg-cyan-500 text-white'
+                            }`}
+                          >
+                            {isPlaying ? (
+                              <>
+                                <Pause className="w-4 h-4 fill-current" />
+                                หยุด
+                              </>
+                            ) : (
+                              <>
+                                <Play className="w-4 h-4 fill-current" />
+                                เล่น
+                              </>
+                            )}
+                          </button>
+                          <button
+                            type="button"
+                            disabled={currentStepIdx >= totalSteps - 1}
+                            onClick={handleStepNext}
+                            className="px-3 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 disabled:opacity-40 text-white text-xs font-bold inline-flex items-center gap-1 cursor-pointer"
+                          >
+                            ถัดไป
+                            <ChevronRight className="w-4 h-4" />
+                          </button>
+                          <span className="font-mono text-xs text-slate-400 ml-1">
+                            {Math.max(0, currentStepIdx + 1)} / {totalSteps}
+                          </span>
+                        </>
+                      )}
+                    </div>
+
+                    {/* Center Explanation */}
+                    {upcomingStep && (
+                      <div className="flex items-center gap-2 text-xs text-slate-200 max-w-xl truncate">
+                        <span className="px-2 py-0.5 rounded bg-cyan-500/20 border border-cyan-400/50 font-mono font-bold text-amber-300">
+                          {upcomingStep.move}
+                        </span>
+                        <span className="truncate">{upcomingStep.explanationTh}</span>
+                      </div>
+                    )}
+
+                    {/* Right Camera & Minimize */}
+                    <div className="flex items-center gap-1.5">
+                      {(
+                        [
+                          ['default', 'หลัก'],
+                          ['bottom-front', 'ล่าง'],
+                          ['top-front', 'บน'],
+                        ] as Array<[CameraViewPreset, string]>
+                      ).map(([preset, label]) => (
+                        <button
+                          key={preset}
+                          type="button"
+                          onClick={() => {
+                            setCameraPreset(preset);
+                            viewerRef.current?.setCameraPreset(preset);
+                          }}
+                          className={`px-2.5 py-1.5 rounded-lg text-xs cursor-pointer ${
+                            cameraPreset === preset
+                              ? 'bg-cyan-500/20 text-cyan-200 border border-cyan-500/40'
+                              : 'bg-slate-900 text-slate-400 hover:text-white border border-slate-800'
+                          }`}
+                        >
+                          {label}
+                        </button>
+                      ))}
+                      <button
+                        type="button"
+                        onClick={() => setIs3DFullscreen(false)}
+                        className="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white cursor-pointer"
+                        title="ย่อกลับ (Esc)"
+                      >
+                        <Minimize2 className="w-4 h-4" />
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* Bottom half of Left Sidebar: Details & Active Menu */}
+            {sidebarOpen && (
+              <div className="flex-1 overflow-y-auto p-3 flex flex-col gap-3">
+                {/* Library Mode Details Panel */}
+                {activeMenu === 'library' && (
+                  <div className="flex flex-col gap-3">
+                    {selectedAlg ? (
+                      <div className="rounded-xl bg-slate-900/90 border border-slate-800 p-3 flex flex-col gap-2.5">
+                        <div className="flex items-start justify-between gap-2">
+                          <div>
+                            <span className="text-[10px] uppercase font-mono px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-300">
+                              {selectedAlg.category}
+                            </span>
+                            <h3 className="text-sm font-bold text-white mt-1">
+                              {selectedAlg.nameTh}
+                            </h3>
+                            <div className="text-[11px] text-slate-400">{selectedAlg.name}</div>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => toggleFavorite(selectedAlg.id)}
+                            className={`p-1.5 rounded-lg border cursor-pointer ${
+                              favorites.includes(selectedAlg.id)
+                                ? 'bg-yellow-500/15 border-yellow-500/40 text-yellow-400'
+                                : 'bg-slate-950 border-slate-800 text-slate-400 hover:text-yellow-400'
+                            }`}
+                          >
+                            <Star
+                              className={`w-4 h-4 ${
+                                favorites.includes(selectedAlg.id) ? 'fill-current' : ''
+                              }`}
+                            />
+                          </button>
+                        </div>
+
+                        <div className="rounded-lg bg-slate-950 border border-slate-800 px-3 py-2 font-mono text-sm font-bold text-amber-300">
+                          {selectedAlg.moves}
+                        </div>
+
+                        <p className="text-xs text-slate-300 leading-relaxed">
+                          <strong className="text-white">ใช้เมื่อ:</strong> {selectedAlg.whenToUseTh}
+                        </p>
+                        {selectedAlg.tipsTh && (
+                          <p className="text-[11px] text-cyan-300 flex items-start gap-1.5 bg-cyan-950/30 border border-cyan-500/20 rounded-lg p-2">
+                            <Sparkles className="w-3.5 h-3.5 shrink-0 mt-0.5" />
+                            <span>{selectedAlg.tipsTh}</span>
+                          </p>
+                        )}
+                      </div>
+                    ) : selectedStage ? (
+                      <div className="rounded-xl bg-slate-900/90 border border-slate-800 p-3 flex flex-col gap-2">
+                        <div className="text-xs font-bold text-cyan-300">{selectedStage.titleTh}</div>
+                        <p className="text-xs text-slate-300 leading-relaxed">{selectedStage.goalTh}</p>
+                        <div className="rounded-lg bg-slate-950 border border-slate-800 px-2.5 py-1.5 font-mono text-xs text-amber-300">
+                          {selectedStage.keyFormula}
+                        </div>
+                      </div>
+                    ) : activeNotationMeta ? (
+                      <div className="rounded-xl bg-slate-900/90 border border-slate-800 p-3 flex flex-col gap-2">
+                        <div className="flex items-center gap-2">
+                          <span className="px-2.5 py-1 rounded-lg bg-slate-950 border border-slate-800 font-mono text-base font-bold text-amber-300">
+                            {activeNotationMeta.symbol}
+                          </span>
+                          <div>
+                            <div className="text-xs font-bold text-white">
+                              {activeNotationMeta.titleTh}
+                            </div>
+                            <div className="text-[11px] text-slate-400">
+                              {activeNotationMeta.faceTh}
+                            </div>
+                          </div>
+                        </div>
+                        <p className="text-xs text-slate-300">{activeNotationMeta.directionTh}</p>
+                      </div>
+                    ) : (
+                      <div className="rounded-xl bg-slate-900/70 border border-dashed border-slate-800 p-3.5 text-xs text-slate-400 leading-relaxed">
+                        <div className="font-semibold text-slate-200 mb-1">
+                          วิธีใช้งานตารางสูตร 3D
+                        </div>
+                        คลิกการ์ดสูตรหรือรหัสหมุนทางด้านขวา เพื่อตั้งโจทย์บนลูกบาศก์ 3D ด้านบนพร้อมคำอธิบายละเอียดตรงนี้ หรือกดปุ่ม{' '}
+                        <strong className="text-cyan-300">3D เต็มจอ</strong> เพื่อดูแบบเต็มหน้าจอเหมือน YouTube!
+                      </div>
+                    )}
+
+                    {/* Step Playback Controls inside Left Sidebar */}
+                    {solveResult && totalSteps > 0 && (
+                      <StepControllerPanel
+                        solveResult={solveResult}
+                        currentStepIdx={currentStepIdx}
+                        isPlaying={isPlaying}
+                        speedMultiplier={speedMultiplier}
+                        isOptimalLoading={isOptimalLoading}
+                        onPrev={handleStepPrev}
+                        onNext={handleStepNext}
+                        onTogglePlay={() => setIsPlaying((p) => !p)}
+                        onJumpToStep={handleJumpToStep}
+                        onChangeSpeed={setSpeedMultiplier}
+                        onSolveCurrent={(mode) => solveCubeWithMode(baseCubies, mode)}
+                        onQuickScrambleAndSolve={handleQuickScrambleAndSolve}
+                        onCopyShareLink={handleCopyShareLink}
+                        copiedShare={copiedShare}
+                      />
+                    )}
+
+                    {/* Quick interactive move pad */}
+                    <div className="rounded-xl bg-slate-900/60 border border-slate-800 p-2.5">
+                      <div className="text-[10px] text-slate-400 mb-1.5 font-semibold">
+                        ปุ่มทดสอบหมุนด่วน:
+                      </div>
+                      <div className="grid grid-cols-6 gap-1">
+                        {['R', "R'", 'U', "U'", 'F', "F'", 'L', "L'", 'D', "D'", 'M', "M'"].map(
+                          (mv) => (
+                            <button
+                              key={mv}
+                              type="button"
+                              onClick={() => handleTestNotationMove(mv)}
+                              className="py-1.5 rounded-lg bg-slate-950 hover:bg-cyan-600 border border-slate-800 font-mono text-xs font-bold text-amber-300 hover:text-white transition cursor-pointer"
+                            >
+                              {mv}
+                            </button>
+                          )
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {/* Tutor Mode */}
+                {activeMenu === 'tutor' && (
+                  <StepControllerPanel
+                    solveResult={solveResult}
+                    currentStepIdx={currentStepIdx}
+                    isPlaying={isPlaying}
+                    speedMultiplier={speedMultiplier}
+                    isOptimalLoading={isOptimalLoading}
+                    onPrev={handleStepPrev}
+                    onNext={handleStepNext}
+                    onTogglePlay={() => setIsPlaying((p) => !p)}
+                    onJumpToStep={handleJumpToStep}
+                    onChangeSpeed={setSpeedMultiplier}
+                    onSolveCurrent={(mode) => solveCubeWithMode(baseCubies, mode)}
+                    onQuickScrambleAndSolve={handleQuickScrambleAndSolve}
+                    onCopyShareLink={handleCopyShareLink}
+                    copiedShare={copiedShare}
+                  />
+                )}
+
+                {/* Face-by-face Color Input Mode */}
+                {activeMenu === 'input' && (
+                  <ColorInputPanel
+                    facelets={editorFacelets}
+                    onChangeFacelets={handleEditorChange}
+                    onApplyAndSolve={(validFacelets, mode) =>
+                      solveCubeWithMode(faceletsToCube(validFacelets), mode)
+                    }
+                    onRandomScramble={() => {
+                      const scrambled = applyMoves(
+                        createSolvedCube(),
+                        generateRandomScramble(20)
+                      );
+                      const f = cubeToFacelets(scrambled);
+                      setEditorFacelets(f);
+                      setBaseCubies(scrambled);
+                      setDisplayCubies(scrambled);
+                      setSolveResult(null);
+                      setCurrentStepIdx(-1);
+                    }}
+                    onResetSolved={resetCubeAll}
+                  />
+                )}
+
+                {/* Speedcube Timer Mode */}
+                {activeMenu === 'timer' && (
+                  <SpeedcubeTimerPanel
+                    onApplyScrambleTo3D={(moves) => {
+                      const scrambled = applyMoves(createSolvedCube(), moves);
+                      setIsPlaying(false);
+                      setBaseCubies(scrambled);
+                      setDisplayCubies(scrambled);
+                      setEditorFacelets(cubeToFacelets(scrambled));
+                      setSolveResult(null);
+                      setCurrentStepIdx(-1);
+                    }}
+                  />
+                )}
+              </div>
+            )}
+          </aside>
+        )}
+
+        {/* 3. Center Main Explorer Area: Fullscreen-width Formula & 3D Card Grid */}
+        <main className="flex-1 min-w-0 min-h-0 flex flex-col overflow-hidden">
+          <AlgorithmGridWorkspace
+            catalog={catalog}
+            catalogSource={catalogSource}
+            activePreviewId={activePreviewId}
+            activeNotationSymbol={activeNotationSymbol}
+            favorites={favorites}
+            onToggleFavorite={toggleFavorite}
+            onSelectAlgorithm={handleSelectAlgorithm}
+            onSelectStage={handleSelectStage}
+            onSelectNotation={handleTestNotationMove}
+          />
+        </main>
+      </div>
     </div>
   );
 }
