@@ -98,23 +98,25 @@ function buildDirectionalArrowGroup(moveStr: string): THREE.Group | null {
 
   const group = new THREE.Group();
   const isDouble = spec.quarters === 2;
-  const color = spec.isWholeCube ? 0x38bdf8 : isDouble ? 0xf59e0b : 0x22d3ee;
+  const color = spec.isWholeCube ? 0x38bdf8 : isDouble ? 0xfbbf24 : 0xffffff;
 
   const mat = new THREE.MeshBasicMaterial({
     color,
     side: THREE.DoubleSide,
     transparent: true,
-    opacity: 0.92,
+    opacity: 0.96,
+  });
+
+  const outlineMat = new THREE.MeshBasicMaterial({
+    color: 0x020617,
+    side: THREE.BackSide,
   });
 
   // Ring & arrow in local XY plane (positive Z facing out)
-  // Clockwise looking down +Z toward origin is NEGATIVE angle around +Z!
-  // Let's map spec.axis + spec.dir onto a face normal so we can orient the group cleanly.
   let normal = new THREE.Vector3(0, 0, 1);
-  let offsetDist = 1.68;
+  let offsetDist = 1.82;
 
   if (spec.isWholeCube) {
-    // Place larger orbital ring around the cube perpendicular to axis
     offsetDist = 0;
     if (spec.axis === 'x') normal = new THREE.Vector3(1, 0, 0);
     else if (spec.axis === 'y') normal = new THREE.Vector3(0, 1, 0);
@@ -132,42 +134,56 @@ function buildDirectionalArrowGroup(moveStr: string): THREE.Group | null {
     }
   }
 
-  const radius = offsetDist === 0 ? 2.15 : 1.02;
-  const tubeRadius = offsetDist === 0 ? 0.048 : 0.055;
-  const arcAngle = isDouble ? Math.PI * 1.35 : Math.PI * 0.85;
+  const radius = offsetDist === 0 ? 2.24 : 1.08;
+  const tubeRadius = offsetDist === 0 ? 0.062 : 0.072;
+  const arcAngle = isDouble ? Math.PI * 1.42 : Math.PI * 0.92;
 
-  // Determine signed rotation direction around `normal`:
-  // Spec rotates by `spec.dir` around `spec.axis`.
-  // Dot product tells whether `normal` points along +axis or -axis.
   const axisVec = new THREE.Vector3(
     spec.axis === 'x' ? 1 : 0,
     spec.axis === 'y' ? 1 : 0,
     spec.axis === 'z' ? 1 : 0
   );
-  const signAlongNormal = Math.sign(normal.dot(axisVec)) * spec.dir; // +1 = CCW around normal, -1 = CW around normal
+  const signAlongNormal = Math.sign(normal.dot(axisVec)) * spec.dir;
 
   const arcGroup = new THREE.Group();
-  const startAngle = signAlongNormal > 0 ? Math.PI * 0.15 : Math.PI * 0.85;
+  const startAngle = signAlongNormal > 0 ? Math.PI * 0.12 : Math.PI * 0.88;
 
   const points: THREE.Vector3[] = [];
-  const segs = 28;
+  const segs = 32;
   for (let i = 0; i <= segs; i++) {
     const t = i / segs;
     const a = startAngle + signAlongNormal * t * arcAngle;
     points.push(new THREE.Vector3(Math.cos(a) * radius, Math.sin(a) * radius, 0));
   }
   const curve = new THREE.CatmullRomCurve3(points);
-  const tubeGeo = new THREE.TubeGeometry(curve, 24, tubeRadius, 8, false);
+  const tubeGeo = new THREE.TubeGeometry(curve, 28, tubeRadius, 10, false);
+  const tubeOutlineGeo = new THREE.TubeGeometry(curve, 28, tubeRadius * 1.42, 10, false);
+  arcGroup.add(new THREE.Mesh(tubeOutlineGeo, outlineMat));
   arcGroup.add(new THREE.Mesh(tubeGeo, mat));
 
-  // Cone arrowhead at the end of the arc
+  // Sharp arrowhead cone (+ dark outline shell)
+  const addConeAt = (angle: number) => {
+    const tangentAngle = angle + (signAlongNormal > 0 ? Math.PI / 2 : -Math.PI / 2);
+    const coneGeo = new THREE.ConeGeometry(tubeRadius * 2.9, tubeRadius * 6.6, 14);
+    const coneOutGeo = new THREE.ConeGeometry(tubeRadius * 3.45, tubeRadius * 7.4, 14);
+
+    const coneOutline = new THREE.Mesh(coneOutGeo, outlineMat);
+    coneOutline.position.set(Math.cos(angle) * radius, Math.sin(angle) * radius, 0);
+    coneOutline.rotation.z = tangentAngle - Math.PI / 2;
+    arcGroup.add(coneOutline);
+
+    const coneMesh = new THREE.Mesh(coneGeo, mat);
+    coneMesh.position.set(Math.cos(angle) * radius, Math.sin(angle) * radius, 0);
+    coneMesh.rotation.z = tangentAngle - Math.PI / 2;
+    arcGroup.add(coneMesh);
+  };
+
   const endAngle = startAngle + signAlongNormal * arcAngle;
-  const tangentAngle = endAngle + (signAlongNormal > 0 ? Math.PI / 2 : -Math.PI / 2);
-  const coneGeo = new THREE.ConeGeometry(tubeRadius * 2.7, tubeRadius * 6.2, 12);
-  const coneMesh = new THREE.Mesh(coneGeo, mat);
-  coneMesh.position.set(Math.cos(endAngle) * radius, Math.sin(endAngle) * radius, 0);
-  coneMesh.rotation.z = tangentAngle - Math.PI / 2;
-  arcGroup.add(coneMesh);
+  addConeAt(endAngle);
+  if (isDouble) {
+    // Second trailing arrowhead to show 180° double turn
+    addConeAt(endAngle - signAlongNormal * 0.28);
+  }
 
   // Align +Z of arcGroup to `normal`
   const quat = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, 1), normal.clone().normalize());

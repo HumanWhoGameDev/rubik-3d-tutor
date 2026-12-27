@@ -136,23 +136,23 @@ export const TopCaseDiagram: React.FC<TopCaseDiagramProps> = ({
       <defs>
         <marker
           id={`arrow-${variant}-${size}`}
-          markerWidth="5"
-          markerHeight="5"
-          refX="3.5"
-          refY="2.5"
+          markerWidth="6"
+          markerHeight="6"
+          refX="4.2"
+          refY="3"
           orient="auto"
         >
-          <path d="M0,0.5 L4.5,2.5 L0,4.5 z" fill="#0f172a" />
+          <path d="M0,0.4 L5.4,3 L0,5.6 z" fill="#0f172a" stroke="#ffffff" strokeWidth="0.7" strokeLinejoin="round" />
         </marker>
         <marker
           id={`arrow-rev-${variant}-${size}`}
-          markerWidth="5"
-          markerHeight="5"
-          refX="1"
-          refY="2.5"
+          markerWidth="6"
+          markerHeight="6"
+          refX="1.2"
+          refY="3"
           orient="auto"
         >
-          <path d="M4.5,0.5 L0,2.5 L4.5,4.5 z" fill="#0f172a" />
+          <path d="M5.4,0.4 L0,3 L5.4,5.6 z" fill="#0f172a" stroke="#ffffff" strokeWidth="0.7" strokeLinejoin="round" />
         </marker>
       </defs>
 
@@ -250,32 +250,42 @@ export const TopCaseDiagram: React.FC<TopCaseDiagramProps> = ({
         );
       })}
 
-      {/* PLL Permutation Arrows */}
+      {/* PLL Permutation Arrows (with crisp white halo) */}
       {data.arrows.map((ar, idx) => {
         const [x1, y1] = cellCenter(ar.from[0], ar.from[1]);
         const [x2, y2] = cellCenter(ar.to[0], ar.to[1]);
-        // Shorten slightly so arrowhead sits cleanly inside sticker
         const dx = x2 - x1;
         const dy = y2 - y1;
         const len = Math.hypot(dx, dy) || 1;
-        const trim = 4.5;
+        const trim = 4.8;
         const sx = x1 + (dx / len) * trim;
         const sy = y1 + (dy / len) * trim;
         const ex = x2 - (dx / len) * trim;
         const ey = y2 - (dy / len) * trim;
         return (
-          <line
-            key={idx}
-            x1={sx}
-            y1={sy}
-            x2={ex}
-            y2={ey}
-            stroke="#0f172a"
-            strokeWidth={2.5}
-            strokeLinecap="round"
-            markerEnd={`url(#arrow-${variant}-${size})`}
-            markerStart={ar.bidir ? `url(#arrow-rev-${variant}-${size})` : undefined}
-          />
+          <g key={idx}>
+            <line
+              x1={sx}
+              y1={sy}
+              x2={ex}
+              y2={ey}
+              stroke="#ffffff"
+              strokeWidth={4.6}
+              strokeLinecap="round"
+              opacity={0.9}
+            />
+            <line
+              x1={sx}
+              y1={sy}
+              x2={ex}
+              y2={ey}
+              stroke="#0f172a"
+              strokeWidth={2.4}
+              strokeLinecap="round"
+              markerEnd={`url(#arrow-${variant}-${size})`}
+              markerStart={ar.bidir ? `url(#arrow-rev-${variant}-${size})` : undefined}
+            />
+          </g>
         );
       })}
     </svg>
@@ -311,10 +321,10 @@ export const IsometricCubeDiagram: React.FC<IsometricCubeDiagramProps> = ({
   }, [cubies, movesToInvert]);
 
   // Isometric projection from (x, y, z) in [0..3] cube space to 2D SVG
-  // Center of cube at (1.5, 1.5, 1.5)
+  // Slightly smaller scale leaves clean margin around cube for high-contrast 3D arrows
   const cx = 50;
-  const cy = 51;
-  const scale = 11.2;
+  const cy = notationSymbol ? 53 : 51;
+  const scale = notationSymbol ? 9.6 : 11.0;
   const cos30 = Math.cos(Math.PI / 6);
   const sin30 = 0.5;
 
@@ -419,68 +429,132 @@ export const IsometricCubeDiagram: React.FC<IsometricCubeDiagramProps> = ({
     proj(0, 3, 3),
   ]);
 
-  // Directional arrow hint projected cleanly onto the 3D isometric cube
+  // High-contrast curved 3D directional arrow with dark halo + 180° double-turn indicator
   const renderNotationArrow = () => {
     if (!notationSymbol) return null;
     const isPrime = notationSymbol.includes("'");
+    const isDouble = notationSymbol.includes('2');
     const base = notationSymbol.replace(/['2]/g, '');
+
     let p1: [number, number];
     let p2: [number, number];
-    let ctrl: [number, number] | null = null;
+    let ctrl: [number, number];
 
     if (base === 'R' || base === 'r' || base === 'x') {
-      const a = proj(3.02, 0.55, 2.2);
-      const b = proj(3.02, 2.45, 2.2);
+      const a = proj(2.7, 0.35, 3.15);
+      const b = proj(2.7, 2.85, 1.65);
+      const mid = proj(3.25, 1.85, 2.7);
       p1 = isPrime ? b : a;
       p2 = isPrime ? a : b;
+      ctrl = mid;
     } else if (base === 'L' || base === 'l') {
-      const a = proj(0.45, 2.45, 3.02);
-      const b = proj(0.45, 0.55, 3.02);
+      // Wrap cleanly along outer-left edge so it's unmistakable
+      const a = proj(-0.25, 2.65, 1.65);
+      const b = proj(-0.25, 0.25, 2.75);
+      const mid = proj(-0.55, 1.45, 2.35);
       p1 = isPrime ? b : a;
       p2 = isPrime ? a : b;
+      ctrl = mid;
     } else if (base === 'M') {
-      const a = proj(1.5, 2.45, 3.02);
-      const b = proj(1.5, 0.55, 3.02);
+      const a = proj(1.5, 2.95, 1.65);
+      const b = proj(1.5, 0.35, 3.2);
+      const mid = proj(1.5, 2.35, 3.1);
       p1 = isPrime ? b : a;
       p2 = isPrime ? a : b;
+      ctrl = mid;
     } else if (base === 'U' || base === 'u' || base === 'y') {
-      const a = proj(2.35, 3.02, 2.35);
-      const b = proj(0.65, 3.02, 2.35);
+      const a = proj(2.8, 3.18, 0.75);
+      const b = proj(0.65, 3.18, 2.85);
+      const mid = proj(2.9, 3.18, 2.9);
       p1 = isPrime ? b : a;
       p2 = isPrime ? a : b;
-      ctrl = proj(1.5, 3.02, 2.75);
+      ctrl = mid;
     } else if (base === 'D' || base === 'd') {
-      const a = proj(0.65, 0.45, 3.02);
-      const b = proj(2.35, 0.45, 3.02);
+      const a = proj(0.65, -0.25, 2.85);
+      const b = proj(2.8, -0.25, 0.75);
+      const mid = proj(2.9, -0.25, 2.9);
       p1 = isPrime ? b : a;
       p2 = isPrime ? a : b;
+      ctrl = mid;
     } else if (base === 'F' || base === 'f' || base === 'z') {
-      const a = proj(0.65, 2.25, 3.02);
-      const b = proj(2.35, 2.25, 3.02);
+      const a = proj(0.45, 2.35, 3.25);
+      const b = proj(2.45, 0.85, 3.25);
+      const mid = proj(2.45, 2.45, 3.35);
       p1 = isPrime ? b : a;
       p2 = isPrime ? a : b;
-      ctrl = proj(1.5, 2.65, 3.02);
+      ctrl = mid;
+    } else if (base === 'S') {
+      const a = proj(0.45, 2.85, 1.5);
+      const b = proj(2.85, 1.15, 1.5);
+      const mid = proj(2.35, 2.75, 1.5);
+      p1 = isPrime ? b : a;
+      p2 = isPrime ? a : b;
+      ctrl = mid;
+    } else if (base === 'E') {
+      const a = proj(0.35, 1.5, 3.15);
+      const b = proj(2.85, 1.5, 2.35);
+      const mid = proj(1.85, 1.45, 3.35);
+      p1 = isPrime ? b : a;
+      p2 = isPrime ? a : b;
+      ctrl = mid;
     } else {
       // B
-      const a = proj(2.35, 2.55, 0.35);
-      const b = proj(0.65, 2.55, 0.35);
+      const a = proj(2.55, 2.85, -0.25);
+      const b = proj(0.35, 2.35, -0.25);
+      const mid = proj(1.45, 3.35, -0.45);
       p1 = isPrime ? b : a;
       p2 = isPrime ? a : b;
+      ctrl = mid;
     }
 
-    const d = ctrl
-      ? `M ${p1[0].toFixed(1)} ${p1[1].toFixed(1)} Q ${ctrl[0].toFixed(1)} ${ctrl[1].toFixed(1)} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`
-      : `M ${p1[0].toFixed(1)} ${p1[1].toFixed(1)} L ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`;
+    const d = `M ${p1[0].toFixed(1)} ${p1[1].toFixed(1)} Q ${ctrl[0].toFixed(1)} ${ctrl[1].toFixed(1)} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`;
+    const strokeColor = isDouble ? '#fbbf24' : '#ffffff';
+    const markerId = isDouble ? 'iso-arrow-double' : 'iso-arrow';
 
     return (
-      <path
-        d={d}
-        fill="none"
-        stroke="#22d3ee"
-        strokeWidth={3.6}
-        strokeLinecap="round"
-        markerEnd="url(#iso-arrow)"
-      />
+      <g>
+        {/* Thick dark halo so arrow pops on ALL sticker colors */}
+        <path
+          d={d}
+          fill="none"
+          stroke="#020617"
+          strokeWidth={7.5}
+          strokeLinecap="round"
+        />
+        <path
+          d={d}
+          fill="none"
+          stroke={strokeColor}
+          strokeWidth={3.8}
+          strokeLinecap="round"
+          markerEnd={`url(#${markerId})`}
+        />
+        {isDouble && (
+          <g transform="translate(72, 6)">
+            <rect
+              x="0"
+              y="0"
+              width="23"
+              height="14"
+              rx="4"
+              fill="#fbbf24"
+              stroke="#020617"
+              strokeWidth="1.5"
+            />
+            <text
+              x="11.5"
+              y="10.2"
+              textAnchor="middle"
+              fontSize="9"
+              fontWeight="800"
+              fill="#020617"
+              fontFamily="JetBrains Mono, monospace"
+            >
+              180°
+            </text>
+          </g>
+        )}
+      </g>
     );
   };
 
@@ -494,13 +568,35 @@ export const IsometricCubeDiagram: React.FC<IsometricCubeDiagramProps> = ({
       <defs>
         <marker
           id="iso-arrow"
-          markerWidth="5"
-          markerHeight="5"
-          refX="3.5"
-          refY="2.5"
+          markerWidth="5.2"
+          markerHeight="5.2"
+          refX="3.6"
+          refY="2.6"
           orient="auto"
         >
-          <path d="M0,0.5 L4.5,2.5 L0,4.5 z" fill="#22d3ee" />
+          <path
+            d="M0,0.4 L4.8,2.6 L0,4.8 z"
+            fill="#ffffff"
+            stroke="#020617"
+            strokeWidth="0.7"
+            strokeLinejoin="round"
+          />
+        </marker>
+        <marker
+          id="iso-arrow-double"
+          markerWidth="5.2"
+          markerHeight="5.2"
+          refX="3.6"
+          refY="2.6"
+          orient="auto"
+        >
+          <path
+            d="M0,0.4 L4.8,2.6 L0,4.8 z"
+            fill="#fbbf24"
+            stroke="#020617"
+            strokeWidth="0.7"
+            strokeLinejoin="round"
+          />
         </marker>
       </defs>
       <polygon points={outlinePts} fill="#0f172a" stroke="#1e293b" strokeWidth={1.5} />
