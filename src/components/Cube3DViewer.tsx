@@ -64,22 +64,23 @@ function createRoundedStickerGeometry(size: number, radius = 0.1): THREE.ShapeGe
   return new THREE.ShapeGeometry(shape, 6);
 }
 
-function createRoundedBoxGeometry(size: number, radius = 0.08): THREE.BufferGeometry {
+function createRoundedBoxGeometry(size: number, radius = 0.07): THREE.BufferGeometry {
   const shape = new THREE.Shape();
-  const eps = 0.00001;
-  const r = radius - eps;
+  // Shrink 2D base square by 2*radius so that adding bevelSize=radius yields exact size x size x size bounds
   const s = size - radius * 2;
-  shape.absarc(-s / 2, -s / 2, r, Math.PI, Math.PI * 1.5, false);
-  shape.absarc(s / 2, -s / 2, r, Math.PI * 1.5, Math.PI * 2, false);
-  shape.absarc(s / 2, s / 2, r, 0, Math.PI * 0.5, false);
-  shape.absarc(-s / 2, s / 2, r, Math.PI * 0.5, Math.PI, false);
+  const half = s / 2;
+  shape.moveTo(-half, -half);
+  shape.lineTo(half, -half);
+  shape.lineTo(half, half);
+  shape.lineTo(-half, half);
+  shape.closePath();
 
   const geo = new THREE.ExtrudeGeometry(shape, {
-    depth: size - radius * 2,
+    depth: s,
     bevelEnabled: true,
-    bevelSegments: 3,
+    bevelSegments: 4,
     steps: 1,
-    bevelSize: r,
+    bevelSize: radius,
     bevelThickness: radius,
     curveSegments: 4,
   });
@@ -320,14 +321,17 @@ export const Cube3DViewer = React.forwardRef<Cube3DViewerHandle, Cube3DViewerPro
       controls.maxDistance = 12;
       controlsRef.current = controls;
 
-      // Studio lighting
-      scene.add(new THREE.AmbientLight(0xffffff, 1.35));
-      const keyLight = new THREE.DirectionalLight(0xffffff, 1.4);
+      // Studio lighting (balanced across all 6 faces)
+      scene.add(new THREE.AmbientLight(0xffffff, 1.55));
+      const keyLight = new THREE.DirectionalLight(0xffffff, 1.25);
       keyLight.position.set(6, 10, 8);
       scene.add(keyLight);
-      const fillLight = new THREE.DirectionalLight(0xbae6fd, 0.7);
-      fillLight.position.set(-7, -4, -6);
+      const fillLight = new THREE.DirectionalLight(0xe0f2fe, 0.85);
+      fillLight.position.set(-7, -6, -6);
       scene.add(fillLight);
+      const rimLight = new THREE.DirectionalLight(0xffffff, 0.55);
+      rimLight.position.set(7, -3, -7);
+      scene.add(rimLight);
 
       const cubeRoot = new THREE.Group();
       scene.add(cubeRoot);

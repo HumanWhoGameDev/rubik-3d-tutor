@@ -48,21 +48,6 @@ import { validateFacelets } from './engine/validator';
 
 type MainTab = 'tutor' | 'input' | 'library' | 'timer';
 
-function buildStepsForAlgorithmPreview(alg: AlgorithmEntry): SolveStep[] {
-  const moves = parseAlgorithm(alg.moves);
-  return moves.map((mv, idx) => ({
-    index: idx,
-    move: mv,
-    stageId: 0,
-    stageTitle: `ฝึกจำลองสูตร: ${alg.nameTh}`,
-    substepTitle: `${alg.name} — ขั้นที่ ${idx + 1}/${moves.length}`,
-    algorithmName: alg.name,
-    formulaPattern: alg.moves,
-    explanationTh: `${describeMoveTh(mv)} (${alg.whenToUseTh})`,
-    recommendedView: 'top-front',
-  }));
-}
-
 export function App() {
   const viewerRef = useRef<Cube3DViewerHandle | null>(null);
   const optimalWorkerRef = useRef<Worker | null>(null);
@@ -110,6 +95,9 @@ export function App() {
   const [speedMultiplier, setSpeedMultiplier] = useState(1);
   const [isOptimalLoading, setIsOptimalLoading] = useState(false);
   const [copiedShare, setCopiedShare] = useState(false);
+  const [activePreviewId, setActivePreviewId] = useState<string | null>(null);
+  const [activePreviewTitle, setActivePreviewTitle] = useState<string | null>(null);
+  const [lastPreviewArrow, setLastPreviewArrow] = useState<string | null>(null);
 
   // Smooth single-move transition event
   const transitionSeqRef = useRef(0);
@@ -153,6 +141,9 @@ export function App() {
   const solveCubeWithMode = useCallback(
     (targetCubies: Cubie[], mode: 'beginner' | 'optimal') => {
       setIsPlaying(false);
+      setActivePreviewId(null);
+      setActivePreviewTitle(null);
+      setLastPreviewArrow(null);
       setBaseCubies(targetCubies);
       setDisplayCubies(targetCubies);
       setEditorFacelets(cubeToFacelets(targetCubies));
@@ -275,6 +266,9 @@ export function App() {
       setIsPlaying(false);
       setSolveResult(null);
       setCurrentStepIdx(-1);
+      setActivePreviewId(null);
+      setActivePreviewTitle(null);
+      setLastPreviewArrow(mv);
       const next = applyMove(displayCubies, mv);
       setBaseCubies(next);
       setEditorFacelets(cubeToFacelets(next));
@@ -283,25 +277,95 @@ export function App() {
     [displayCubies, triggerSingleMoveAnimation]
   );
 
-  const handlePreviewAlgorithm = useCallback((alg: AlgorithmEntry) => {
-    setIsPlaying(false);
-    const setup = invertAlgorithm(alg.moves);
-    const prepared = applyMoves(createSolvedCube(), setup);
-    const steps = buildStepsForAlgorithmPreview(alg);
-    setBaseCubies(prepared);
-    setDisplayCubies(prepared);
-    setEditorFacelets(cubeToFacelets(prepared));
-    setCurrentStepIdx(-1);
-    setSolveResult({
-      mode: 'beginner',
-      steps,
-      totalMoves: steps.length,
-      alreadySolved: false,
-      durationMs: 0,
-    });
-    setActiveTab('tutor');
-    setCameraPreset('top-front');
-  }, []);
+  const loadMovesPreviewInLibrary = useCallback(
+    (
+      previewId: string,
+      title: string,
+      movesStr: string,
+      subtitle: string,
+      autoPlay = false,
+      recommendedView: CameraViewPreset = 'top-front'
+    ) => {
+      setIsPlaying(false);
+      setLastPreviewArrow(null);
+      const moves = parseAlgorithm(movesStr);
+      const setup = invertAlgorithm(moves);
+      const prepared = applyMoves(createSolvedCube(), setup);
+      const steps: SolveStep[] = moves.map((mv, idx) => ({
+        index: idx,
+        move: mv,
+        stageId: 0,
+        stageTitle: title,
+        substepTitle: `${subtitle} (${idx + 1}/${moves.length})`,
+        algorithmName: title,
+        formulaPattern: movesStr,
+        explanationTh: `${describeMoveTh(mv)} — ${subtitle}`,
+        recommendedView,
+      }));
+
+      setBaseCubies(prepared);
+      setDisplayCubies(prepared);
+      setEditorFacelets(cubeToFacelets(prepared));
+      setCurrentStepIdx(-1);
+      setActivePreviewId(previewId);
+      setActivePreviewTitle(title);
+      setSolveResult({
+        mode: 'beginner',
+        steps,
+        totalMoves: steps.length,
+        alreadySolved: false,
+        durationMs: 0,
+      });
+      setCameraPreset(recommendedView);
+      viewerRef.current?.setCameraPreset(recommendedView);
+      if (autoPlay) {
+        setTimeout(() => setIsPlaying(true), 120);
+      }
+    },
+    []
+  );
+
+  const handlePreviewAlgorithmInPlace = useCallback(
+    (alg: AlgorithmEntry, autoPlay = false) => {
+      loadMovesPreviewInLibrary(
+        alg.id,
+        alg.nameTh,
+        alg.moves,
+        alg.whenToUseTh,
+        autoPlay,
+        alg.category === 'beginner' || alg.category === 'f2l' ? 'default' : 'top-front'
+      );
+    },
+    [loadMovesPreviewInLibrary]
+  );
+
+  const handlePreviewStageInPlace = useCallback(
+    (stage: AlgorithmsCatalog['stages'][number], autoPlay = false) => {
+      loadMovesPreviewInLibrary(
+        `stage-${stage.id}`,
+        stage.titleTh,
+        stage.demoMoves ?? "R U R' U'",
+        stage.goalTh,
+        autoPlay,
+        stage.id <= 2 ? 'bottom-front' : stage.id >= 4 ? 'top-front' : 'default'
+      );
+    },
+    [loadMovesPreviewInLibrary]
+  );
+
+  const handlePreviewTriggerMoves = useCallback(
+    (trigId: string, title: string, moves: string, autoPlay = true) => {
+      loadMovesPreviewInLibrary(
+        trigId,
+        title,
+        moves,
+        `ทริกเกอร์ยอดนิยม: ${moves}`,
+        autoPlay,
+        'default'
+      );
+    },
+    [loadMovesPreviewInLibrary]
+  );
 
   const handleEditorChange = useCallback((next: Array<ColorKey | null>) => {
     setEditorFacelets(next);
@@ -380,7 +444,7 @@ export function App() {
               ref={viewerRef}
               cubies={displayCubies}
               transitionEvent={transitionEvent}
-              previewArrowMove={upcomingStep?.move ?? null}
+              previewArrowMove={upcomingStep?.move ?? lastPreviewArrow}
               highlightCubieIds={upcomingStep?.highlightCubieIds}
               animationDurationMs={animDurationMs}
               cameraPreset={cameraPreset}
@@ -432,6 +496,9 @@ export function App() {
                     setEditorFacelets(cubeToFacelets(solved));
                     setSolveResult(null);
                     setCurrentStepIdx(-1);
+                    setActivePreviewId(null);
+                    setActivePreviewTitle(null);
+                    setLastPreviewArrow(null);
                   }}
                   className="p-1.5 rounded-xl bg-slate-950/85 hover:bg-slate-800 border border-slate-700 text-slate-300 hover:text-white shadow cursor-pointer transition"
                   title="รีเซ็ตลูกบาศก์เต็ม 6 หน้า"
@@ -573,8 +640,20 @@ export function App() {
               <AlgorithmLibraryPanel
                 catalog={catalog}
                 catalogSource={catalogSource}
+                activePreviewId={activePreviewId}
+                activePreviewTitle={activePreviewTitle}
+                activeStepIdx={currentStepIdx}
+                activeTotalSteps={solveResult?.steps.length ?? 0}
+                isPlaying={isPlaying}
                 onTestMove={handleTestNotationMove}
-                onPreviewAlgorithm={handlePreviewAlgorithm}
+                onPreviewAlgorithmInPlace={handlePreviewAlgorithmInPlace}
+                onPreviewStageInPlace={handlePreviewStageInPlace}
+                onPreviewTriggerMoves={handlePreviewTriggerMoves}
+                onDemoPrev={handleStepPrev}
+                onDemoNext={handleStepNext}
+                onDemoTogglePlay={() => setIsPlaying((p) => !p)}
+                onDemoReset={() => handleJumpToStep(-1)}
+                onOpenFullTutor={() => setActiveTab('tutor')}
               />
             )}
 

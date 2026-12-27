@@ -245,7 +245,7 @@ export const SpeedcubeTimerPanel: React.FC<SpeedcubeTimerPanelProps> = ({
       } else {
         setSyncStatus(
           data.message ??
-            'โหมดออฟไลน์/โลคอล: สถิติถูกเก็บในเบราว์เซอร์แล้ว (ตั้ง Secret เมื่อ Deploy เพื่อซิงก์ขึ้น GitHub/Google Sheet)'
+            'โหมดออฟไลน์/โลคอล: สถิติถูกเก็บในเบราว์เซอร์แล้ว (ตั้ง GITHUB_TOKEN + GITHUB_GIST_ID เมื่อ Deploy เพื่อซิงก์ขึ้น GitHub)'
         );
       }
     } catch {
@@ -390,7 +390,7 @@ export const SpeedcubeTimerPanel: React.FC<SpeedcubeTimerPanelProps> = ({
           className="inline-flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 disabled:opacity-40 text-cyan-300 border border-slate-700 transition cursor-pointer"
         >
           <CloudUpload className="w-3.5 h-3.5" />
-          {syncing ? 'กำลังซิงก์...' : 'ซิงก์สถิติล่าสุดไป GitHub / Sheet'}
+          {syncing ? 'กำลังซิงก์...' : 'ซิงก์สถิติล่าสุดไป GitHub'}
         </button>
 
         {records.length > 0 && (

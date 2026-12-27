@@ -1,7 +1,6 @@
 interface Env {
   GITHUB_TOKEN?: string;
   GITHUB_GIST_ID?: string;
-  GOOGLE_SHEETS_WEBHOOK_URL?: string;
 }
 
 interface SolvePayload {
@@ -19,10 +18,7 @@ export const onRequestGet = async (context: { env: Env }) => {
   if (!GITHUB_TOKEN || !GITHUB_GIST_ID) {
     return Response.json({
       ok: false,
-      configured: {
-        githubGist: false,
-        googleSheets: Boolean(context.env.GOOGLE_SHEETS_WEBHOOK_URL),
-      },
+      configured: false,
       records: [],
       message: 'ยังไม่ได้ตั้งค่า GITHUB_TOKEN / GITHUB_GIST_ID บน Cloudflare Secrets',
     });
@@ -37,7 +33,10 @@ export const onRequestGet = async (context: { env: Env }) => {
       },
     });
     if (!res.ok) {
-      return Response.json({ ok: false, records: [], message: `GitHub API error: ${res.status}` }, { status: 502 });
+      return Response.json(
+        { ok: false, records: [], message: `GitHub API error: ${res.status}` },
+        { status: 502 }
+      );
     }
     const gist = (await res.json()) as { files?: Record<string, { content?: string }> };
     const rawContent = gist.files?.['solves.json']?.content ?? '[]';
@@ -63,7 +62,17 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
     return Response.json({ ok: false, message: 'Missing scramble or timeMs' }, { status: 400 });
   }
 
-  const destinations: string[] = [];
+  const { GITHUB_TOKEN, GITHUB_GIST_ID } = context.env;
+  if (!GITHUB_TOKEN || !GITHUB_GIST_ID) {
+    return Response.json(
+      {
+        ok: false,
+        message: 'ยังไม่ได้ตั้งค่า GITHUB_TOKEN และ GITHUB_GIST_ID บน Cloudflare Pages Secrets',
+      },
+      { status: 501 }
+    );
+  }
+
   const entry = {
     timestamp: new Date().toISOString(),
     timeMs: payload.timeMs,
@@ -75,75 +84,52 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
     totalSolves: payload.totalSolves ?? 1,
   };
 
-  // 1. Optional GitHub Gist Backend Storage
-  if (context.env.GITHUB_TOKEN && context.env.GITHUB_GIST_ID) {
-    try {
-      const ghHeaders = {
-        Authorization: `Bearer ${context.env.GITHUB_TOKEN}`,
-        Accept: 'application/vnd.github+json',
-        'User-Agent': 'rubik-3d-tutor-cloudflare',
-        'Content-Type': 'application/json',
-      };
-      const getRes = await fetch(
-        `https://api.github.com/gists/${context.env.GITHUB_GIST_ID}`,
-        { headers: ghHeaders }
-      );
-      let existing: unknown[] = [];
-      if (getRes.ok) {
-        const gist = (await getRes.json()) as { files?: Record<string, { content?: string }> };
-        try {
-          existing = JSON.parse(gist.files?.['solves.json']?.content ?? '[]') as unknown[];
-        } catch {
-          existing = [];
-        }
+  try {
+    const ghHeaders = {
+      Authorization: `Bearer ${GITHUB_TOKEN}`,
+      Accept: 'application/vnd.github+json',
+      'User-Agent': 'rubik-3d-tutor-cloudflare',
+      'Content-Type': 'application/json',
+    };
+    const getRes = await fetch(`https://api.github.com/gists/${GITHUB_GIST_ID}`, {
+      headers: ghHeaders,
+    });
+    let existing: unknown[] = [];
+    if (getRes.ok) {
+      const gist = (await getRes.json()) as { files?: Record<string, { content?: string }> };
+      try {
+        existing = JSON.parse(gist.files?.['solves.json']?.content ?? '[]') as unknown[];
+      } catch {
+        existing = [];
       }
-      const updated = [entry, ...existing].slice(0, 200);
-      const patchRes = await fetch(
-        `https://api.github.com/gists/${context.env.GITHUB_GIST_ID}`,
-        {
-          method: 'PATCH',
-          headers: ghHeaders,
-          body: JSON.stringify({
-            files: {
-              'solves.json': { content: JSON.stringify(updated, null, 2) },
-            },
-          }),
-        }
+    }
+    const updated = [entry, ...existing].slice(0, 200);
+    const patchRes = await fetch(`https://api.github.com/gists/${GITHUB_GIST_ID}`, {
+      method: 'PATCH',
+      headers: ghHeaders,
+      body: JSON.stringify({
+        files: {
+          'solves.json': { content: JSON.stringify(updated, null, 2) },
+        },
+      }),
+    });
+
+    if (!patchRes.ok) {
+      return Response.json(
+        { ok: false, message: `GitHub API error: ${patchRes.status}` },
+        { status: 502 }
       );
-      if (patchRes.ok) destinations.push('GitHub Gist');
-    } catch {
-      // Continue to optional Google Sheets sync
     }
-  }
 
-  // 2. Optional Google Sheets Webhook Database
-  if (context.env.GOOGLE_SHEETS_WEBHOOK_URL) {
-    try {
-      const sheetRes = await fetch(context.env.GOOGLE_SHEETS_WEBHOOK_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(entry),
-      });
-      if (sheetRes.ok) destinations.push('Google Sheets');
-    } catch {
-      // Non-fatal if sheet webhook fails
-    }
-  }
-
-  if (destinations.length === 0) {
+    return Response.json({
+      ok: true,
+      destination: 'GitHub Gist',
+      entry,
+    });
+  } catch (err) {
     return Response.json(
-      {
-        ok: false,
-        message:
-          'ยังไม่ได้ตั้งค่า Secret ปลายทาง (ตั้ง GITHUB_TOKEN+GITHUB_GIST_ID หรือ GOOGLE_SHEETS_WEBHOOK_URL บน Cloudflare Pages)',
-      },
-      { status: 501 }
+      { ok: false, message: err instanceof Error ? err.message : 'GitHub sync failed' },
+      { status: 500 }
     );
   }
-
-  return Response.json({
-    ok: true,
-    destination: destinations.join(' + '),
-    entry,
-  });
 };

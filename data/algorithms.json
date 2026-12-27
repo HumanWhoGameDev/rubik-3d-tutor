@@ -39,49 +39,56 @@
       "titleTh": "1. กากบาทขาว (White Cross)",
       "subtitleTh": "ฐานชั้นที่ 1",
       "goalTh": "สร้างกากบาทสีขาวที่ฐานล่าง โดยสีด้านข้างของขอบทั้ง 4 ชิ้นต้องตรงกับจุดศูนย์กลางด้านข้างด้วย",
-      "keyFormula": "ไม่ต้องท่องสูตร — เน้นนำขอบขาวมาตรงกลางแล้วพลิกลง D"
+      "keyFormula": "ไม่ต้องท่องสูตร — เน้นนำขอบขาวมาตรงกลางแล้วพลิกลง D",
+      "demoMoves": "F2 R2"
     },
     {
       "id": 2,
       "titleTh": "2. มุมขาวชั้นที่ 1 (White Corners)",
       "subtitleTh": "ปิดชั้นที่ 1 สมบูรณ์",
       "goalTh": "เก็บมุมสีขาวทั้ง 4 มุมลงชั้นล่างให้สีขาวเต็มหน้าและสีข้างเรียงเป็นตัว T คว่ำ",
-      "keyFormula": "R U R' U' / U R U' R' / R U2 R' U' R U R'"
+      "keyFormula": "R U R' U' / U R U' R' / R U2 R' U' R U R'",
+      "demoMoves": "R U R' U'"
     },
     {
       "id": 3,
       "titleTh": "3. ขอบชั้นที่ 2 (Middle Layer Edges)",
       "subtitleTh": "ทำชั้นที่ 2 เต็มรอบ",
       "goalTh": "ใส่ชิ้นขอบ 4 ชิ้น (ที่ไม่มีสีเหลือง) ลงช่องกลางด้านซ้ายและขวา",
-      "keyFormula": "ขวา: U R U' R' U' F' U F | ซ้าย: U' L' U L U F U' F'"
+      "keyFormula": "ขวา: U R U' R' U' F' U F | ซ้าย: U' L' U L U F U' F'",
+      "demoMoves": "U R U' R' U' F' U F"
     },
     {
       "id": 4,
       "titleTh": "4. กากบาทเหลือง (Yellow Cross)",
       "subtitleTh": "ชั้นสุดท้าย — ขั้นที่ 1",
       "goalTh": "ทำให้เกิดกากบาทสีเหลืองที่หน้าบน (จากกรณี จุด → ตัว L → เส้นตรง → กากบาท)",
-      "keyFormula": "เส้นตรง/จุด: F R U R' U' F' | ตัว L: F U R U' R' F'"
+      "keyFormula": "เส้นตรง/จุด: F R U R' U' F' | ตัว L: F U R U' R' F'",
+      "demoMoves": "F R U R' U' F'"
     },
     {
       "id": 5,
       "titleTh": "5. จัดสีขอบเหลือง (Align Yellow Edges)",
       "subtitleTh": "ชั้นสุดท้าย — ขั้นที่ 2",
       "goalTh": "เรียงขอบชั้นบนให้สีข้างตรงกับจุดศูนย์กลางครบทั้ง 4 ด้าน",
-      "keyFormula": "R U R' U R U2 R' (Sune)"
+      "keyFormula": "R U R' U R U2 R' (Sune)",
+      "demoMoves": "R U R' U R U2 R'"
     },
     {
       "id": 6,
       "titleTh": "6. จัดตำแหน่งมุมเหลือง (Position Corners)",
       "subtitleTh": "ชั้นสุดท้าย — ขั้นที่ 3",
       "goalTh": "ย้ายมุมชั้นบนทั้ง 4 มุมให้อยู่ในช่องที่สีถูกต้องตรงตามด้านข้าง (ยังไม่จำเป็นต้องหงายเหลือง)",
-      "keyFormula": "U R U' L' U R' U' L (Niklas)"
+      "keyFormula": "U R U' L' U R' U' L (Niklas)",
+      "demoMoves": "U R U' L' U R' U' L"
     },
     {
       "id": 7,
       "titleTh": "7. พลิกมุมเหลืองปิดเกม (Orient Corners)",
       "subtitleTh": "ชั้นสุดท้าย — ขั้นสุดท้าย",
       "goalTh": "พลิกมุมเหลืองที่เหลืออยู่กับที่ทีละมุมโดยหมุนเฉพาะ U เปลี่ยนมุม แล้วปิดจ๊อบ!",
-      "keyFormula": "R' D' R D (ทำซ้ำ 2 หรือ 4 รอบต่อมุม)"
+      "keyFormula": "R' D' R D (ทำซ้ำ 2 หรือ 4 รอบต่อมุม)",
+      "demoMoves": "R' D' R D R' D' R D U R' D' R D R' D' R D R' D' R D R' D' R D U'"
     }
   ],
   "algorithms": [
@@ -89,12 +96,13 @@
       "id": "beg-right-trigger",
       "category": "beginner",
       "name": "Right Trigger (Sexy Move)",
-      "nameTh": "สูตรมือขวาพื้นฐาน (ชั้น 1)",
+      "nameTh": "สูตรมือขวาพื้นฐาน (Sexy Move)",
       "moves": "R U R' U'",
       "triggerHint": "(R U R' U')",
       "whenToUseTh": "ใช้เก็บมุมขาวชั้นที่ 1 หรือดันมุมที่อยู่ผิดด้านขึ้นมาด้านบน",
       "tipsTh": "ฝึกชุด 4 จังหวะนี้ให้คล่องมือ เพราะใช้ต่อยอดได้ทั้งชั้น 1, F2L และ OLL",
-      "difficulty": "เริ่มต้น"
+      "difficulty": "เริ่มต้น",
+      "popular": true
     },
     {
       "id": "beg-left-trigger",
@@ -105,7 +113,20 @@
       "triggerHint": "(L' U' L U)",
       "whenToUseTh": "เหมือนสูตรมือขวาแต่ใช้ฝั่งซ้าย เวลามุมอยู่ทางหน้า-ซ้าย",
       "tipsTh": "สมมาตรกับ R U R' U' แบบกระจกเงา",
-      "difficulty": "เริ่มต้น"
+      "difficulty": "เริ่มต้น",
+      "popular": true
+    },
+    {
+      "id": "trig-sledgehammer",
+      "category": "f2l",
+      "name": "Sledgehammer",
+      "nameTh": "Sledgehammer (พลิกขอบ + เก็บคู่)",
+      "moves": "R' F R F'",
+      "triggerHint": "(R' F R F')",
+      "whenToUseTh": "ใช้เก็บบล็อก F2L หรือใช้ใน OLL เพื่อพลิกขอบเหลืองก่อนจบ",
+      "tipsTh": "เป็น 1 ใน 4 ทริกเกอร์ยอดนิยมที่นักแข่งใช้บ่อยที่สุดคู่กับ Sexy Move",
+      "difficulty": "กลาง",
+      "popular": true
     },
     {
       "id": "beg-corner-top",
@@ -149,7 +170,8 @@
       "triggerHint": "F (R U R' U') F'",
       "whenToUseTh": "วางเส้นตรงเหลืองในแนวนอน แล้วกด F + Sexy Move + F'",
       "tipsTh": "ถ้าเริ่มจากจุดกลาง ไม่มีขอบเหลืองเลย ให้ใช้สูตรนี้ก่อน 1 รอบ",
-      "difficulty": "เริ่มต้น"
+      "difficulty": "เริ่มต้น",
+      "popular": true
     },
     {
       "id": "beg-ycross-hook",
@@ -171,7 +193,8 @@
       "triggerHint": "(R U R') U (R U2 R')",
       "whenToUseTh": "วางขอบ 2 ด้านที่สีตรงแล้วไว้ด้านหลัง (B) และขวา (R) เพื่อสลับอีก 2 ขอบ",
       "tipsTh": "หลังจบสูตร หมุน U อีก 1 ครั้งเพื่อเช็กว่าตรงครบ 4 ด้าน",
-      "difficulty": "เริ่มต้น"
+      "difficulty": "เริ่มต้น",
+      "popular": true
     },
     {
       "id": "beg-niklas",
@@ -265,7 +288,8 @@
       "moves": "R U R' U R U2 R'",
       "whenToUseTh": "กากบาทเหลืองครบแล้ว มีมุมหงายเหลือง 1 มุม (วางไว้มุมหน้า-ซ้าย)",
       "tipsTh": "สูตร OLL ที่ใช้บ่อยที่สุดในโลก",
-      "difficulty": "กลาง"
+      "difficulty": "กลาง",
+      "popular": true
     },
     {
       "id": "oll-26-antisune",
@@ -336,7 +360,8 @@
       "moves": "R U' R U R U R U' R' U' R2",
       "whenToUseTh": "มุมครบแล้ว เหลือขอบ 3 ด้านสลับกันทวนเข็ม (วางด้านเต็มไว้ด้านหลัง)",
       "tipsTh": "มีเวอร์ชัน M2 ด้วย: R2 U' R' U' R U R U R U' R",
-      "difficulty": "กลาง"
+      "difficulty": "กลาง",
+      "popular": true
     },
     {
       "id": "pll-ub",
@@ -346,7 +371,8 @@
       "moves": "R2 U R U R' U' R' U' R' U R'",
       "whenToUseTh": "มุมครบแล้ว เหลือขอบ 3 ด้านสลับกันตามเข็ม (วางด้านเต็มไว้ด้านหลัง)",
       "tipsTh": "ฝึกคู่กับ Ua Perm จะจบ 2-Look PLL ได้ทุกกรณี",
-      "difficulty": "กลาง"
+      "difficulty": "กลาง",
+      "popular": true
     },
     {
       "id": "pll-h",
@@ -356,7 +382,8 @@
       "moves": "M2 U M2 U2 M2 U M2",
       "whenToUseTh": "มุมครบแล้ว ขอบหน้า-หลังสลับกัน และขอบซ้าย-ขวาตรงข้ามสลับกัน",
       "tipsTh": "กดง่ายและเร็วที่สุดในตระกูล PLL ใช้แค่นิ้วนางดีด M2",
-      "difficulty": "กลาง"
+      "difficulty": "กลาง",
+      "popular": true
     },
     {
       "id": "pll-z",
@@ -376,7 +403,8 @@
       "moves": "R U R' U' R' F R2 U' R' U' R U R' F'",
       "whenToUseTh": "มีไฟหน้าด้านซ้าย และแท่ง 2 ชิ้นต่อกันด้านหลัง-หน้า สลับมุมขวาคู่ + ขอบซ้าย-ขวา",
       "tipsTh": "สูตร PLL ที่นักแข่งใช้บ่อยมากและต่อยอดจาก Sexy Move ได้ง่าย",
-      "difficulty": "กลาง"
+      "difficulty": "กลาง",
+      "popular": true
     },
     {
       "id": "pll-jb",
@@ -386,7 +414,8 @@
       "moves": "R U R' F' R U R' U' R' F R2 U' R' U'",
       "whenToUseTh": "มีแถบเต็ม 3 ช่องด้านซ้าย (L) สลับมุมขวาคู่กับขอบหน้า-ขวา",
       "tipsTh": "เหมือน T Perm ที่ย้ายจังหวะ R U R' F' มาขึ้นต้น",
-      "difficulty": "กลาง"
+      "difficulty": "กลาง",
+      "popular": true
     },
     {
       "id": "pll-ja",

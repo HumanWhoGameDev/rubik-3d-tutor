@@ -73,6 +73,7 @@ export interface AlgorithmEntry {
   whenToUseTh: string;
   tipsTh: string;
   difficulty: 'เริ่มต้น' | 'กลาง' | 'โปร';
+  popular?: boolean;
 }
 
 export interface AlgorithmsCatalog {
@@ -93,6 +94,7 @@ export interface AlgorithmsCatalog {
     subtitleTh: string;
     goalTh: string;
     keyFormula: string;
+    demoMoves?: string;
   }>;
   algorithms: AlgorithmEntry[];
 }
