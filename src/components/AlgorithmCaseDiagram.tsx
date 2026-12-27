@@ -131,7 +131,7 @@ export const TopCaseDiagram: React.FC<TopCaseDiagramProps> = ({
       width={size}
       height={size}
       viewBox="0 0 100 100"
-      className="shrink-0 rounded-xl bg-slate-950 border border-slate-800 p-0.5"
+      className="shrink-0"
     >
       <defs>
         <marker

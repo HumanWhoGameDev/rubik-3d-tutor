@@ -17,7 +17,7 @@ export const LiveMiniCube3D: React.FC<LiveMiniCube3DProps> = ({
   moves,
   mode,
   cameraView = 'default',
-  size = 96,
+  size = 148,
   badgeText,
 }) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -67,18 +67,17 @@ export const LiveMiniCube3D: React.FC<LiveMiniCube3DProps> = ({
 
   return (
     <div
-      style={{ width: size, height: size }}
-      className="relative shrink-0 rounded-xl bg-slate-950/90 border border-slate-800/90 flex items-center justify-center overflow-hidden"
+      style={{ width: '100%', maxWidth: size, aspectRatio: '1 / 1' }}
+      className="relative shrink-0 flex items-center justify-center mx-auto"
     >
       <canvas
         ref={canvasRef}
-        width={192}
-        height={192}
-        style={{ width: size, height: size }}
-        className="block"
+        width={280}
+        height={280}
+        className="block w-full h-full"
       />
       {displayBadge && (
-        <span className="absolute top-1 right-1 px-1.5 py-0.5 rounded bg-amber-400 text-slate-950 font-mono text-[9px] font-extrabold leading-none shadow">
+        <span className="absolute bottom-1 right-1 px-1.5 py-0.5 rounded bg-amber-400 text-slate-950 font-mono text-[10px] font-extrabold leading-none shadow">
           {displayBadge}
         </span>
       )}

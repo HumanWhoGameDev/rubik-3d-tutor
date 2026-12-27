@@ -14,7 +14,7 @@ const SPACING = 1.04;
 const CUBIE_SIZE = 0.96;
 const STICKER_SIZE = 0.82;
 const STICKER_OFFSET = CUBIE_SIZE / 2 + 0.008;
-const RENDER_PX = 192;
+const RENDER_PX = 280;
 
 const FACE_TRANSFORMS: Record<
   FaceKey,
@@ -109,8 +109,8 @@ class SharedMiniCubePool {
     scene.add(rimLight);
     this.scene = scene;
 
-    const camera = new THREE.PerspectiveCamera(37, 1, 0.1, 50);
-    camera.position.set(4.5, 3.7, 5.0);
+    const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 50);
+    camera.position.set(3.55, 2.95, 3.95);
     camera.lookAt(0, 0, 0);
     this.camera = camera;
 
@@ -251,11 +251,11 @@ class SharedMiniCubePool {
       stateCubies = cube;
     }
 
-    // Set camera angle
+    // Set camera angle (closer framing so cube fills card prominently)
     if (task.cameraView === 'bottom-front') {
-      this.camera.position.set(4.3, -3.1, 5.0);
+      this.camera.position.set(3.45, -2.55, 3.95);
     } else {
-      this.camera.position.set(4.5, 3.7, 5.0);
+      this.camera.position.set(3.55, 2.95, 3.95);
     }
     this.camera.lookAt(0, 0, 0);
 

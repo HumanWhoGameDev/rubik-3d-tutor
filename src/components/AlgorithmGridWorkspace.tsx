@@ -126,12 +126,12 @@ export const AlgorithmGridWorkspace: React.FC<AlgorithmGridWorkspaceProps> = ({
 
   const renderBigDiagram = (alg: AlgorithmEntry) => {
     if (!force3DAllCards && alg.category === 'oll') {
-      return <TopCaseDiagram moves={alg.moves} variant="oll" size={96} />;
+      return <TopCaseDiagram moves={alg.moves} variant="oll" size={136} />;
     }
     if (!force3DAllCards && alg.category === 'pll') {
-      return <TopCaseDiagram moves={alg.moves} variant="pll" size={96} />;
+      return <TopCaseDiagram moves={alg.moves} variant="pll" size={136} />;
     }
-    return <LiveMiniCube3D moves={alg.moves} mode="sequence" size={96} />;
+    return <LiveMiniCube3D moves={alg.moves} mode="sequence" size={148} />;
   };
 
   const tabs: Array<{ key: GridCategory; label: string; icon?: React.ReactNode }> = [
@@ -246,7 +246,7 @@ export const AlgorithmGridWorkspace: React.FC<AlgorithmGridWorkspaceProps> = ({
               <span>แผนที่ 7 ขั้นตอน (ชั้นที่ 1 → ชั้นสุดท้าย)</span>
               <span className="text-slate-500 font-mono">{filteredStages.length}</span>
             </div>
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-3">
+            <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-3.5">
               {filteredStages.map((st) => {
                 const isSelected = activePreviewId === `stage-${st.id}`;
                 return (
@@ -261,10 +261,10 @@ export const AlgorithmGridWorkspace: React.FC<AlgorithmGridWorkspaceProps> = ({
                         onSelectStage(st, false);
                       }
                     }}
-                    className={`group relative rounded-2xl border p-3 flex flex-col items-center text-center gap-2 transition cursor-pointer ${
+                    className={`group relative rounded-2xl border p-3 flex flex-col items-center text-center gap-1.5 transition cursor-pointer ${
                       isSelected
                         ? 'bg-cyan-950/35 border-cyan-400 ring-2 ring-cyan-400/30 shadow-lg shadow-cyan-500/10'
-                        : 'bg-slate-900/70 border-slate-800/90 hover:border-cyan-500/50 hover:bg-slate-900'
+                        : 'bg-slate-900/60 border-slate-800/80 hover:border-cyan-500/50 hover:bg-slate-900'
                     }`}
                   >
                     <button
@@ -274,19 +274,17 @@ export const AlgorithmGridWorkspace: React.FC<AlgorithmGridWorkspaceProps> = ({
                         onSelectStage(st, true);
                       }}
                       title="เล่น 3D ทันที"
-                      className="absolute top-2 right-2 p-1.5 rounded-lg bg-slate-800/90 hover:bg-cyan-600 text-cyan-300 hover:text-white opacity-75 group-hover:opacity-100 transition cursor-pointer"
+                      className="absolute top-2.5 right-2.5 z-10 p-1.5 rounded-lg bg-slate-800/80 hover:bg-cyan-600 text-cyan-300 hover:text-white opacity-70 group-hover:opacity-100 transition cursor-pointer"
                     >
-                      <Play className="w-3 h-3 fill-current" />
+                      <Play className="w-3.5 h-3.5 fill-current" />
                     </button>
 
-                    <div className="pt-1">
-                      <LiveMiniCube3D
-                        moves={st.demoMoves ?? "R U R' U'"}
-                        mode="sequence"
-                        cameraView={st.id <= 2 ? 'bottom-front' : 'default'}
-                        size={96}
-                      />
-                    </div>
+                    <LiveMiniCube3D
+                      moves={st.demoMoves ?? "R U R' U'"}
+                      mode="sequence"
+                      cameraView={st.id <= 2 ? 'bottom-front' : 'default'}
+                      size={148}
+                    />
 
                     <div className="w-full">
                       <div className="text-xs font-bold text-white line-clamp-2 leading-snug">
@@ -310,7 +308,7 @@ export const AlgorithmGridWorkspace: React.FC<AlgorithmGridWorkspaceProps> = ({
               <span>{grp.title}</span>
               <span className="text-slate-500 font-mono">{grp.items.length}</span>
             </div>
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-3">
+            <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-3.5">
               {grp.items.map((alg) => {
                 const isSelected = activePreviewId === alg.id;
                 const isFav = favSet.has(alg.id);
@@ -326,14 +324,14 @@ export const AlgorithmGridWorkspace: React.FC<AlgorithmGridWorkspaceProps> = ({
                         onSelectAlgorithm(alg, false);
                       }
                     }}
-                    className={`group relative rounded-2xl border p-3 flex flex-col items-center text-center gap-2 transition cursor-pointer ${
+                    className={`group relative rounded-2xl border p-3 flex flex-col items-center text-center gap-1.5 transition cursor-pointer ${
                       isSelected
                         ? 'bg-cyan-950/35 border-cyan-400 ring-2 ring-cyan-400/30 shadow-lg shadow-cyan-500/10'
-                        : 'bg-slate-900/70 border-slate-800/90 hover:border-cyan-500/50 hover:bg-slate-900'
+                        : 'bg-slate-900/60 border-slate-800/80 hover:border-cyan-500/50 hover:bg-slate-900'
                     }`}
                   >
                     {/* Top-left Favorite & Popular badge */}
-                    <div className="absolute top-2 left-2 flex items-center gap-1">
+                    <div className="absolute top-2.5 left-2.5 z-10 flex items-center gap-1">
                       <button
                         type="button"
                         onClick={(e) => {
@@ -367,13 +365,15 @@ export const AlgorithmGridWorkspace: React.FC<AlgorithmGridWorkspaceProps> = ({
                         onSelectAlgorithm(alg, true);
                       }}
                       title="เล่นท่าหมุนนี้บน 3D ทันที"
-                      className="absolute top-2 right-2 p-1.5 rounded-lg bg-slate-800/90 hover:bg-cyan-600 text-cyan-300 hover:text-white opacity-75 group-hover:opacity-100 transition cursor-pointer"
+                      className="absolute top-2.5 right-2.5 z-10 p-1.5 rounded-lg bg-slate-800/80 hover:bg-cyan-600 text-cyan-300 hover:text-white opacity-70 group-hover:opacity-100 transition cursor-pointer"
                     >
-                      <Play className="w-3 h-3 fill-current" />
+                      <Play className="w-3.5 h-3.5 fill-current" />
                     </button>
 
-                    {/* 1. Prominent Visual Diagram */}
-                    <div className="pt-3">{renderBigDiagram(alg)}</div>
+                    {/* 1. Prominent Visual Diagram (No inner card border) */}
+                    <div className="flex items-center justify-center py-1">
+                      {renderBigDiagram(alg)}
+                    </div>
 
                     {/* 2. Name */}
                     <div className="w-full">
@@ -406,7 +406,7 @@ export const AlgorithmGridWorkspace: React.FC<AlgorithmGridWorkspaceProps> = ({
               <span>รหัสหมุน 3D ทั้งหมด (คลิกเพื่อดูการหมุนจริง)</span>
               <span className="text-slate-500 font-mono">{filteredNotations.length}</span>
             </div>
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-3">
+            <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-3.5">
               {filteredNotations.map((n) => {
                 const isSelected = activeNotationSymbol === n.symbol;
                 return (
@@ -421,16 +421,16 @@ export const AlgorithmGridWorkspace: React.FC<AlgorithmGridWorkspaceProps> = ({
                         onSelectNotation(n.symbol);
                       }
                     }}
-                    className={`rounded-2xl border p-3 flex flex-col items-center text-center gap-2 transition cursor-pointer ${
+                    className={`rounded-2xl border p-3 flex flex-col items-center text-center gap-1.5 transition cursor-pointer ${
                       isSelected
                         ? 'bg-cyan-950/35 border-cyan-400 ring-2 ring-cyan-400/30'
-                        : 'bg-slate-900/70 border-slate-800/90 hover:border-cyan-500/50 hover:bg-slate-900'
+                        : 'bg-slate-900/60 border-slate-800/80 hover:border-cyan-500/50 hover:bg-slate-900'
                     }`}
                   >
                     <LiveMiniCube3D
                       moves={n.symbol}
                       mode="notation"
-                      size={92}
+                      size={144}
                     />
                     <div className="w-full">
                       <div className="text-xs font-bold text-white truncate">{n.titleTh}</div>
