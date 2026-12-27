@@ -204,6 +204,10 @@ const WIDE_ALIASES: Record<string, string> = {
 export function normalizeMoveToken(raw: string): string {
   const trimmed = raw.trim();
   if (!trimmed) return '';
+  if (trimmed.endsWith("2'")) {
+    const base = trimmed.slice(0, -2);
+    return `${WIDE_ALIASES[base] ?? base}2`;
+  }
   const suffix = trimmed.endsWith("'") ? "'" : trimmed.endsWith('2') ? '2' : '';
   const base = suffix ? trimmed.slice(0, -1) : trimmed;
   const mapped = WIDE_ALIASES[base] ?? base;

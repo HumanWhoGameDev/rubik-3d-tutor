@@ -1,37 +1,240 @@
 {
-  "version": "1.0.0",
+  "version": "2.0.0",
   "updatedAt": "2026-12-27",
   "source": "github-backend-catalog",
   "notations": [
-    { "symbol": "R", "titleTh": "ขวา ตามเข็ม", "faceTh": "หน้าขวา (Right)", "directionTh": "หมุนขึ้น (ตามเข็มเมื่อมองจากด้านขวา)", "degrees": 90, "category": "basic" },
-    { "symbol": "R'", "titleTh": "ขวา ทวนเข็ม", "faceTh": "หน้าขวา (Right)", "directionTh": "หมุนลง (ทวนเข็มเมื่อมองจากด้านขวา)", "degrees": 90, "category": "basic" },
-    { "symbol": "R2", "titleTh": "ขวา 180°", "faceTh": "หน้าขวา (Right)", "directionTh": "หมุน 2 ครั้ง (180 องศา)", "degrees": 180, "category": "basic" },
-    { "symbol": "L", "titleTh": "ซ้าย ตามเข็ม", "faceTh": "หน้าซ้าย (Left)", "directionTh": "หมุนลง (ตามเข็มเมื่อมองจากด้านซ้าย)", "degrees": 90, "category": "basic" },
-    { "symbol": "L'", "titleTh": "ซ้าย ทวนเข็ม", "faceTh": "หน้าซ้าย (Left)", "directionTh": "หมุนขึ้น (ทวนเข็มเมื่อมองจากด้านซ้าย)", "degrees": 90, "category": "basic" },
-    { "symbol": "L2", "titleTh": "ซ้าย 180°", "faceTh": "หน้าซ้าย (Left)", "directionTh": "หมุน 2 ครั้ง (180 องศา)", "degrees": 180, "category": "basic" },
-    { "symbol": "U", "titleTh": "บน ตามเข็ม", "faceTh": "ชั้นบน (Up)", "directionTh": "ปัดไปทางซ้าย (ตามเข็มเมื่อมองจากด้านบน)", "degrees": 90, "category": "basic" },
-    { "symbol": "U'", "titleTh": "บน ทวนเข็ม", "faceTh": "ชั้นบน (Up)", "directionTh": "ปัดไปทางขวา (ทวนเข็มเมื่อมองจากด้านบน)", "degrees": 90, "category": "basic" },
-    { "symbol": "U2", "titleTh": "บน 180°", "faceTh": "ชั้นบน (Up)", "directionTh": "หมุน 2 ครั้ง (180 องศา)", "degrees": 180, "category": "basic" },
-    { "symbol": "D", "titleTh": "ล่าง ตามเข็ม", "faceTh": "ชั้นล่าง (Down)", "directionTh": "ปัดไปทางขวา (ตามเข็มเมื่อมองจากด้านล่าง)", "degrees": 90, "category": "basic" },
-    { "symbol": "D'", "titleTh": "ล่าง ทวนเข็ม", "faceTh": "ชั้นล่าง (Down)", "directionTh": "ปัดไปทางซ้าย (ทวนเข็มเมื่อมองจากด้านล่าง)", "degrees": 90, "category": "basic" },
-    { "symbol": "D2", "titleTh": "ล่าง 180°", "faceTh": "ชั้นล่าง (Down)", "directionTh": "หมุน 2 ครั้ง (180 องศา)", "degrees": 180, "category": "basic" },
-    { "symbol": "F", "titleTh": "หน้า ตามเข็ม", "faceTh": "ด้านหน้า (Front)", "directionTh": "หมุนตามเข็มนาฬิกาด้านที่หันเข้าหาตัว", "degrees": 90, "category": "basic" },
-    { "symbol": "F'", "titleTh": "หน้า ทวนเข็ม", "faceTh": "ด้านหน้า (Front)", "directionTh": "หมุนทวนเข็มนาฬิกาด้านที่หันเข้าหาตัว", "degrees": 90, "category": "basic" },
-    { "symbol": "F2", "titleTh": "หน้า 180°", "faceTh": "ด้านหน้า (Front)", "directionTh": "หมุน 2 ครั้ง (180 องศา)", "degrees": 180, "category": "basic" },
-    { "symbol": "B", "titleTh": "หลัง ตามเข็ม", "faceTh": "ด้านหลัง (Back)", "directionTh": "ตามเข็มเมื่อมองจากด้านหลัง (ซ้าย-ขวาตรงข้าม F)", "degrees": 90, "category": "basic" },
-    { "symbol": "B'", "titleTh": "หลัง ทวนเข็ม", "faceTh": "ด้านหลัง (Back)", "directionTh": "ทวนเข็มเมื่อมองจากด้านหลัง", "degrees": 90, "category": "basic" },
-    { "symbol": "B2", "titleTh": "หลัง 180°", "faceTh": "ด้านหลัง (Back)", "directionTh": "หมุน 2 ครั้ง (180 องศา)", "degrees": 180, "category": "basic" },
-    { "symbol": "M", "titleTh": "แกนกลางซ้าย-ขวา", "faceTh": "แถวกลาง (Middle)", "directionTh": "หมุนลงทิศเดียวกับ L (ใช้บ่อยใน H-Perm / Z-Perm)", "degrees": 90, "category": "slice" },
-    { "symbol": "M'", "titleTh": "แกนกลางขึ้น", "faceTh": "แถวกลาง (Middle)", "directionTh": "หมุนขึ้นทิศเดียวกับ R (ใช้นิ้วนางดันหลังขึ้น)", "degrees": 90, "category": "slice" },
-    { "symbol": "M2", "titleTh": "แกนกลาง 180°", "faceTh": "แถวกลาง (Middle)", "directionTh": "หมุนแถวกลาง 180 องศา", "degrees": 180, "category": "slice" },
-    { "symbol": "r", "titleTh": "2 ชั้นขวา", "faceTh": "ขวา + กลาง (Rw)", "directionTh": "หมุน 2 แถวขวาพร้อมกันขึ้น", "degrees": 90, "category": "wide" },
-    { "symbol": "r'", "titleTh": "2 ชั้นขวาลง", "faceTh": "ขวา + กลาง (Rw')", "directionTh": "หมุน 2 แถวขวาพร้อมกันลง", "degrees": 90, "category": "wide" },
-    { "symbol": "u", "titleTh": "2 ชั้นบน", "faceTh": "บน + กลาง (Uw)", "directionTh": "หมุน 2 ชั้นบนพร้อมกันตามเข็ม", "degrees": 90, "category": "wide" },
-    { "symbol": "f", "titleTh": "2 ชั้นหน้า", "faceTh": "หน้า + กลาง (Fw)", "directionTh": "หมุน 2 ชั้นหน้าพร้อมกันตามเข็ม", "degrees": 90, "category": "wide" },
-    { "symbol": "x", "titleTh": "พลิกทั้งลูกขึ้น", "faceTh": "ทั้งลูก (Cube X)", "directionTh": "พลิกลูกบาศก์ทั้งลูกในทิศเดียวกับ R", "degrees": 90, "category": "rotation" },
-    { "symbol": "y", "titleTh": "หมุนทั้งลูกซ้าย", "faceTh": "ทั้งลูก (Cube Y)", "directionTh": "หมุนลูกบาศก์ทั้งลูกแนวนอนทิศเดียวกับ U", "degrees": 90, "category": "rotation" },
-    { "symbol": "y'", "titleTh": "หมุนทั้งลูกขวา", "faceTh": "ทั้งลูก (Cube Y')", "directionTh": "หมุนลูกบาศก์ทั้งลูกแนวนอนทิศเดียวกับ U'", "degrees": 90, "category": "rotation" },
-    { "symbol": "z", "titleTh": "เอียงทั้งลูกตามเข็ม", "faceTh": "ทั้งลูก (Cube Z)", "directionTh": "เอียงลูกบาศก์ทั้งลูกตามเข็มทิศเดียวกับ F", "degrees": 90, "category": "rotation" }
+    {
+      "symbol": "R",
+      "titleTh": "ขวา ตามเข็ม",
+      "faceTh": "หน้าขวา (Right)",
+      "directionTh": "หมุนขึ้น (ตามเข็มเมื่อมองจากด้านขวา)",
+      "degrees": 90,
+      "category": "basic"
+    },
+    {
+      "symbol": "R'",
+      "titleTh": "ขวา ทวนเข็ม",
+      "faceTh": "หน้าขวา (Right)",
+      "directionTh": "หมุนลง (ทวนเข็มเมื่อมองจากด้านขวา)",
+      "degrees": 90,
+      "category": "basic"
+    },
+    {
+      "symbol": "R2",
+      "titleTh": "ขวา 180°",
+      "faceTh": "หน้าขวา (Right)",
+      "directionTh": "หมุน 2 ครั้ง (180 องศา)",
+      "degrees": 180,
+      "category": "basic"
+    },
+    {
+      "symbol": "L",
+      "titleTh": "ซ้าย ตามเข็ม",
+      "faceTh": "หน้าซ้าย (Left)",
+      "directionTh": "หมุนลง (ตามเข็มเมื่อมองจากด้านซ้าย)",
+      "degrees": 90,
+      "category": "basic"
+    },
+    {
+      "symbol": "L'",
+      "titleTh": "ซ้าย ทวนเข็ม",
+      "faceTh": "หน้าซ้าย (Left)",
+      "directionTh": "หมุนขึ้น (ทวนเข็มเมื่อมองจากด้านซ้าย)",
+      "degrees": 90,
+      "category": "basic"
+    },
+    {
+      "symbol": "L2",
+      "titleTh": "ซ้าย 180°",
+      "faceTh": "หน้าซ้าย (Left)",
+      "directionTh": "หมุน 2 ครั้ง (180 องศา)",
+      "degrees": 180,
+      "category": "basic"
+    },
+    {
+      "symbol": "U",
+      "titleTh": "บน ตามเข็ม",
+      "faceTh": "ชั้นบน (Up)",
+      "directionTh": "ปัดไปทางซ้าย (ตามเข็มเมื่อมองจากด้านบน)",
+      "degrees": 90,
+      "category": "basic"
+    },
+    {
+      "symbol": "U'",
+      "titleTh": "บน ทวนเข็ม",
+      "faceTh": "ชั้นบน (Up)",
+      "directionTh": "ปัดไปทางขวา (ทวนเข็มเมื่อมองจากด้านบน)",
+      "degrees": 90,
+      "category": "basic"
+    },
+    {
+      "symbol": "U2",
+      "titleTh": "บน 180°",
+      "faceTh": "ชั้นบน (Up)",
+      "directionTh": "หมุน 2 ครั้ง (180 องศา)",
+      "degrees": 180,
+      "category": "basic"
+    },
+    {
+      "symbol": "D",
+      "titleTh": "ล่าง ตามเข็ม",
+      "faceTh": "ชั้นล่าง (Down)",
+      "directionTh": "ปัดไปทางขวา (ตามเข็มเมื่อมองจากด้านล่าง)",
+      "degrees": 90,
+      "category": "basic"
+    },
+    {
+      "symbol": "D'",
+      "titleTh": "ล่าง ทวนเข็ม",
+      "faceTh": "ชั้นล่าง (Down)",
+      "directionTh": "ปัดไปทางซ้าย (ทวนเข็มเมื่อมองจากด้านล่าง)",
+      "degrees": 90,
+      "category": "basic"
+    },
+    {
+      "symbol": "D2",
+      "titleTh": "ล่าง 180°",
+      "faceTh": "ชั้นล่าง (Down)",
+      "directionTh": "หมุน 2 ครั้ง (180 องศา)",
+      "degrees": 180,
+      "category": "basic"
+    },
+    {
+      "symbol": "F",
+      "titleTh": "หน้า ตามเข็ม",
+      "faceTh": "ด้านหน้า (Front)",
+      "directionTh": "หมุนตามเข็มนาฬิกาด้านที่หันเข้าหาตัว",
+      "degrees": 90,
+      "category": "basic"
+    },
+    {
+      "symbol": "F'",
+      "titleTh": "หน้า ทวนเข็ม",
+      "faceTh": "ด้านหน้า (Front)",
+      "directionTh": "หมุนทวนเข็มนาฬิกาด้านที่หันเข้าหาตัว",
+      "degrees": 90,
+      "category": "basic"
+    },
+    {
+      "symbol": "F2",
+      "titleTh": "หน้า 180°",
+      "faceTh": "ด้านหน้า (Front)",
+      "directionTh": "หมุน 2 ครั้ง (180 องศา)",
+      "degrees": 180,
+      "category": "basic"
+    },
+    {
+      "symbol": "B",
+      "titleTh": "หลัง ตามเข็ม",
+      "faceTh": "ด้านหลัง (Back)",
+      "directionTh": "ตามเข็มเมื่อมองจากด้านหลัง (ซ้าย-ขวาตรงข้าม F)",
+      "degrees": 90,
+      "category": "basic"
+    },
+    {
+      "symbol": "B'",
+      "titleTh": "หลัง ทวนเข็ม",
+      "faceTh": "ด้านหลัง (Back)",
+      "directionTh": "ทวนเข็มเมื่อมองจากด้านหลัง",
+      "degrees": 90,
+      "category": "basic"
+    },
+    {
+      "symbol": "B2",
+      "titleTh": "หลัง 180°",
+      "faceTh": "ด้านหลัง (Back)",
+      "directionTh": "หมุน 2 ครั้ง (180 องศา)",
+      "degrees": 180,
+      "category": "basic"
+    },
+    {
+      "symbol": "M",
+      "titleTh": "แกนกลางซ้าย-ขวา",
+      "faceTh": "แถวกลาง (Middle)",
+      "directionTh": "หมุนลงทิศเดียวกับ L (ใช้บ่อยใน H-Perm / Z-Perm)",
+      "degrees": 90,
+      "category": "slice"
+    },
+    {
+      "symbol": "M'",
+      "titleTh": "แกนกลางขึ้น",
+      "faceTh": "แถวกลาง (Middle)",
+      "directionTh": "หมุนขึ้นทิศเดียวกับ R (ใช้นิ้วนางดันหลังขึ้น)",
+      "degrees": 90,
+      "category": "slice"
+    },
+    {
+      "symbol": "M2",
+      "titleTh": "แกนกลาง 180°",
+      "faceTh": "แถวกลาง (Middle)",
+      "directionTh": "หมุนแถวกลาง 180 องศา",
+      "degrees": 180,
+      "category": "slice"
+    },
+    {
+      "symbol": "r",
+      "titleTh": "2 ชั้นขวา",
+      "faceTh": "ขวา + กลาง (Rw)",
+      "directionTh": "หมุน 2 แถวขวาพร้อมกันขึ้น",
+      "degrees": 90,
+      "category": "wide"
+    },
+    {
+      "symbol": "r'",
+      "titleTh": "2 ชั้นขวาลง",
+      "faceTh": "ขวา + กลาง (Rw')",
+      "directionTh": "หมุน 2 แถวขวาพร้อมกันลง",
+      "degrees": 90,
+      "category": "wide"
+    },
+    {
+      "symbol": "u",
+      "titleTh": "2 ชั้นบน",
+      "faceTh": "บน + กลาง (Uw)",
+      "directionTh": "หมุน 2 ชั้นบนพร้อมกันตามเข็ม",
+      "degrees": 90,
+      "category": "wide"
+    },
+    {
+      "symbol": "f",
+      "titleTh": "2 ชั้นหน้า",
+      "faceTh": "หน้า + กลาง (Fw)",
+      "directionTh": "หมุน 2 ชั้นหน้าพร้อมกันตามเข็ม",
+      "degrees": 90,
+      "category": "wide"
+    },
+    {
+      "symbol": "x",
+      "titleTh": "พลิกทั้งลูกขึ้น",
+      "faceTh": "ทั้งลูก (Cube X)",
+      "directionTh": "พลิกลูกบาศก์ทั้งลูกในทิศเดียวกับ R",
+      "degrees": 90,
+      "category": "rotation"
+    },
+    {
+      "symbol": "y",
+      "titleTh": "หมุนทั้งลูกซ้าย",
+      "faceTh": "ทั้งลูก (Cube Y)",
+      "directionTh": "หมุนลูกบาศก์ทั้งลูกแนวนอนทิศเดียวกับ U",
+      "degrees": 90,
+      "category": "rotation"
+    },
+    {
+      "symbol": "y'",
+      "titleTh": "หมุนทั้งลูกขวา",
+      "faceTh": "ทั้งลูก (Cube Y')",
+      "directionTh": "หมุนลูกบาศก์ทั้งลูกแนวนอนทิศเดียวกับ U'",
+      "degrees": 90,
+      "category": "rotation"
+    },
+    {
+      "symbol": "z",
+      "titleTh": "เอียงทั้งลูกตามเข็ม",
+      "faceTh": "ทั้งลูก (Cube Z)",
+      "directionTh": "เอียงลูกบาศก์ทั้งลูกตามเข็มทิศเดียวกับ F",
+      "degrees": 90,
+      "category": "rotation"
+    }
   ],
   "stages": [
     {
@@ -114,18 +317,6 @@
       "whenToUseTh": "เหมือนสูตรมือขวาแต่ใช้ฝั่งซ้าย เวลามุมอยู่ทางหน้า-ซ้าย",
       "tipsTh": "สมมาตรกับ R U R' U' แบบกระจกเงา",
       "difficulty": "เริ่มต้น",
-      "popular": true
-    },
-    {
-      "id": "trig-sledgehammer",
-      "category": "f2l",
-      "name": "Sledgehammer",
-      "nameTh": "Sledgehammer (พลิกขอบ + เก็บคู่)",
-      "moves": "R' F R F'",
-      "triggerHint": "(R' F R F')",
-      "whenToUseTh": "ใช้เก็บบล็อก F2L หรือใช้ใน OLL เพื่อพลิกขอบเหลืองก่อนจบ",
-      "tipsTh": "เป็น 1 ใน 4 ทริกเกอร์ยอดนิยมที่นักแข่งใช้บ่อยที่สุดคู่กับ Sexy Move",
-      "difficulty": "กลาง",
       "popular": true
     },
     {
@@ -218,140 +409,1005 @@
       "tipsTh": "ห้ามหมุนทั้งลูกระหว่างขั้นนี้ และอย่าตกใจที่ 2 ชั้นล่างดูสลับกัน เพราะจะกลับมาตรงเองเมื่อครบทุกมุม",
       "difficulty": "เริ่มต้น"
     },
-
     {
-      "id": "f2l-basic-right",
+      "id": "f2l-1",
       "category": "f2l",
-      "name": "F2L Case 1 (Right Insert)",
-      "nameTh": "F2L: เก็บคู่มุม-ขอบพร้อมกันด้านขวา",
-      "moves": "U R U' R'",
-      "whenToUseTh": "มุม-ขอบชั้นบนจับคู่แยกกันพร้อมเสียบลงช่องหน้า-ขวา (FR)",
-      "tipsTh": "เป็นจังหวะพื้นฐานที่สุดของ F2L",
-      "difficulty": "กลาง"
+      "name": "F2L 1 (Basic Insert)",
+      "nameTh": "F2L กรณีที่ 1",
+      "moves": "R U' R'",
+      "whenToUseTh": "มุมและขอบอยู่ชั้นบนติดกัน (ขาวอยู่ด้านข้าง)",
+      "tipsTh": "คู่พื้นฐานของ F2L เสียบลงช่องขวา-หน้าทันที",
+      "difficulty": "เริ่มต้น",
+      "popular": true
     },
     {
-      "id": "f2l-basic-front",
+      "id": "f2l-2",
       "category": "f2l",
-      "name": "F2L Case 2 (Front Insert)",
-      "nameTh": "F2L: เก็บคู่มุม-ขอบจากด้านหน้า",
-      "moves": "U' F' U F",
-      "whenToUseTh": "คู่ F2L ต่อกันอยู่บน U พร้อมเสียบลงด้านหน้า",
-      "tipsTh": "หรือพลิกมุม y' แล้วใช้ L' U' L",
-      "difficulty": "กลาง"
-    },
-    {
-      "id": "f2l-pair-connected",
-      "category": "f2l",
-      "name": "F2L Case 3 (Pair Connected)",
-      "nameTh": "F2L: คู่มุม-ขอบติดกันแล้วพร้อมลงตรงๆ",
+      "name": "F2L 2 (Basic Insert)",
+      "nameTh": "F2L กรณีที่ 2",
       "moves": "R U R'",
-      "whenToUseTh": "เมื่อมุมกับขอบเชื่อมสีตรงกันแล้วด้านบน ให้เก็บลง FR ใน 3 จังหวะ",
-      "tipsTh": "ระวังไม่ให้ช่อง FR เสียหายก่อนเก็บ",
-      "difficulty": "กลาง"
+      "whenToUseTh": "มุมและขอบอยู่แยกกันบนชั้นบน (ขาวหันขวา (R))",
+      "tipsTh": "จัดให้สีด้านบนสอดคล้องกันแล้วจับคู่ลงช่องหน้า-ขวา (FR)",
+      "difficulty": "เริ่มต้น",
+      "popular": true
     },
     {
-      "id": "f2l-top-white",
+      "id": "f2l-3",
       "category": "f2l",
-      "name": "F2L Case 4 (White Top Pair)",
-      "nameTh": "F2L: สีขาวชี้ขึ้นบน จัดคู่แล้วเก็บ",
-      "moves": "R U2 R' U' R U R'",
-      "whenToUseTh": "สีขาวของมุมชี้ขึ้นบนและขอบอยู่ตำแหน่งด้านหลังพร้อมจับคู่",
-      "tipsTh": "ชุดเดียวกับท่าพลิกมุมขาวขั้นพื้นฐาน แต่ได้ทั้งมุมและขอบพร้อมกัน",
-      "difficulty": "กลาง"
+      "name": "F2L 3 (Basic Insert)",
+      "nameTh": "F2L กรณีที่ 3",
+      "moves": "F' U F",
+      "whenToUseTh": "มุมและขอบอยู่ชั้นบนติดกัน (ขาวอยู่ด้านข้าง)",
+      "tipsTh": "คู่พื้นฐานของ F2L เสียบลงช่องขวา-หน้าทันที",
+      "difficulty": "เริ่มต้น",
+      "popular": true
     },
     {
-      "id": "f2l-split-pair",
+      "id": "f2l-4",
       "category": "f2l",
-      "name": "F2L Case 5 (Split & Insert)",
-      "nameTh": "F2L: แยกคู่ที่ติดกันผิดด้านแล้วประกอบใหม่",
+      "name": "F2L 4 (Basic Insert)",
+      "nameTh": "F2L กรณีที่ 4",
+      "moves": "F' U' F",
+      "whenToUseTh": "มุมและขอบอยู่แยกกันบนชั้นบน (ขาวหันหน้า (F))",
+      "tipsTh": "จัดให้สีด้านบนสอดคล้องกันแล้วจับคู่ลงช่องหน้า-ขวา (FR)",
+      "difficulty": "เริ่มต้น",
+      "popular": true
+    },
+    {
+      "id": "f2l-5",
+      "category": "f2l",
+      "name": "F2L 5 (Separated Pair)",
+      "nameTh": "F2L กรณีที่ 5",
+      "moves": "F' U' F R U R'",
+      "whenToUseTh": "มุมและขอบอยู่แยกกันบนชั้นบน (ขาวหงายบน (U))",
+      "tipsTh": "จัดให้สีด้านบนสอดคล้องกันแล้วจับคู่ลงช่องหน้า-ขวา (FR)",
+      "difficulty": "เริ่มต้น"
+    },
+    {
+      "id": "f2l-6",
+      "category": "f2l",
+      "name": "F2L 6 (Separated Pair)",
+      "nameTh": "F2L กรณีที่ 6",
+      "moves": "R U R' F' U' F",
+      "whenToUseTh": "มุมและขอบอยู่แยกกันบนชั้นบน (ขาวหงายบน (U))",
+      "tipsTh": "จัดให้สีด้านบนสอดคล้องกันแล้วจับคู่ลงช่องหน้า-ขวา (FR)",
+      "difficulty": "เริ่มต้น"
+    },
+    {
+      "id": "f2l-7",
+      "category": "f2l",
+      "name": "F2L 7 (Joined Pair)",
+      "nameTh": "F2L กรณีที่ 7",
+      "moves": "R U' R' U R U R'",
+      "whenToUseTh": "มุมและขอบอยู่ชั้นบนติดกัน (ขาวอยู่ด้านข้าง)",
+      "tipsTh": "แยกคู่ที่ติดกันผิดด้านแล้วประกอบใหม่ให้สีตรงกัน",
+      "difficulty": "เริ่มต้น"
+    },
+    {
+      "id": "f2l-8",
+      "category": "f2l",
+      "name": "F2L 8 (Separated Pair)",
+      "nameTh": "F2L กรณีที่ 8",
+      "moves": "R U2 R' U R U' R'",
+      "whenToUseTh": "มุมและขอบอยู่แยกกันบนชั้นบน (ขาวหงายบน (U))",
+      "tipsTh": "จัดให้สีด้านบนสอดคล้องกันแล้วจับคู่ลงช่องหน้า-ขวา (FR)",
+      "difficulty": "เริ่มต้น"
+    },
+    {
+      "id": "f2l-9",
+      "category": "f2l",
+      "name": "F2L 9 (Joined Pair)",
+      "nameTh": "F2L กรณีที่ 9",
+      "moves": "F' U F U2 R U R'",
+      "whenToUseTh": "มุมและขอบอยู่ชั้นบนติดกัน (ขาวหันหน้า (F))",
+      "tipsTh": "แยกคู่ที่ติดกันผิดด้านแล้วประกอบใหม่ให้สีตรงกัน",
+      "difficulty": "เริ่มต้น"
+    },
+    {
+      "id": "f2l-10",
+      "category": "f2l",
+      "name": "F2L 10 (Joined Pair)",
+      "nameTh": "F2L กรณีที่ 10",
       "moves": "R U' R' U2 F' U' F",
-      "whenToUseTh": "มุม-ขอบอยู่ติดกันด้านบนแต่สีด้านข้างไม่ตรงกัน",
-      "tipsTh": "ซ่อนมุมลงด้านล่างแล้วดึงขอบมาประกอบใหม่",
-      "difficulty": "กลาง"
+      "whenToUseTh": "มุมและขอบอยู่ชั้นบนติดกัน (ขาวหันขวา (R))",
+      "tipsTh": "แยกคู่ที่ติดกันผิดด้านแล้วประกอบใหม่ให้สีตรงกัน",
+      "difficulty": "เริ่มต้น"
     },
     {
-      "id": "f2l-corner-in-slot",
+      "id": "f2l-11",
       "category": "f2l",
-      "name": "F2L Case 6 (Corner in Slot)",
-      "nameTh": "F2L: มุมอยู่ในช่องแล้ว เหลือขอบข้างบน",
-      "moves": "U R U' R' U' F' U F",
-      "whenToUseTh": "มุมขาววางถูกที่แล้วใน DFR เหลือแค่ขอบชั้น 2",
-      "tipsTh": "เหมือนสูตรใส่ขอบชั้น 2 ในโหมดเริ่มต้น",
+      "name": "F2L 11 (Joined Pair)",
+      "nameTh": "F2L กรณีที่ 11",
+      "moves": "R U2 R' U F' U' F",
+      "whenToUseTh": "มุมและขอบอยู่ชั้นบนติดกัน (ขาวหันขวา (R))",
+      "tipsTh": "แยกคู่ที่ติดกันผิดด้านแล้วประกอบใหม่ให้สีตรงกัน",
+      "difficulty": "เริ่มต้น"
+    },
+    {
+      "id": "f2l-12",
+      "category": "f2l",
+      "name": "F2L 12 (Separated Pair)",
+      "nameTh": "F2L กรณีที่ 12",
+      "moves": "R U R' U R U R'",
+      "whenToUseTh": "มุมและขอบอยู่แยกกันบนชั้นบน (ขาวอยู่ด้านข้าง)",
+      "tipsTh": "จัดให้สีด้านบนสอดคล้องกันแล้วจับคู่ลงช่องหน้า-ขวา (FR)",
+      "difficulty": "เริ่มต้น"
+    },
+    {
+      "id": "f2l-13",
+      "category": "f2l",
+      "name": "F2L 13 (Separated Pair)",
+      "nameTh": "F2L กรณีที่ 13",
+      "moves": "R U R' U2 F' U' F",
+      "whenToUseTh": "มุมและขอบอยู่แยกกันบนชั้นบน (ขาวอยู่ด้านข้าง)",
+      "tipsTh": "จัดให้สีด้านบนสอดคล้องกันแล้วจับคู่ลงช่องหน้า-ขวา (FR)",
       "difficulty": "กลาง"
     },
-
     {
-      "id": "oll-27-sune",
-      "category": "oll",
-      "name": "OLL 27 (Sune)",
-      "nameTh": "OLL 27 — Sune (กากบาทเหลือง + 1 มุม)",
-      "moves": "R U R' U R U2 R'",
-      "whenToUseTh": "กากบาทเหลืองครบแล้ว มีมุมหงายเหลือง 1 มุม (วางไว้มุมหน้า-ซ้าย)",
-      "tipsTh": "สูตร OLL ที่ใช้บ่อยที่สุดในโลก",
+      "id": "f2l-14",
+      "category": "f2l",
+      "name": "F2L 14 (Separated Pair)",
+      "nameTh": "F2L กรณีที่ 14",
+      "moves": "R U' R2 F R F' R U' R'",
+      "whenToUseTh": "มุมและขอบอยู่แยกกันบนชั้นบน (ขาวหงายบน (U))",
+      "tipsTh": "จัดให้สีด้านบนสอดคล้องกันแล้วจับคู่ลงช่องหน้า-ขวา (FR)",
+      "difficulty": "กลาง"
+    },
+    {
+      "id": "f2l-15",
+      "category": "f2l",
+      "name": "F2L 15 (Separated Pair)",
+      "nameTh": "F2L กรณีที่ 15",
+      "moves": "R U2 R2 F R F' R U R'",
+      "whenToUseTh": "มุมและขอบอยู่แยกกันบนชั้นบน (ขาวอยู่ด้านข้าง)",
+      "tipsTh": "จัดให้สีด้านบนสอดคล้องกันแล้วจับคู่ลงช่องหน้า-ขวา (FR)",
+      "difficulty": "กลาง"
+    },
+    {
+      "id": "f2l-16",
+      "category": "f2l",
+      "name": "F2L 16 (Joined Pair)",
+      "nameTh": "F2L กรณีที่ 16",
+      "moves": "R U R' F' U F R U R'",
+      "whenToUseTh": "มุมและขอบอยู่ชั้นบนติดกัน (ขาวหงายบน (U))",
+      "tipsTh": "แยกคู่ที่ติดกันผิดด้านแล้วประกอบใหม่ให้สีตรงกัน",
+      "difficulty": "กลาง"
+    },
+    {
+      "id": "f2l-17",
+      "category": "f2l",
+      "name": "F2L 17 (Separated Pair)",
+      "nameTh": "F2L กรณีที่ 17",
+      "moves": "F' U2 F2 R' F' R F' U' F",
+      "whenToUseTh": "มุมและขอบอยู่แยกกันบนชั้นบน (ขาวอยู่ด้านข้าง)",
+      "tipsTh": "จัดให้สีด้านบนสอดคล้องกันแล้วจับคู่ลงช่องหน้า-ขวา (FR)",
+      "difficulty": "กลาง"
+    },
+    {
+      "id": "f2l-18",
+      "category": "f2l",
+      "name": "F2L 18 (Joined Pair)",
+      "nameTh": "F2L กรณีที่ 18",
+      "moves": "R U R2 F R F' R U' R'",
+      "whenToUseTh": "มุมและขอบอยู่ชั้นบนติดกัน (ขาวหงายบน (U))",
+      "tipsTh": "แยกคู่ที่ติดกันผิดด้านแล้วประกอบใหม่ให้สีตรงกัน",
+      "difficulty": "กลาง"
+    },
+    {
+      "id": "f2l-19",
+      "category": "f2l",
+      "name": "F2L 19 (Separated Pair)",
+      "nameTh": "F2L กรณีที่ 19",
+      "moves": "R U2 R' U2 F' U' F R U' R'",
+      "whenToUseTh": "มุมและขอบอยู่แยกกันบนชั้นบน (ขาวหันขวา (R))",
+      "tipsTh": "จัดให้สีด้านบนสอดคล้องกันแล้วจับคู่ลงช่องหน้า-ขวา (FR)",
+      "difficulty": "กลาง"
+    },
+    {
+      "id": "f2l-20",
+      "category": "f2l",
+      "name": "F2L 20 (Separated Pair)",
+      "nameTh": "F2L กรณีที่ 20",
+      "moves": "F' U2 F U2 R U R' F' U F",
+      "whenToUseTh": "มุมและขอบอยู่แยกกันบนชั้นบน (ขาวหันหน้า (F))",
+      "tipsTh": "จัดให้สีด้านบนสอดคล้องกันแล้วจับคู่ลงช่องหน้า-ขวา (FR)",
+      "difficulty": "กลาง"
+    },
+    {
+      "id": "f2l-21",
+      "category": "f2l",
+      "name": "F2L 21 (Joined Pair)",
+      "nameTh": "F2L กรณีที่ 21",
+      "moves": "R U R2 U' R2 U' R2 U2 R2 U' R'",
+      "whenToUseTh": "มุมและขอบอยู่ชั้นบนติดกัน (ขาวหงายบน (U))",
+      "tipsTh": "แยกคู่ที่ติดกันผิดด้านแล้วประกอบใหม่ให้สีตรงกัน",
+      "difficulty": "กลาง"
+    },
+    {
+      "id": "f2l-22",
+      "category": "f2l",
+      "name": "F2L 22 (Joined Pair)",
+      "nameTh": "F2L กรณีที่ 22",
+      "moves": "R' F R F' R U' R' U R U' R'",
+      "whenToUseTh": "มุมและขอบอยู่ชั้นบนติดกัน (ขาวหงายบน (U))",
+      "tipsTh": "แยกคู่ที่ติดกันผิดด้านแล้วประกอบใหม่ให้สีตรงกัน",
       "difficulty": "กลาง",
       "popular": true
     },
     {
-      "id": "oll-26-antisune",
-      "category": "oll",
-      "name": "OLL 26 (Anti-Sune)",
-      "nameTh": "OLL 26 — Anti-Sune",
-      "moves": "R U2 R' U' R U' R'",
-      "whenToUseTh": "กากบาทเหลืองครบ มี 1 มุมหงายเหลือง (วางไว้หลัง-ขวา หรือมุมชี้ขวา)",
-      "tipsTh": "เป็นท่าย้อนกลับของ Sune",
+      "id": "f2l-23",
+      "category": "f2l",
+      "name": "F2L 23 (Joined Pair)",
+      "nameTh": "F2L กรณีที่ 23",
+      "moves": "R' U' R2 U' R2 U2 R2 U2 R' U R U' R'",
+      "whenToUseTh": "มุมและขอบอยู่ชั้นบนติดกัน (ขาวอยู่ด้านข้าง)",
+      "tipsTh": "แยกคู่ที่ติดกันผิดด้านแล้วประกอบใหม่ให้สีตรงกัน",
       "difficulty": "กลาง"
     },
     {
-      "id": "oll-21-h",
+      "id": "f2l-24",
+      "category": "f2l",
+      "name": "F2L 24 (Joined Pair)",
+      "nameTh": "F2L กรณีที่ 24",
+      "moves": "R U' R' U2 F' U' F R U' R' U R U' R'",
+      "whenToUseTh": "มุมและขอบอยู่ชั้นบนติดกัน (ขาวหันหน้า (F))",
+      "tipsTh": "แยกคู่ที่ติดกันผิดด้านแล้วประกอบใหม่ให้สีตรงกัน",
+      "difficulty": "กลาง"
+    },
+    {
+      "id": "f2l-25",
+      "category": "f2l",
+      "name": "F2L 25 (Edge in Slot)",
+      "nameTh": "F2L กรณีที่ 25",
+      "moves": "F' U2 F R U R'",
+      "whenToUseTh": "ขอบอยู่ในช่องกลางแล้ว (หรือกลับด้าน) ส่วนมุมอยู่ชั้นบน (ขาวหงายบน (U))",
+      "tipsTh": "ดึงขอบขึ้นมาพร้อมจับคู่มุมที่อยู่ชั้นบนแล้วเสียบลงช่อง FR",
+      "difficulty": "กลาง"
+    },
+    {
+      "id": "f2l-26",
+      "category": "f2l",
+      "name": "F2L 26 (Edge in Slot)",
+      "nameTh": "F2L กรณีที่ 26",
+      "moves": "R U' R' U2 R U' R'",
+      "whenToUseTh": "ขอบอยู่ในช่องกลางแล้ว (หรือกลับด้าน) ส่วนมุมอยู่ชั้นบน (ขาวหันขวา (R))",
+      "tipsTh": "ดึงขอบขึ้นมาพร้อมจับคู่มุมที่อยู่ชั้นบนแล้วเสียบลงช่อง FR",
+      "difficulty": "กลาง"
+    },
+    {
+      "id": "f2l-27",
+      "category": "f2l",
+      "name": "F2L 27 (Edge in Slot)",
+      "nameTh": "F2L กรณีที่ 27",
+      "moves": "R U2 R' U R U R'",
+      "whenToUseTh": "ขอบอยู่ในช่องกลางแล้ว (หรือกลับด้าน) ส่วนมุมอยู่ชั้นบน (ขาวอยู่ด้านข้าง)",
+      "tipsTh": "ดึงขอบขึ้นมาพร้อมจับคู่มุมที่อยู่ชั้นบนแล้วเสียบลงช่อง FR",
+      "difficulty": "กลาง"
+    },
+    {
+      "id": "f2l-28",
+      "category": "f2l",
+      "name": "F2L 28 (Edge in Slot)",
+      "nameTh": "F2L กรณีที่ 28",
+      "moves": "R U' R' U' F' U' F",
+      "whenToUseTh": "ขอบอยู่ในช่องกลางแล้ว (หรือกลับด้าน) ส่วนมุมอยู่ชั้นบน (ขาวอยู่ด้านข้าง)",
+      "tipsTh": "ดึงขอบขึ้นมาพร้อมจับคู่มุมที่อยู่ชั้นบนแล้วเสียบลงช่อง FR",
+      "difficulty": "กลาง"
+    },
+    {
+      "id": "f2l-29",
+      "category": "f2l",
+      "name": "F2L 29 (Edge in Slot)",
+      "nameTh": "F2L กรณีที่ 29",
+      "moves": "R' U' R2 U' R2 U2 R2 U' R'",
+      "whenToUseTh": "ขอบอยู่ในช่องกลางแล้ว (หรือกลับด้าน) ส่วนมุมอยู่ชั้นบน (ขาวหงายบน (U))",
+      "tipsTh": "ดึงขอบขึ้นมาพร้อมจับคู่มุมที่อยู่ชั้นบนแล้วเสียบลงช่อง FR",
+      "difficulty": "กลาง"
+    },
+    {
+      "id": "f2l-30",
+      "category": "f2l",
+      "name": "F2L 30 (Edge in Slot)",
+      "nameTh": "F2L กรณีที่ 30",
+      "moves": "F' U2 F R' F R F' R U R'",
+      "whenToUseTh": "ขอบอยู่ในช่องกลางแล้ว (หรือกลับด้าน) ส่วนมุมอยู่ชั้นบน (ขาวอยู่ด้านข้าง)",
+      "tipsTh": "ดึงขอบขึ้นมาพร้อมจับคู่มุมที่อยู่ชั้นบนแล้วเสียบลงช่อง FR",
+      "difficulty": "กลาง",
+      "popular": true
+    },
+    {
+      "id": "f2l-31",
+      "category": "f2l",
+      "name": "F2L 31 (Corner in Slot)",
+      "nameTh": "F2L กรณีที่ 31",
+      "moves": "F' U F R U R'",
+      "whenToUseTh": "มุมลงอยู่ในช่องล่างแล้ว (ขาวหันขวา (R)) เหลือขอบอยู่ชั้นบน",
+      "tipsTh": "ใช้ทริกเกอร์ยกมุมขึ้นมาจับคู่กับขอบแล้วเก็บลงช่อง FR",
+      "difficulty": "โปร"
+    },
+    {
+      "id": "f2l-32",
+      "category": "f2l",
+      "name": "F2L 32 (Corner in Slot)",
+      "nameTh": "F2L กรณีที่ 32",
+      "moves": "R U' R' F' U' F",
+      "whenToUseTh": "มุมลงอยู่ในช่องล่างแล้ว (ขาวหันหน้า (F)) เหลือขอบอยู่ชั้นบน",
+      "tipsTh": "ใช้ทริกเกอร์ยกมุมขึ้นมาจับคู่กับขอบแล้วเก็บลงช่อง FR",
+      "difficulty": "โปร"
+    },
+    {
+      "id": "f2l-33",
+      "category": "f2l",
+      "name": "F2L 33 (Corner in Slot)",
+      "nameTh": "F2L กรณีที่ 33",
+      "moves": "R' F R F' R U R'",
+      "whenToUseTh": "มุมลงอยู่ในช่องล่างแล้ว (ขาวอยู่ล่าง (D)) เหลือขอบอยู่ชั้นบน",
+      "tipsTh": "ใช้ทริกเกอร์ยกมุมขึ้นมาจับคู่กับขอบแล้วเก็บลงช่อง FR",
+      "difficulty": "โปร",
+      "popular": true
+    },
+    {
+      "id": "f2l-34",
+      "category": "f2l",
+      "name": "F2L 34 (Corner in Slot)",
+      "nameTh": "F2L กรณีที่ 34",
+      "moves": "F R' F' R F' U' F",
+      "whenToUseTh": "มุมลงอยู่ในช่องล่างแล้ว (ขาวอยู่ล่าง (D)) เหลือขอบอยู่ชั้นบน",
+      "tipsTh": "ใช้ทริกเกอร์ยกมุมขึ้นมาจับคู่กับขอบแล้วเก็บลงช่อง FR",
+      "difficulty": "โปร"
+    },
+    {
+      "id": "f2l-35",
+      "category": "f2l",
+      "name": "F2L 35 (Corner in Slot)",
+      "nameTh": "F2L กรณีที่ 35",
+      "moves": "R U' R' U R U' R'",
+      "whenToUseTh": "มุมลงอยู่ในช่องล่างแล้ว (ขาวหันหน้า (F)) เหลือขอบอยู่ชั้นบน",
+      "tipsTh": "ใช้ทริกเกอร์ยกมุมขึ้นมาจับคู่กับขอบแล้วเก็บลงช่อง FR",
+      "difficulty": "โปร"
+    },
+    {
+      "id": "f2l-36",
+      "category": "f2l",
+      "name": "F2L 36 (Corner in Slot)",
+      "nameTh": "F2L กรณีที่ 36",
+      "moves": "F' U2 F R U R' F' U' F",
+      "whenToUseTh": "มุมลงอยู่ในช่องล่างแล้ว (ขาวหันขวา (R)) เหลือขอบอยู่ชั้นบน",
+      "tipsTh": "ใช้ทริกเกอร์ยกมุมขึ้นมาจับคู่กับขอบแล้วเก็บลงช่อง FR",
+      "difficulty": "โปร"
+    },
+    {
+      "id": "f2l-37",
+      "category": "f2l",
+      "name": "F2L 37 (Both in Slot)",
+      "nameTh": "F2L กรณีที่ 37",
+      "moves": "R' F R F2 U F U2 R U R'",
+      "whenToUseTh": "ทั้งมุมและขอบค้างอยู่ในช่อง FR แต่บิด/กลับด้านอยู่ (ขาวหันหน้า (F))",
+      "tipsTh": "กรณี F2L ขั้นสูง: แกะทั้งคู่หรือปรับทิศในช่องพร้อมจัดเก็บกลับทันที",
+      "difficulty": "โปร"
+    },
+    {
+      "id": "f2l-38",
+      "category": "f2l",
+      "name": "F2L 38 (Both in Slot)",
+      "nameTh": "F2L กรณีที่ 38",
+      "moves": "F R' F' R2 U' R' U2 F' U' F",
+      "whenToUseTh": "ทั้งมุมและขอบค้างอยู่ในช่อง FR แต่บิด/กลับด้านอยู่ (ขาวหันขวา (R))",
+      "tipsTh": "กรณี F2L ขั้นสูง: แกะทั้งคู่หรือปรับทิศในช่องพร้อมจัดเก็บกลับทันที",
+      "difficulty": "โปร"
+    },
+    {
+      "id": "f2l-39",
+      "category": "f2l",
+      "name": "F2L 39 (Both in Slot)",
+      "nameTh": "F2L กรณีที่ 39",
+      "moves": "F R' F' U' R2 U' R2 U2 R F' U F",
+      "whenToUseTh": "ทั้งมุมและขอบค้างอยู่ในช่อง FR แต่บิด/กลับด้านอยู่ (ขาวอยู่ล่าง (D))",
+      "tipsTh": "กรณี F2L ขั้นสูง: แกะทั้งคู่หรือปรับทิศในช่องพร้อมจัดเก็บกลับทันที",
+      "difficulty": "โปร"
+    },
+    {
+      "id": "f2l-40",
+      "category": "f2l",
+      "name": "F2L 40 (Both in Slot)",
+      "nameTh": "F2L กรณีที่ 40",
+      "moves": "R U' R' U R U R' F' U' F R U R'",
+      "whenToUseTh": "ทั้งมุมและขอบค้างอยู่ในช่อง FR แต่บิด/กลับด้านอยู่ (ขาวหันขวา (R))",
+      "tipsTh": "กรณี F2L ขั้นสูง: แกะทั้งคู่หรือปรับทิศในช่องพร้อมจัดเก็บกลับทันที",
+      "difficulty": "โปร"
+    },
+    {
+      "id": "f2l-41",
+      "category": "f2l",
+      "name": "F2L 41 (Both in Slot)",
+      "nameTh": "F2L กรณีที่ 41",
+      "moves": "R' U' R2 U' R2 U2 R F' U F U2 R U R'",
+      "whenToUseTh": "ทั้งมุมและขอบค้างอยู่ในช่อง FR แต่บิด/กลับด้านอยู่ (ขาวหันหน้า (F))",
+      "tipsTh": "กรณี F2L ขั้นสูง: แกะทั้งคู่หรือปรับทิศในช่องพร้อมจัดเก็บกลับทันที",
+      "difficulty": "โปร"
+    },
+    {
+      "id": "oll-1",
+      "category": "oll",
+      "name": "OLL 1 (Runway)",
+      "nameTh": "OLL 1 — จุดกลาง (Runway)",
+      "moves": "R U2 R2 F R F' U2 R' F R F'",
+      "whenToUseTh": "กลุ่ม Dot — ดูตำแหน่งแถบสีเหลืองด้านข้างตามภาพ Top-View ให้ตรงกันก่อนหมุน",
+      "tipsTh": "ไม่มีขอบเหลืองหงายเลย และด้านข้างมีไฟหน้า 2 คู่",
+      "difficulty": "โปร"
+    },
+    {
+      "id": "oll-2",
+      "category": "oll",
+      "name": "OLL 2 (Zamboni)",
+      "nameTh": "OLL 2 — จุดกลาง (Zamboni)",
+      "moves": "r U r' U2 r U2 R' U2 R U' r'",
+      "whenToUseTh": "กลุ่ม Dot — ดูตำแหน่งแถบสีเหลืองด้านข้างตามภาพ Top-View ให้ตรงกันก่อนหมุน",
+      "tipsTh": "ไฟหน้าด้านซ้าย และด้านขวาชี้แยก 2 ทาง",
+      "difficulty": "โปร"
+    },
+    {
+      "id": "oll-3",
+      "category": "oll",
+      "name": "OLL 3 (Anti-Mouse)",
+      "nameTh": "OLL 3 — จุดกลาง + 1 มุมขวาบน",
+      "moves": "f R U R' U' f' U' F R U R' U' F'",
+      "whenToUseTh": "กลุ่ม Dot — ดูตำแหน่งแถบสีเหลืองด้านข้างตามภาพ Top-View ให้ตรงกันก่อนหมุน",
+      "tipsTh": "จำง่าย: f (Sexy) f' + U' + F (Sexy) F'",
+      "difficulty": "โปร"
+    },
+    {
+      "id": "oll-4",
+      "category": "oll",
+      "name": "OLL 4 (Mouse)",
+      "nameTh": "OLL 4 — จุดกลาง + 1 มุมขวาล่าง",
+      "moves": "f R U R' U' f' U F R U R' U' F'",
+      "whenToUseTh": "กลุ่ม Dot — ดูตำแหน่งแถบสีเหลืองด้านข้างตามภาพ Top-View ให้ตรงกันก่อนหมุน",
+      "tipsTh": "ต่างจาก OLL 3 แค่จังหวะกลางหมุน U แทน U'",
+      "difficulty": "โปร"
+    },
+    {
+      "id": "oll-5",
+      "category": "oll",
+      "name": "OLL 5 (Right Back Square)",
+      "nameTh": "OLL 5 — สี่เหลี่ยม 2x2 หลัง-ขวา",
+      "moves": "r' U2 R U R' U r",
+      "whenToUseTh": "กลุ่ม Square — ดูตำแหน่งแถบสีเหลืองด้านข้างตามภาพ Top-View ให้ตรงกันก่อนหมุน",
+      "tipsTh": "สั้นและเร็วมาก ใช้ 2 ชั้นขวา (r)",
+      "difficulty": "โปร"
+    },
+    {
+      "id": "oll-6",
+      "category": "oll",
+      "name": "OLL 6 (Right Front Square)",
+      "nameTh": "OLL 6 — สี่เหลี่ยม 2x2 หน้า-ขวา",
+      "moves": "r U2 R' U' R U' r'",
+      "whenToUseTh": "กลุ่ม Square — ดูตำแหน่งแถบสีเหลืองด้านข้างตามภาพ Top-View ให้ตรงกันก่อนหมุน",
+      "tipsTh": "ท่าย้อนกลับของ OLL 5",
+      "difficulty": "โปร"
+    },
+    {
+      "id": "oll-7",
+      "category": "oll",
+      "name": "OLL 7 (Wide Sune)",
+      "nameTh": "OLL 7 — สายฟ้าเล็ก (Wide Sune)",
+      "moves": "r U R' U R U2 r'",
+      "whenToUseTh": "กลุ่ม Small Lightning — ดูตำแหน่งแถบสีเหลืองด้านข้างตามภาพ Top-View ให้ตรงกันก่อนหมุน",
+      "tipsTh": "เหมือน Sune แต่ใช้ r เปิดและ r' ปิด",
+      "difficulty": "โปร"
+    },
+    {
+      "id": "oll-8",
+      "category": "oll",
+      "name": "OLL 8 (Left Wide Sune)",
+      "nameTh": "OLL 8 — สายฟ้าเล็กซ้าย",
+      "moves": "l' U' L U' L' U2 l",
+      "whenToUseTh": "กลุ่ม Small Lightning — ดูตำแหน่งแถบสีเหลืองด้านข้างตามภาพ Top-View ให้ตรงกันก่อนหมุน",
+      "tipsTh": "สมมาตรฝั่งซ้ายของ OLL 7",
+      "difficulty": "โปร"
+    },
+    {
+      "id": "oll-9",
+      "category": "oll",
+      "name": "OLL 9 (Kite)",
+      "nameTh": "OLL 9 — รูปปลาว่าว (Kite)",
+      "moves": "R U R' U' R' F R2 U R' U' F'",
+      "whenToUseTh": "กลุ่ม Fish — ดูตำแหน่งแถบสีเหลืองด้านข้างตามภาพ Top-View ให้ตรงกันก่อนหมุน",
+      "tipsTh": "ขึ้นต้นด้วย Sexy Move แล้วสลับเข้า Sledgehammer",
+      "difficulty": "โปร"
+    },
+    {
+      "id": "oll-10",
+      "category": "oll",
+      "name": "OLL 10 (Anti-Kite)",
+      "nameTh": "OLL 10 — รูปปลาว่าวกลับด้าน",
+      "moves": "R U R' U R' F R F' R U2 R'",
+      "whenToUseTh": "กลุ่ม Fish — ดูตำแหน่งแถบสีเหลืองด้านข้างตามภาพ Top-View ให้ตรงกันก่อนหมุน",
+      "tipsTh": "ใช้ R' F R F' คั่นกลางแล้วจบแบบ Sune",
+      "difficulty": "โปร"
+    },
+    {
+      "id": "oll-11",
+      "category": "oll",
+      "name": "OLL 11 (Downstairs)",
+      "nameTh": "OLL 11 — สายฟ้าเล็กขวาบน",
+      "moves": "r U R' U R' F R F' R U2 r'",
+      "whenToUseTh": "กลุ่ม Small Lightning — ดูตำแหน่งแถบสีเหลืองด้านข้างตามภาพ Top-View ให้ตรงกันก่อนหมุน",
+      "tipsTh": "เหมือน OLL 10 แต่ใช้ r เปิด-ปิด",
+      "difficulty": "โปร"
+    },
+    {
+      "id": "oll-12",
+      "category": "oll",
+      "name": "OLL 12 (Upstairs)",
+      "nameTh": "OLL 12 — สายฟ้าเล็กซ้ายบน",
+      "moves": "M' R' U' R U' R' U2 R U' M",
+      "whenToUseTh": "กลุ่ม Small Lightning — ดูตำแหน่งแถบสีเหลืองด้านข้างตามภาพ Top-View ให้ตรงกันก่อนหมุน",
+      "tipsTh": "ใช้ M' ในจังหวะเปิด-ปิด",
+      "difficulty": "โปร"
+    },
+    {
+      "id": "oll-13",
+      "category": "oll",
+      "name": "OLL 13 (Gun)",
+      "nameTh": "OLL 13 — ม้าหมากรุก (Gun)",
+      "moves": "F U R U' R2 F' R U R U' R'",
+      "whenToUseTh": "กลุ่ม Knight Move — ดูตำแหน่งแถบสีเหลืองด้านข้างตามภาพ Top-View ให้ตรงกันก่อนหมุน",
+      "tipsTh": "หน้ามีแถบเหลืองติดกันยาว 3 ดวง",
+      "difficulty": "โปร"
+    },
+    {
+      "id": "oll-14",
+      "category": "oll",
+      "name": "OLL 14 (Anti-Gun)",
+      "nameTh": "OLL 14 — ม้าหมากรุกกลับด้าน",
+      "moves": "R' F R U R' F' R F U' F'",
+      "whenToUseTh": "กลุ่ม Knight Move — ดูตำแหน่งแถบสีเหลืองด้านข้างตามภาพ Top-View ให้ตรงกันก่อนหมุน",
+      "tipsTh": "เปิดด้วย R' F R แล้วปิดด้วย F U' F'",
+      "difficulty": "โปร"
+    },
+    {
+      "id": "oll-15",
+      "category": "oll",
+      "name": "OLL 15 (Squeegee Left)",
+      "nameTh": "OLL 15 — ม้าหมากรุกซ้าย",
+      "moves": "l' U' l L' U' L U l' U l",
+      "whenToUseTh": "กลุ่ม Knight Move — ดูตำแหน่งแถบสีเหลืองด้านข้างตามภาพ Top-View ให้ตรงกันก่อนหมุน",
+      "tipsTh": "สลับระหว่าง l กับ L ลื่นมือ",
+      "difficulty": "โปร"
+    },
+    {
+      "id": "oll-16",
+      "category": "oll",
+      "name": "OLL 16 (Squeegee Right)",
+      "nameTh": "OLL 16 — ม้าหมากรุกขวา",
+      "moves": "r U r' R U R' U' r U' r'",
+      "whenToUseTh": "กลุ่ม Knight Move — ดูตำแหน่งแถบสีเหลืองด้านข้างตามภาพ Top-View ให้ตรงกันก่อนหมุน",
+      "tipsTh": "สมมาตรขวาของ OLL 15",
+      "difficulty": "โปร"
+    },
+    {
+      "id": "oll-17",
+      "category": "oll",
+      "name": "OLL 17 (Slash)",
+      "nameTh": "OLL 17 — จุด + 2 มุมทแยง (Slash)",
+      "moves": "F R' F' R2 r' U R U' R' U' M'",
+      "whenToUseTh": "กลุ่ม Dot — ดูตำแหน่งแถบสีเหลืองด้านข้างตามภาพ Top-View ให้ตรงกันก่อนหมุน",
+      "tipsTh": "มองจุดกลางที่มีมุมเหลืองหงาย 2 มุมแนวทแยง",
+      "difficulty": "โปร"
+    },
+    {
+      "id": "oll-18",
+      "category": "oll",
+      "name": "OLL 18 (Crown)",
+      "nameTh": "OLL 18 — จุด + 2 มุมติด (Crown)",
+      "moves": "r U R' U R U2 r2 U' R U' R' U2 r",
+      "whenToUseTh": "กลุ่ม Dot — ดูตำแหน่งแถบสีเหลืองด้านข้างตามภาพ Top-View ให้ตรงกันก่อนหมุน",
+      "tipsTh": "รวม Wide Sune หน้า-หลังต่อกัน",
+      "difficulty": "โปร"
+    },
+    {
+      "id": "oll-19",
+      "category": "oll",
+      "name": "OLL 19 (Bunny)",
+      "nameTh": "OLL 19 — จุด + 2 มุมติดคู่ข้าง",
+      "moves": "r' R U R U R' U' M' R' F R F'",
+      "whenToUseTh": "กลุ่ม Dot — ดูตำแหน่งแถบสีเหลืองด้านข้างตามภาพ Top-View ให้ตรงกันก่อนหมุน",
+      "tipsTh": "ใช้ M' ต่อเข้า Sledgehammer ปิดท้าย",
+      "difficulty": "โปร"
+    },
+    {
+      "id": "oll-20",
+      "category": "oll",
+      "name": "OLL 20 (X-Checkers)",
+      "nameTh": "OLL 20 — จุด + 4 มุมหงายครบ (รูป X)",
+      "moves": "r U R' U' M2 U R U' R' U' M'",
+      "whenToUseTh": "กลุ่ม Dot — ดูตำแหน่งแถบสีเหลืองด้านข้างตามภาพ Top-View ให้ตรงกันก่อนหมุน",
+      "tipsTh": "มุมหงายครบทั้ง 4 เหลือแค่พลิกขอบทั้ง 4 ชิ้น",
+      "difficulty": "โปร"
+    },
+    {
+      "id": "oll-21",
       "category": "oll",
       "name": "OLL 21 (H / Double Sune)",
       "nameTh": "OLL 21 — รูปตัว H (ไฟหน้า 2 คู่)",
-      "moves": "F R U R' U' R U R' U' R U R' U' F'",
-      "whenToUseTh": "กากบาทเหลืองครบ ไม่มีมุมหงายเลย และมีสีเหลืองหันหน้า-หลังคู่ละ 2 ดวง",
-      "tipsTh": "จำง่ายสุด: F + (Sexy Move × 3) + F'",
-      "difficulty": "กลาง"
+      "moves": "R U2 R' U' R U R' U' R U' R'",
+      "whenToUseTh": "กลุ่ม OCLL — ดูตำแหน่งแถบสีเหลืองด้านข้างตามภาพ Top-View ให้ตรงกันก่อนหมุน",
+      "tipsTh": "ทำ (R U R' U') ซ้ำได้ หรือใช้ชุด R-U สลับนี้ไวมาก",
+      "difficulty": "เริ่มต้น",
+      "popular": true
     },
     {
-      "id": "oll-22-pi",
+      "id": "oll-22",
       "category": "oll",
       "name": "OLL 22 (Pi / Bruno)",
-      "nameTh": "OLL 22 — รูป Pi (ไฟหน้า 1 ด้าน + ข้าง 2)",
+      "nameTh": "OLL 22 — รูป Pi (ไฟหน้าซ้าย)",
       "moves": "R U2 R2 U' R2 U' R2 U2 R",
-      "whenToUseTh": "ไม่มีมุมหงายเหลือง ด้านซ้ายมีไฟหน้าเหลือง 2 ดวง ขวาชี้แยกหน้า-หลัง",
-      "tipsTh": "กด R2 ต่อเนื่องด้วยนิ้วขวาไวมาก",
-      "difficulty": "กลาง"
+      "whenToUseTh": "กลุ่ม OCLL — ดูตำแหน่งแถบสีเหลืองด้านข้างตามภาพ Top-View ให้ตรงกันก่อนหมุน",
+      "tipsTh": "กด R2 ต่อเนื่องด้วยมือขวาไวมาก",
+      "difficulty": "เริ่มต้น",
+      "popular": true
     },
     {
-      "id": "oll-23-u",
+      "id": "oll-23",
       "category": "oll",
       "name": "OLL 23 (Headlights / U)",
       "nameTh": "OLL 23 — ไฟหน้ารถคู่หน้า",
-      "moves": "R2 D R' U2 R D' R' U2 R'",
-      "whenToUseTh": "หงายแล้ว 2 มุมด้านหลัง เหลือ 2 มุมด้านหน้าชี้มาหาตัว (ไฟหน้า)",
-      "tipsTh": "วางไฟหน้ารถชี้เข้าหาตัวแล้วทำตามสูตร",
-      "difficulty": "โปร"
+      "moves": "R2 D' R U2 R' D R U2 R",
+      "whenToUseTh": "กลุ่ม OCLL — ดูตำแหน่งแถบสีเหลืองด้านข้างตามภาพ Top-View ให้ตรงกันก่อนหมุน",
+      "tipsTh": "วางไฟหน้ารถคู่ชี้ไปทางด้านหลัง (หรือหน้าตามสูตร)",
+      "difficulty": "เริ่มต้น",
+      "popular": true
     },
     {
-      "id": "oll-24-t",
+      "id": "oll-24",
       "category": "oll",
       "name": "OLL 24 (Chameleon / T)",
-      "nameTh": "OLL 24 — มุมหงาย 2 ด้านซ้ายชี้แยกหน้า-หลัง",
+      "nameTh": "OLL 24 — กิ้งก่า (2 มุมชี้หน้า-หลัง)",
       "moves": "r U R' U' r' F R F'",
-      "whenToUseTh": "หงายแล้ว 2 มุมด้านขวา ส่วน 2 มุมด้านซ้ายชี้หน้าและหลัง",
-      "tipsTh": "ใช้ r (2 ชั้นขวา) ในจังหวะแรกและท้าย",
-      "difficulty": "โปร"
+      "whenToUseTh": "กลุ่ม OCLL — ดูตำแหน่งแถบสีเหลืองด้านข้างตามภาพ Top-View ให้ตรงกันก่อนหมุน",
+      "tipsTh": "Sledgehammer แบบเปิดด้วย r (2 ชั้นขวา)",
+      "difficulty": "เริ่มต้น",
+      "popular": true
     },
     {
-      "id": "oll-25-l",
+      "id": "oll-25",
       "category": "oll",
       "name": "OLL 25 (Bowtie / L)",
       "nameTh": "OLL 25 — โบว์ไท (2 มุมแนวทแยง)",
       "moves": "F' r U R' U' r' F R",
-      "whenToUseTh": "หงาย 2 มุมทแยงกัน วางให้เหลืองที่ไม่หงายชี้เข้าหาตัวที่ด้านหน้า-ซ้าย",
-      "tipsTh": "คล้ายสูตร T-case แต่ย้าย F' มาไว้ต้นสูตร",
-      "difficulty": "โปร"
+      "whenToUseTh": "กลุ่ม OCLL — ดูตำแหน่งแถบสีเหลืองด้านข้างตามภาพ Top-View ให้ตรงกันก่อนหมุน",
+      "tipsTh": "เหมือน OLL 24 แต่ย้าย F' มาไว้ต้นสูตร",
+      "difficulty": "เริ่มต้น",
+      "popular": true
     },
-
+    {
+      "id": "oll-26",
+      "category": "oll",
+      "name": "OLL 26 (Anti-Sune)",
+      "nameTh": "OLL 26 — Anti-Sune",
+      "moves": "R U2 R' U' R U' R'",
+      "whenToUseTh": "กลุ่ม OCLL — ดูตำแหน่งแถบสีเหลืองด้านข้างตามภาพ Top-View ให้ตรงกันก่อนหมุน",
+      "tipsTh": "ท่าย้อนกลับของ Sune สำหรับ 2-Look OLL",
+      "difficulty": "เริ่มต้น",
+      "popular": true
+    },
+    {
+      "id": "oll-27",
+      "category": "oll",
+      "name": "OLL 27 (Sune)",
+      "nameTh": "OLL 27 — Sune",
+      "moves": "R U R' U R U2 R'",
+      "whenToUseTh": "กลุ่ม OCLL — ดูตำแหน่งแถบสีเหลืองด้านข้างตามภาพ Top-View ให้ตรงกันก่อนหมุน",
+      "tipsTh": "สูตร OLL ที่ใช้บ่อยที่สุดในโลก",
+      "difficulty": "เริ่มต้น",
+      "popular": true
+    },
+    {
+      "id": "oll-28",
+      "category": "oll",
+      "name": "OLL 28 (Stealth / Arrow)",
+      "nameTh": "OLL 28 — มุมครบ + ขอบ 2 ด้านติดกัน",
+      "moves": "r U R' U' r' R U R U' R'",
+      "whenToUseTh": "กลุ่ม Corners Oriented — ดูตำแหน่งแถบสีเหลืองด้านข้างตามภาพ Top-View ให้ตรงกันก่อนหมุน",
+      "tipsTh": "มีมุมครบ 4 มุม เหลือพลิกขอบ 2 ชิ้นติดกัน",
+      "difficulty": "กลาง"
+    },
+    {
+      "id": "oll-29",
+      "category": "oll",
+      "name": "OLL 29 (Awkward Chameleon)",
+      "nameTh": "OLL 29 — รูปแปลก (Awkward)",
+      "moves": "R U R' U' R U' R' F' U' F R U R'",
+      "whenToUseTh": "กลุ่ม Awkward — ดูตำแหน่งแถบสีเหลืองด้านข้างตามภาพ Top-View ให้ตรงกันก่อนหมุน",
+      "tipsTh": "จำรูปคล้าย Chameleon ผสมขอบไม่ครบ",
+      "difficulty": "กลาง"
+    },
+    {
+      "id": "oll-30",
+      "category": "oll",
+      "name": "OLL 30 (Awkward Anti)",
+      "nameTh": "OLL 30 — รูปแปลกกลับด้าน",
+      "moves": "F R' F R2 U' R' U' R U R' F2",
+      "whenToUseTh": "กลุ่ม Awkward — ดูตำแหน่งแถบสีเหลืองด้านข้างตามภาพ Top-View ให้ตรงกันก่อนหมุน",
+      "tipsTh": "ปิดด้วย F2 ด้วยนิ้วชี้ขวา",
+      "difficulty": "กลาง"
+    },
+    {
+      "id": "oll-31",
+      "category": "oll",
+      "name": "OLL 31 (Couch)",
+      "nameTh": "OLL 31 — รูปตัว P (ไฟหน้าขวา)",
+      "moves": "R' U' F U R U' R' F' R",
+      "whenToUseTh": "กลุ่ม P Shape — ดูตำแหน่งแถบสีเหลืองด้านข้างตามภาพ Top-View ให้ตรงกันก่อนหมุน",
+      "tipsTh": "คล้าย F (U R U' R') F' ที่มี R' นำและ R ปิด",
+      "difficulty": "กลาง"
+    },
+    {
+      "id": "oll-32",
+      "category": "oll",
+      "name": "OLL 32 (Anti-Couch)",
+      "nameTh": "OLL 32 — รูปตัว P กลับด้าน",
+      "moves": "L U F' U' L' U L F L'",
+      "whenToUseTh": "กลุ่ม P Shape — ดูตำแหน่งแถบสีเหลืองด้านข้างตามภาพ Top-View ให้ตรงกันก่อนหมุน",
+      "tipsTh": "สมมาตรฝั่งซ้ายของ OLL 31",
+      "difficulty": "กลาง"
+    },
+    {
+      "id": "oll-33",
+      "category": "oll",
+      "name": "OLL 33 (Key / T)",
+      "nameTh": "OLL 33 — รูปตัว T (Sexy + Sledge)",
+      "moves": "R U R' U' R' F R F'",
+      "whenToUseTh": "กลุ่ม T Shape — ดูตำแหน่งแถบสีเหลืองด้านข้างตามภาพ Top-View ให้ตรงกันก่อนหมุน",
+      "tipsTh": "Sexy Move ตามด้วย Sledgehammer จำง่ายสุด!",
+      "difficulty": "กลาง",
+      "popular": true
+    },
+    {
+      "id": "oll-34",
+      "category": "oll",
+      "name": "OLL 34 (City)",
+      "nameTh": "OLL 34 — รูปตัว C + ไฟคู่ข้าง",
+      "moves": "R U R2 U' R' F R U R U' F'",
+      "whenToUseTh": "กลุ่ม C Shape — ดูตำแหน่งแถบสีเหลืองด้านข้างตามภาพ Top-View ให้ตรงกันก่อนหมุน",
+      "tipsTh": "เห็นรูป C แล้วดูแถบด้านหน้า",
+      "difficulty": "กลาง"
+    },
+    {
+      "id": "oll-35",
+      "category": "oll",
+      "name": "OLL 35 (Fish Salad)",
+      "nameTh": "OLL 35 — รูปปลาใหญ่",
+      "moves": "R U2 R2 F R F' R U2 R'",
+      "whenToUseTh": "กลุ่ม Fish — ดูตำแหน่งแถบสีเหลืองด้านข้างตามภาพ Top-View ให้ตรงกันก่อนหมุน",
+      "tipsTh": "เปิด R U2 R2 แล้ว Sledgehammer ปิด R U2 R'",
+      "difficulty": "กลาง"
+    },
+    {
+      "id": "oll-36",
+      "category": "oll",
+      "name": "OLL 36 (Wario)",
+      "nameTh": "OLL 36 — รูปตัว W ซ้าย",
+      "moves": "L' U' L U' L' U L U L F' L' F",
+      "whenToUseTh": "กลุ่ม W Shape — ดูตำแหน่งแถบสีเหลืองด้านข้างตามภาพ Top-View ให้ตรงกันก่อนหมุน",
+      "tipsTh": "รูปขั้นบันไดตัว W เอียงซ้าย",
+      "difficulty": "กลาง"
+    },
+    {
+      "id": "oll-37",
+      "category": "oll",
+      "name": "OLL 37 (Mounted Fish)",
+      "nameTh": "OLL 37 — รูปปลาเล็ก (Sledge + Sexy)",
+      "moves": "F R' F' R U R U' R'",
+      "whenToUseTh": "กลุ่ม Fish — ดูตำแหน่งแถบสีเหลืองด้านข้างตามภาพ Top-View ให้ตรงกันก่อนหมุน",
+      "tipsTh": "Hedgehog/Inverse Sledge + Inverse Sexy",
+      "difficulty": "กลาง",
+      "popular": true
+    },
+    {
+      "id": "oll-38",
+      "category": "oll",
+      "name": "OLL 38 (Mario)",
+      "nameTh": "OLL 38 — รูปตัว W ขวา",
+      "moves": "R U R' U R U' R' U' R' F R F'",
+      "whenToUseTh": "กลุ่ม W Shape — ดูตำแหน่งแถบสีเหลืองด้านข้างตามภาพ Top-View ให้ตรงกันก่อนหมุน",
+      "tipsTh": "สมมาตรขวาของ OLL 36",
+      "difficulty": "กลาง"
+    },
+    {
+      "id": "oll-39",
+      "category": "oll",
+      "name": "OLL 39 (Fung)",
+      "nameTh": "OLL 39 — สายฟ้าใหญ่ซ้าย",
+      "moves": "L F' L' U' L U F U' L'",
+      "whenToUseTh": "กลุ่ม Big Lightning — ดูตำแหน่งแถบสีเหลืองด้านข้างตามภาพ Top-View ให้ตรงกันก่อนหมุน",
+      "tipsTh": "ลากนิ้วต่อเนื่องฝั่งซ้าย",
+      "difficulty": "กลาง"
+    },
+    {
+      "id": "oll-40",
+      "category": "oll",
+      "name": "OLL 40 (Anti-Fung)",
+      "nameTh": "OLL 40 — สายฟ้าใหญ่ขวา",
+      "moves": "R' F R U R' U' F' U R",
+      "whenToUseTh": "กลุ่ม Big Lightning — ดูตำแหน่งแถบสีเหลืองด้านข้างตามภาพ Top-View ให้ตรงกันก่อนหมุน",
+      "tipsTh": "สมมาตรขวาของ OLL 39",
+      "difficulty": "กลาง"
+    },
+    {
+      "id": "oll-41",
+      "category": "oll",
+      "name": "OLL 41 (Dalmatian)",
+      "nameTh": "OLL 41 — รูปแปลก (Sune + Cross)",
+      "moves": "R U R' U R U2 R' F R U R' U' F'",
+      "whenToUseTh": "กลุ่ม Awkward — ดูตำแหน่งแถบสีเหลืองด้านข้างตามภาพ Top-View ให้ตรงกันก่อนหมุน",
+      "tipsTh": "Sune ต่อด้วยสูตรกากบาทเหลืองตรงๆ!",
+      "difficulty": "กลาง"
+    },
+    {
+      "id": "oll-42",
+      "category": "oll",
+      "name": "OLL 42 (Anti-Dalmatian)",
+      "nameTh": "OLL 42 — รูปแปลกกลับด้าน (Sune + Cross)",
+      "moves": "R' U' R U' R' U2 R F R U R' U' F'",
+      "whenToUseTh": "กลุ่ม Awkward — ดูตำแหน่งแถบสีเหลืองด้านข้างตามภาพ Top-View ให้ตรงกันก่อนหมุน",
+      "tipsTh": "Back-Sune ต่อด้วยสูตรกากบาทเหลือง",
+      "difficulty": "กลาง"
+    },
+    {
+      "id": "oll-43",
+      "category": "oll",
+      "name": "OLL 43 (Anti-P)",
+      "nameTh": "OLL 43 — รูปตัว P สั้น 6 จังหวะ",
+      "moves": "R' U' F' U F R",
+      "whenToUseTh": "กลุ่ม P Shape — ดูตำแหน่งแถบสีเหลืองด้านข้างตามภาพ Top-View ให้ตรงกันก่อนหมุน",
+      "tipsTh": "สั้นมาก แค่ 6 จังหวะจบ",
+      "difficulty": "กลาง"
+    },
+    {
+      "id": "oll-44",
+      "category": "oll",
+      "name": "OLL 44 (P / Hook)",
+      "nameTh": "OLL 44 — รูปตัว P มาตรฐาน",
+      "moves": "F U R U' R' F'",
+      "whenToUseTh": "กลุ่ม P Shape — ดูตำแหน่งแถบสีเหลืองด้านข้างตามภาพ Top-View ให้ตรงกันก่อนหมุน",
+      "tipsTh": "สูตรทำกากบาทกรณีรูปตัว L ในขั้นตอนพื้นฐาน",
+      "difficulty": "เริ่มต้น",
+      "popular": true
+    },
+    {
+      "id": "oll-45",
+      "category": "oll",
+      "name": "OLL 45 (Suit Up)",
+      "nameTh": "OLL 45 — รูปตัว T พื้นฐาน",
+      "moves": "F R U R' U' F'",
+      "whenToUseTh": "กลุ่ม T Shape — ดูตำแหน่งแถบสีเหลืองด้านข้างตามภาพ Top-View ให้ตรงกันก่อนหมุน",
+      "tipsTh": "สูตรทำกากบาทเหลืองพื้นฐาน ใช้บ่อยสุด",
+      "difficulty": "เริ่มต้น",
+      "popular": true
+    },
+    {
+      "id": "oll-46",
+      "category": "oll",
+      "name": "OLL 46 (Seein Headlights)",
+      "nameTh": "OLL 46 — รูปตัว C + ไฟหน้า",
+      "moves": "R' U' R' F R F' U R",
+      "whenToUseTh": "กลุ่ม C Shape — ดูตำแหน่งแถบสีเหลืองด้านข้างตามภาพ Top-View ให้ตรงกันก่อนหมุน",
+      "tipsTh": "R' U' คั่นกลางด้วย Sledgehammer แล้วปิด R",
+      "difficulty": "กลาง"
+    },
+    {
+      "id": "oll-47",
+      "category": "oll",
+      "name": "OLL 47 (Anti-Fung L)",
+      "nameTh": "OLL 47 — รูปตัว L เล็ก (2× Left)",
+      "moves": "F' L' U' L U L' U' L U F",
+      "whenToUseTh": "กลุ่ม Small L — ดูตำแหน่งแถบสีเหลืองด้านข้างตามภาพ Top-View ให้ตรงกันก่อนหมุน",
+      "tipsTh": "F' + (Left Trigger × 2) + F",
+      "difficulty": "กลาง"
+    },
+    {
+      "id": "oll-48",
+      "category": "oll",
+      "name": "OLL 48 (Breakneck)",
+      "nameTh": "OLL 48 — รูปตัว L เล็ก (2× Sexy)",
+      "moves": "F R U R' U' R U R' U' F'",
+      "whenToUseTh": "กลุ่ม Small L — ดูตำแหน่งแถบสีเหลืองด้านข้างตามภาพ Top-View ให้ตรงกันก่อนหมุน",
+      "tipsTh": "F + (Sexy Move × 2) + F'",
+      "difficulty": "กลาง"
+    },
+    {
+      "id": "oll-49",
+      "category": "oll",
+      "name": "OLL 49 (Right Back Squeezey)",
+      "nameTh": "OLL 49 — รูปตัว L เล็ก r2",
+      "moves": "r U' r2 U r2 U r2 U' r",
+      "whenToUseTh": "กลุ่ม Small L — ดูตำแหน่งแถบสีเหลืองด้านข้างตามภาพ Top-View ให้ตรงกันก่อนหมุน",
+      "tipsTh": "ไหล r2 ต่อเนื่องด้วยข้อมือขวา",
+      "difficulty": "กลาง"
+    },
+    {
+      "id": "oll-50",
+      "category": "oll",
+      "name": "OLL 50 (Right Front Squeezey)",
+      "nameTh": "OLL 50 — รูปตัว L เล็ก r'2",
+      "moves": "r' U r2 U' r2 U' r2 U r'",
+      "whenToUseTh": "กลุ่ม Small L — ดูตำแหน่งแถบสีเหลืองด้านข้างตามภาพ Top-View ให้ตรงกันก่อนหมุน",
+      "tipsTh": "สมมาตรของ OLL 49",
+      "difficulty": "กลาง"
+    },
+    {
+      "id": "oll-51",
+      "category": "oll",
+      "name": "OLL 51 (Bottlecap)",
+      "nameTh": "OLL 51 — เส้นตรง + ไฟข้าง",
+      "moves": "F U R U' R' U R U' R' F'",
+      "whenToUseTh": "กลุ่ม Small L — ดูตำแหน่งแถบสีเหลืองด้านข้างตามภาพ Top-View ให้ตรงกันก่อนหมุน",
+      "tipsTh": "F + (Inverse Sexy × 2) + F'",
+      "difficulty": "กลาง"
+    },
+    {
+      "id": "oll-52",
+      "category": "oll",
+      "name": "OLL 52 (Rice Cooker)",
+      "nameTh": "OLL 52 — เส้นตรง + มุมข้าง",
+      "moves": "R' F' U' F U' R U R' U R",
+      "whenToUseTh": "กลุ่ม Small L — ดูตำแหน่งแถบสีเหลืองด้านข้างตามภาพ Top-View ให้ตรงกันก่อนหมุน",
+      "tipsTh": "ต่อยอดจาก Inverse Trigger",
+      "difficulty": "กลาง"
+    },
+    {
+      "id": "oll-53",
+      "category": "oll",
+      "name": "OLL 53 (Frying Pan)",
+      "nameTh": "OLL 53 — ตัว L + แถบซ้าย",
+      "moves": "l' U2 L U L' U' L U L' U l",
+      "whenToUseTh": "กลุ่ม Small L — ดูตำแหน่งแถบสีเหลืองด้านข้างตามภาพ Top-View ให้ตรงกันก่อนหมุน",
+      "tipsTh": "ใช้ l' เปิด-ปิดฝั่งซ้าย",
+      "difficulty": "กลาง"
+    },
+    {
+      "id": "oll-54",
+      "category": "oll",
+      "name": "OLL 54 (Anti-Frying Pan)",
+      "nameTh": "OLL 54 — ตัว L + แถบขวา",
+      "moves": "r U2 R' U' R U R' U' R U' r'",
+      "whenToUseTh": "กลุ่ม Small L — ดูตำแหน่งแถบสีเหลืองด้านข้างตามภาพ Top-View ให้ตรงกันก่อนหมุน",
+      "tipsTh": "สมมาตรฝั่งขวาของ OLL 53",
+      "difficulty": "กลาง"
+    },
+    {
+      "id": "oll-55",
+      "category": "oll",
+      "name": "OLL 55 (Highway)",
+      "nameTh": "OLL 55 — เส้นตรง + ไฟหน้า 2 ด้าน",
+      "moves": "R' F U R U' R2 F' R2 U R' U' R",
+      "whenToUseTh": "กลุ่ม Small L — ดูตำแหน่งแถบสีเหลืองด้านข้างตามภาพ Top-View ให้ตรงกันก่อนหมุน",
+      "tipsTh": "เส้นตรงที่มีไฟหน้าชี้ 2 ด้านตรงข้าม",
+      "difficulty": "กลาง"
+    },
+    {
+      "id": "oll-56",
+      "category": "oll",
+      "name": "OLL 56 (Streetlights)",
+      "nameTh": "OLL 56 — เส้นตรง + ขอบข้าง",
+      "moves": "r U r' U R U' R' U R U' R' r U' r'",
+      "whenToUseTh": "กลุ่ม Small L — ดูตำแหน่งแถบสีเหลืองด้านข้างตามภาพ Top-View ให้ตรงกันก่อนหมุน",
+      "tipsTh": "r U r' ตามด้วย Inverse Sexy 2 รอบ",
+      "difficulty": "กลาง"
+    },
+    {
+      "id": "oll-57",
+      "category": "oll",
+      "name": "OLL 57 (M-U / H)",
+      "nameTh": "OLL 57 — มุมครบ + ขอบตรงข้าม 2 ชิ้น",
+      "moves": "R U R' U' M' U R U' r'",
+      "whenToUseTh": "กลุ่ม Corners Oriented — ดูตำแหน่งแถบสีเหลืองด้านข้างตามภาพ Top-View ให้ตรงกันก่อนหมุน",
+      "tipsTh": "มุมหงายครบ เหลือแค่พลิกขอบคู่ตรงข้าม (ไวมาก!)",
+      "difficulty": "กลาง",
+      "popular": true
+    },
     {
       "id": "pll-ua",
       "category": "pll",
@@ -566,6 +1622,59 @@
       "whenToUseTh": "ไฟหน้าอยู่ซ้าย (L) และบล็อก 2 ชิ้นอยู่ด้านหน้า-ขวา (ชี้ขวา)",
       "tipsTh": "เป็นท่าย้อนกลับของ Gc Perm",
       "difficulty": "โปร"
+    },
+    {
+      "id": "pat-checkerboard",
+      "category": "pattern",
+      "name": "Checkerboard (6 Faces)",
+      "nameTh": "ลายตารางหมากรุกครบ 6 หน้า",
+      "moves": "M2 E2 S2",
+      "whenToUseTh": "ใช้โชว์ลายหมากรุกสลับสีตรงข้ามบนลูกบาศก์ที่แก้เต็มแล้ว",
+      "tipsTh": "หมุนกลางแกน X, Y, Z อย่างละ 180° เพียง 3 จังหวะ!",
+      "difficulty": "เริ่มต้น",
+      "popular": true
+    },
+    {
+      "id": "pat-six-spots",
+      "category": "pattern",
+      "name": "6 Spots (Center Swap)",
+      "nameTh": "ลายสลับจุดศูนย์กลาง 6 หน้า",
+      "moves": "U D' R L' F B' U D'",
+      "whenToUseTh": "เปลี่ยนจุดกลางทั้ง 6 หน้าให้สลับสีเป็นลายจุดกลางเด่น",
+      "tipsTh": "ทำซ้ำอีก 2 รอบหรือย้อนกลับเพื่อกลับสู่สภาพเต็ม",
+      "difficulty": "เริ่มต้น"
+    },
+    {
+      "id": "pat-cube-in-cube",
+      "category": "pattern",
+      "name": "Cube in a Cube",
+      "nameTh": "ลายลูกบาศก์ซ้อนลูกบาศก์ 2x2",
+      "moves": "F L F U' R U F2 L2 U' L' B D' B' L2 U",
+      "whenToUseTh": "สร้างมุมมองเหมือนมีลูกบาศก์ 2x2 ซ้อนอยู่ข้างในลูก 3x3",
+      "tipsTh": "หมุนมุมมอง 3D ดูทั้งด้านหน้าและด้านหลังจะเห็นซ้อนกัน 2 มุม!",
+      "difficulty": "กลาง",
+      "popular": true
+    },
+    {
+      "id": "pat-cube-in-cube-3",
+      "category": "pattern",
+      "name": "Cube in a Cube in a Cube",
+      "nameTh": "ลายลูกบาศก์ซ้อน 3 ชั้น",
+      "moves": "U' L' U' F' R2 B' R F U B2 U B' L U' F U R F'",
+      "whenToUseTh": "ลายสุดฮิตซ้อน 3 มิติเป็นชั้น 1x1 → 2x2 → 3x3",
+      "tipsTh": "สวยมากเมื่อตั้งโชว์บนโต๊ะ",
+      "difficulty": "โปร"
+    },
+    {
+      "id": "pat-superflip",
+      "category": "pattern",
+      "name": "Superflip (20 Moves)",
+      "nameTh": "Superflip — พลิกขอบครบทั้ง 12 ชิ้น",
+      "moves": "U R2 F B R B2 R U2 L B2 R U' D' R2 F R' L B2 U2 F2",
+      "whenToUseTh": "ตำแหน่งประวัติศาสตร์ 20 moves (God's Number) ที่ทุกขอบกลับด้านแต่ทุกมุมอยู่ถูกที่",
+      "tipsTh": "เป็นตำแหน่งแรกที่พิสูจน์ว่าต้องใช้ถึง 20 ขั้น (HTM)",
+      "difficulty": "โปร",
+      "popular": true
     }
   ]
 }

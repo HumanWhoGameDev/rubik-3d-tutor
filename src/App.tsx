@@ -387,7 +387,9 @@ export function App() {
         alg.moves,
         alg.whenToUseTh,
         autoPlay,
-        alg.category === 'beginner' || alg.category === 'f2l' ? 'default' : 'top-front'
+        alg.category === 'beginner' || alg.category === 'f2l' || alg.category === 'pattern'
+          ? 'default'
+          : 'top-front'
       );
     },
     [loadMovesPreview]

@@ -21,6 +21,7 @@ export type GridCategory =
   | 'f2l'
   | 'oll'
   | 'pll'
+  | 'pattern'
   | 'notation';
 
 interface AlgorithmGridWorkspaceProps {
@@ -110,9 +111,10 @@ export const AlgorithmGridWorkspace: React.FC<AlgorithmGridWorkspaceProps> = ({
 
     const buckets: Array<{ key: AlgorithmEntry['category']; title: string }> = [
       { key: 'beginner', title: 'สูตรพื้นฐาน (ชั้นที่ 1 – ชั้นสุดท้าย)' },
-      { key: 'f2l', title: 'F2L — เก็บชั้น 1+2 พร้อมกัน' },
-      { key: 'oll', title: 'OLL — ทำให้หน้าบนสีเหลืองเต็ม' },
+      { key: 'f2l', title: 'F2L — เก็บชั้น 1+2 พร้อมกัน (ครบ 41 กรณี)' },
+      { key: 'oll', title: 'OLL — ทำให้หน้าบนสีเหลืองเต็ม (ครบ 57 สูตร)' },
       { key: 'pll', title: 'PLL — เรียงชิ้นชั้นสุดท้าย (ครบ 21 สูตร)' },
+      { key: 'pattern', title: 'ลวดลายพิเศษบนลูก 3x3 (Patterns)' },
     ];
 
     for (const b of buckets) {
@@ -143,9 +145,10 @@ export const AlgorithmGridWorkspace: React.FC<AlgorithmGridWorkspaceProps> = ({
     },
     { key: 'stages', label: 'แผนที่ 7 ขั้น' },
     { key: 'beginner', label: 'พื้นฐาน' },
-    { key: 'f2l', label: 'F2L' },
-    { key: 'oll', label: 'OLL' },
+    { key: 'f2l', label: 'F2L (41)' },
+    { key: 'oll', label: 'OLL (57)' },
     { key: 'pll', label: 'PLL (21)' },
+    { key: 'pattern', label: 'ลวดลาย' },
     { key: 'notation', label: 'รหัสหมุน 3D' },
     {
       key: 'favorites',

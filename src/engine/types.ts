@@ -64,7 +64,7 @@ export interface SolveResult {
 
 export interface AlgorithmEntry {
   id: string;
-  category: 'notation' | 'beginner' | 'f2l' | 'oll' | 'pll';
+  category: 'notation' | 'beginner' | 'f2l' | 'oll' | 'pll' | 'pattern';
   name: string;
   nameTh: string;
   moves: string;
