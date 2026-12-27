@@ -28,6 +28,7 @@ import {
   type Cube3DViewerHandle,
 } from './components/Cube3DViewer';
 import { SpeedcubeTimerPanel } from './components/SpeedcubeTimerPanel';
+import { MoveHoverTooltip3D, useMoveHoverTooltip } from './components/MoveHoverTooltip3D';
 import { StepControllerPanel } from './components/StepControllerPanel';
 import { solveBeginnerLayerByLayer } from './engine/beginnerSolver';
 import {
@@ -139,6 +140,11 @@ export function App() {
   );
   const [activeNotationSymbol, setActiveNotationSymbol] = useState<string | null>(null);
   const [lastPreviewArrow, setLastPreviewArrow] = useState<string | null>(null);
+  const {
+    hoverState: quickPadHover,
+    showTooltip: showQuickPadTooltip,
+    hideTooltip: hideQuickPadTooltip,
+  } = useMoveHoverTooltip();
 
   const transitionSeqRef = useRef(0);
   const [transitionEvent, setTransitionEvent] = useState<{
@@ -1064,6 +1070,14 @@ export function App() {
                               key={mv}
                               type="button"
                               onClick={() => handleTestNotationMove(mv)}
+                              onMouseEnter={(e) =>
+                                showQuickPadTooltip(e.currentTarget, {
+                                  move: mv,
+                                  hint: 'คลิกเพื่อทดสอบหมุนบน 3D',
+                                })
+                              }
+                              onMouseLeave={hideQuickPadTooltip}
+                              aria-label={`หมุนทดสอบ ${mv}`}
                               className="py-1.5 rounded-lg bg-slate-950 hover:bg-cyan-600 border border-slate-800 font-mono text-xs font-bold text-amber-300 hover:text-white transition cursor-pointer"
                             >
                               {mv}
@@ -1071,6 +1085,7 @@ export function App() {
                           )
                         )}
                       </div>
+                      <MoveHoverTooltip3D state={quickPadHover} />
                     </div>
                   </div>
                 )}

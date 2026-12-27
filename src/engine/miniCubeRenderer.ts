@@ -210,9 +210,9 @@ class SharedMiniCubePool {
         return;
       }
       dimOutsideActiveSlice = !spec.isWholeCube;
-      const moveDur = spec.quarters === 2 ? 980 : 760;
-      const prePause = 280;
-      const postPause = 620;
+      const moveDur = spec.quarters === 2 ? 960 : 740;
+      const prePause = 180;
+      const postPause = 580;
       const cycle = prePause + moveDur + postPause;
       const elapsed = (now - task.startTime) % cycle;
 

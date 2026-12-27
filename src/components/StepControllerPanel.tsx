@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React, { useEffect, useMemo } from 'react';
 import {
   CheckCircle2,
   ChevronLeft,
@@ -13,6 +13,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import type { SolveResult, SolveStep } from '../engine/types';
+import { MoveHoverTooltip3D, useMoveHoverTooltip } from './MoveHoverTooltip3D';
 
 interface StepControllerPanelProps {
   solveResult: SolveResult | null;
@@ -75,6 +76,11 @@ export const StepControllerPanel: React.FC<StepControllerPanelProps> = ({
 
   const displayStep = upcomingStep ?? activeStep;
   const isFinished = total > 0 && currentStepIdx >= total - 1;
+  const { hoverState, showTooltip, hideTooltip } = useMoveHoverTooltip();
+
+  useEffect(() => {
+    hideTooltip();
+  }, [solveResult, hideTooltip]);
 
   if (!solveResult) {
     return (
@@ -245,7 +251,18 @@ export const StepControllerPanel: React.FC<StepControllerPanelProps> = ({
                 <div className="text-xs font-semibold text-white">
                   {upcomingStep.substepTitle}
                 </div>
-                <div className="shrink-0 px-3 py-1 rounded-xl bg-cyan-500/20 border border-cyan-400/50 font-mono text-base font-bold text-amber-300 shadow-inner">
+                <div
+                  onMouseEnter={(e) =>
+                    showTooltip(e.currentTarget, {
+                      move: upcomingStep.move,
+                      stepBadge: `ขั้น ${Math.min(total, currentStepIdx + 2)}/${total}`,
+                      subtitle: upcomingStep.substepTitle,
+                      hint: 'ตัวอย่างการหมุน 3D ของขั้นถัดไป',
+                    })
+                  }
+                  onMouseLeave={hideTooltip}
+                  className="shrink-0 px-3 py-1 rounded-xl bg-cyan-500/20 border border-cyan-400/50 font-mono text-base font-bold text-amber-300 shadow-inner cursor-help"
+                >
                   {upcomingStep.move}
                 </div>
               </div>
@@ -371,7 +388,16 @@ export const StepControllerPanel: React.FC<StepControllerPanelProps> = ({
                 key={s.index}
                 type="button"
                 onClick={() => onJumpToStep(idx)}
-                title={`${idx + 1}. ${s.move} — ${s.substepTitle}`}
+                onMouseEnter={(e) =>
+                  showTooltip(e.currentTarget, {
+                    move: s.move,
+                    stepBadge: `ขั้น ${idx + 1}/${total}`,
+                    subtitle: s.substepTitle,
+                    hint: 'คลิกเพื่อกระโดดไปดูขั้นนี้บน 3D',
+                  })
+                }
+                onMouseLeave={hideTooltip}
+                aria-label={`${idx + 1}. ${s.move} — ${s.substepTitle}`}
                 className={`px-2 py-1 rounded-md font-mono text-xs font-semibold border transition cursor-pointer ${
                   isNext
                     ? 'bg-amber-400 text-slate-950 border-amber-300 ring-2 ring-amber-400/40 scale-105'
@@ -386,6 +412,8 @@ export const StepControllerPanel: React.FC<StepControllerPanelProps> = ({
           })}
         </div>
       </div>
+
+      <MoveHoverTooltip3D state={hoverState} />
     </div>
   );
 };

@@ -3,6 +3,7 @@ import {
   applyMoves,
   createSolvedCube,
   cubeToFacelets,
+  describeMoveTh,
   faceletsToCube,
   generateRandomScramble,
   invertAlgorithm,
@@ -73,5 +74,16 @@ describe('3x3 Cube Model & Validator', () => {
     const resParity = validateFacelets(parity);
     expect(resParity.valid).toBe(false);
     expect(resParity.detailTh).toContain('Parity');
+  });
+
+  it('generates clean Thai descriptions without duplicate prefixes for all move notations', () => {
+    const allBases = ['R', 'L', 'U', 'D', 'F', 'B', 'M', 'E', 'S', 'x', 'y', 'z', 'r', 'l', 'u', 'd', 'f', 'b'];
+    for (const base of allBases) {
+      for (const suffix of ['', "'", '2', "2'"]) {
+        const desc = describeMoveTh(`${base}${suffix}`);
+        expect(desc).toBeTruthy();
+        expect(desc).not.toContain('หมุนหมุน');
+      }
+    }
   });
 });

@@ -11,6 +11,8 @@ interface LiveMiniCube3DProps {
   cameraView?: 'default' | 'bottom-front';
   size?: number;
   badgeText?: string;
+  /** Register immediately without waiting for IntersectionObserver (ideal for hover tooltips). */
+  eager?: boolean;
 }
 
 export const LiveMiniCube3D: React.FC<LiveMiniCube3DProps> = ({
@@ -19,6 +21,7 @@ export const LiveMiniCube3D: React.FC<LiveMiniCube3DProps> = ({
   cameraView = 'default',
   size = 148,
   badgeText,
+  eager = false,
 }) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const parsedMoves = useMemo(() => parseMovesForMiniCube(moves), [moves]);
@@ -34,6 +37,13 @@ export const LiveMiniCube3D: React.FC<LiveMiniCube3DProps> = ({
       cameraView,
       startTime: performance.now(),
     };
+
+    if (eager) {
+      sharedMiniCubePool.register(task);
+      return () => {
+        sharedMiniCubePool.unregister(task);
+      };
+    }
 
     let registered = false;
 
@@ -60,7 +70,7 @@ export const LiveMiniCube3D: React.FC<LiveMiniCube3DProps> = ({
         sharedMiniCubePool.unregister(task);
       }
     };
-  }, [parsedMoves, mode, cameraView]);
+  }, [parsedMoves, mode, cameraView, eager]);
 
   const isDoubleNotation = mode === 'notation' && moves.includes('2');
   const displayBadge = badgeText ?? (isDoubleNotation ? '180°' : undefined);
