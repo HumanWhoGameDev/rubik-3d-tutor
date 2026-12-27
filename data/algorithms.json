@@ -1,0 +1,542 @@
+{
+  "version": "1.0.0",
+  "updatedAt": "2026-12-27",
+  "source": "github-backend-catalog",
+  "notations": [
+    { "symbol": "R", "titleTh": "ขวา ตามเข็ม", "faceTh": "หน้าขวา (Right)", "directionTh": "หมุนขึ้น (ตามเข็มเมื่อมองจากด้านขวา)", "degrees": 90, "category": "basic" },
+    { "symbol": "R'", "titleTh": "ขวา ทวนเข็ม", "faceTh": "หน้าขวา (Right)", "directionTh": "หมุนลง (ทวนเข็มเมื่อมองจากด้านขวา)", "degrees": 90, "category": "basic" },
+    { "symbol": "R2", "titleTh": "ขวา 180°", "faceTh": "หน้าขวา (Right)", "directionTh": "หมุน 2 ครั้ง (180 องศา)", "degrees": 180, "category": "basic" },
+    { "symbol": "L", "titleTh": "ซ้าย ตามเข็ม", "faceTh": "หน้าซ้าย (Left)", "directionTh": "หมุนลง (ตามเข็มเมื่อมองจากด้านซ้าย)", "degrees": 90, "category": "basic" },
+    { "symbol": "L'", "titleTh": "ซ้าย ทวนเข็ม", "faceTh": "หน้าซ้าย (Left)", "directionTh": "หมุนขึ้น (ทวนเข็มเมื่อมองจากด้านซ้าย)", "degrees": 90, "category": "basic" },
+    { "symbol": "L2", "titleTh": "ซ้าย 180°", "faceTh": "หน้าซ้าย (Left)", "directionTh": "หมุน 2 ครั้ง (180 องศา)", "degrees": 180, "category": "basic" },
+    { "symbol": "U", "titleTh": "บน ตามเข็ม", "faceTh": "ชั้นบน (Up)", "directionTh": "ปัดไปทางซ้าย (ตามเข็มเมื่อมองจากด้านบน)", "degrees": 90, "category": "basic" },
+    { "symbol": "U'", "titleTh": "บน ทวนเข็ม", "faceTh": "ชั้นบน (Up)", "directionTh": "ปัดไปทางขวา (ทวนเข็มเมื่อมองจากด้านบน)", "degrees": 90, "category": "basic" },
+    { "symbol": "U2", "titleTh": "บน 180°", "faceTh": "ชั้นบน (Up)", "directionTh": "หมุน 2 ครั้ง (180 องศา)", "degrees": 180, "category": "basic" },
+    { "symbol": "D", "titleTh": "ล่าง ตามเข็ม", "faceTh": "ชั้นล่าง (Down)", "directionTh": "ปัดไปทางขวา (ตามเข็มเมื่อมองจากด้านล่าง)", "degrees": 90, "category": "basic" },
+    { "symbol": "D'", "titleTh": "ล่าง ทวนเข็ม", "faceTh": "ชั้นล่าง (Down)", "directionTh": "ปัดไปทางซ้าย (ทวนเข็มเมื่อมองจากด้านล่าง)", "degrees": 90, "category": "basic" },
+    { "symbol": "D2", "titleTh": "ล่าง 180°", "faceTh": "ชั้นล่าง (Down)", "directionTh": "หมุน 2 ครั้ง (180 องศา)", "degrees": 180, "category": "basic" },
+    { "symbol": "F", "titleTh": "หน้า ตามเข็ม", "faceTh": "ด้านหน้า (Front)", "directionTh": "หมุนตามเข็มนาฬิกาด้านที่หันเข้าหาตัว", "degrees": 90, "category": "basic" },
+    { "symbol": "F'", "titleTh": "หน้า ทวนเข็ม", "faceTh": "ด้านหน้า (Front)", "directionTh": "หมุนทวนเข็มนาฬิกาด้านที่หันเข้าหาตัว", "degrees": 90, "category": "basic" },
+    { "symbol": "F2", "titleTh": "หน้า 180°", "faceTh": "ด้านหน้า (Front)", "directionTh": "หมุน 2 ครั้ง (180 องศา)", "degrees": 180, "category": "basic" },
+    { "symbol": "B", "titleTh": "หลัง ตามเข็ม", "faceTh": "ด้านหลัง (Back)", "directionTh": "ตามเข็มเมื่อมองจากด้านหลัง (ซ้าย-ขวาตรงข้าม F)", "degrees": 90, "category": "basic" },
+    { "symbol": "B'", "titleTh": "หลัง ทวนเข็ม", "faceTh": "ด้านหลัง (Back)", "directionTh": "ทวนเข็มเมื่อมองจากด้านหลัง", "degrees": 90, "category": "basic" },
+    { "symbol": "B2", "titleTh": "หลัง 180°", "faceTh": "ด้านหลัง (Back)", "directionTh": "หมุน 2 ครั้ง (180 องศา)", "degrees": 180, "category": "basic" },
+    { "symbol": "M", "titleTh": "แกนกลางซ้าย-ขวา", "faceTh": "แถวกลาง (Middle)", "directionTh": "หมุนลงทิศเดียวกับ L (ใช้บ่อยใน H-Perm / Z-Perm)", "degrees": 90, "category": "slice" },
+    { "symbol": "M'", "titleTh": "แกนกลางขึ้น", "faceTh": "แถวกลาง (Middle)", "directionTh": "หมุนขึ้นทิศเดียวกับ R (ใช้นิ้วนางดันหลังขึ้น)", "degrees": 90, "category": "slice" },
+    { "symbol": "M2", "titleTh": "แกนกลาง 180°", "faceTh": "แถวกลาง (Middle)", "directionTh": "หมุนแถวกลาง 180 องศา", "degrees": 180, "category": "slice" },
+    { "symbol": "r", "titleTh": "2 ชั้นขวา", "faceTh": "ขวา + กลาง (Rw)", "directionTh": "หมุน 2 แถวขวาพร้อมกันขึ้น", "degrees": 90, "category": "wide" },
+    { "symbol": "r'", "titleTh": "2 ชั้นขวาลง", "faceTh": "ขวา + กลาง (Rw')", "directionTh": "หมุน 2 แถวขวาพร้อมกันลง", "degrees": 90, "category": "wide" },
+    { "symbol": "u", "titleTh": "2 ชั้นบน", "faceTh": "บน + กลาง (Uw)", "directionTh": "หมุน 2 ชั้นบนพร้อมกันตามเข็ม", "degrees": 90, "category": "wide" },
+    { "symbol": "f", "titleTh": "2 ชั้นหน้า", "faceTh": "หน้า + กลาง (Fw)", "directionTh": "หมุน 2 ชั้นหน้าพร้อมกันตามเข็ม", "degrees": 90, "category": "wide" },
+    { "symbol": "x", "titleTh": "พลิกทั้งลูกขึ้น", "faceTh": "ทั้งลูก (Cube X)", "directionTh": "พลิกลูกบาศก์ทั้งลูกในทิศเดียวกับ R", "degrees": 90, "category": "rotation" },
+    { "symbol": "y", "titleTh": "หมุนทั้งลูกซ้าย", "faceTh": "ทั้งลูก (Cube Y)", "directionTh": "หมุนลูกบาศก์ทั้งลูกแนวนอนทิศเดียวกับ U", "degrees": 90, "category": "rotation" },
+    { "symbol": "y'", "titleTh": "หมุนทั้งลูกขวา", "faceTh": "ทั้งลูก (Cube Y')", "directionTh": "หมุนลูกบาศก์ทั้งลูกแนวนอนทิศเดียวกับ U'", "degrees": 90, "category": "rotation" },
+    { "symbol": "z", "titleTh": "เอียงทั้งลูกตามเข็ม", "faceTh": "ทั้งลูก (Cube Z)", "directionTh": "เอียงลูกบาศก์ทั้งลูกตามเข็มทิศเดียวกับ F", "degrees": 90, "category": "rotation" }
+  ],
+  "stages": [
+    {
+      "id": 1,
+      "titleTh": "1. กากบาทขาว (White Cross)",
+      "subtitleTh": "ฐานชั้นที่ 1",
+      "goalTh": "สร้างกากบาทสีขาวที่ฐานล่าง โดยสีด้านข้างของขอบทั้ง 4 ชิ้นต้องตรงกับจุดศูนย์กลางด้านข้างด้วย",
+      "keyFormula": "ไม่ต้องท่องสูตร — เน้นนำขอบขาวมาตรงกลางแล้วพลิกลง D"
+    },
+    {
+      "id": 2,
+      "titleTh": "2. มุมขาวชั้นที่ 1 (White Corners)",
+      "subtitleTh": "ปิดชั้นที่ 1 สมบูรณ์",
+      "goalTh": "เก็บมุมสีขาวทั้ง 4 มุมลงชั้นล่างให้สีขาวเต็มหน้าและสีข้างเรียงเป็นตัว T คว่ำ",
+      "keyFormula": "R U R' U' / U R U' R' / R U2 R' U' R U R'"
+    },
+    {
+      "id": 3,
+      "titleTh": "3. ขอบชั้นที่ 2 (Middle Layer Edges)",
+      "subtitleTh": "ทำชั้นที่ 2 เต็มรอบ",
+      "goalTh": "ใส่ชิ้นขอบ 4 ชิ้น (ที่ไม่มีสีเหลือง) ลงช่องกลางด้านซ้ายและขวา",
+      "keyFormula": "ขวา: U R U' R' U' F' U F | ซ้าย: U' L' U L U F U' F'"
+    },
+    {
+      "id": 4,
+      "titleTh": "4. กากบาทเหลือง (Yellow Cross)",
+      "subtitleTh": "ชั้นสุดท้าย — ขั้นที่ 1",
+      "goalTh": "ทำให้เกิดกากบาทสีเหลืองที่หน้าบน (จากกรณี จุด → ตัว L → เส้นตรง → กากบาท)",
+      "keyFormula": "เส้นตรง/จุด: F R U R' U' F' | ตัว L: F U R U' R' F'"
+    },
+    {
+      "id": 5,
+      "titleTh": "5. จัดสีขอบเหลือง (Align Yellow Edges)",
+      "subtitleTh": "ชั้นสุดท้าย — ขั้นที่ 2",
+      "goalTh": "เรียงขอบชั้นบนให้สีข้างตรงกับจุดศูนย์กลางครบทั้ง 4 ด้าน",
+      "keyFormula": "R U R' U R U2 R' (Sune)"
+    },
+    {
+      "id": 6,
+      "titleTh": "6. จัดตำแหน่งมุมเหลือง (Position Corners)",
+      "subtitleTh": "ชั้นสุดท้าย — ขั้นที่ 3",
+      "goalTh": "ย้ายมุมชั้นบนทั้ง 4 มุมให้อยู่ในช่องที่สีถูกต้องตรงตามด้านข้าง (ยังไม่จำเป็นต้องหงายเหลือง)",
+      "keyFormula": "U R U' L' U R' U' L (Niklas)"
+    },
+    {
+      "id": 7,
+      "titleTh": "7. พลิกมุมเหลืองปิดเกม (Orient Corners)",
+      "subtitleTh": "ชั้นสุดท้าย — ขั้นสุดท้าย",
+      "goalTh": "พลิกมุมเหลืองที่เหลืออยู่กับที่ทีละมุมโดยหมุนเฉพาะ U เปลี่ยนมุม แล้วปิดจ๊อบ!",
+      "keyFormula": "R' D' R D (ทำซ้ำ 2 หรือ 4 รอบต่อมุม)"
+    }
+  ],
+  "algorithms": [
+    {
+      "id": "beg-right-trigger",
+      "category": "beginner",
+      "name": "Right Trigger (Sexy Move)",
+      "nameTh": "สูตรมือขวาพื้นฐาน (ชั้น 1)",
+      "moves": "R U R' U'",
+      "triggerHint": "(R U R' U')",
+      "whenToUseTh": "ใช้เก็บมุมขาวชั้นที่ 1 หรือดันมุมที่อยู่ผิดด้านขึ้นมาด้านบน",
+      "tipsTh": "ฝึกชุด 4 จังหวะนี้ให้คล่องมือ เพราะใช้ต่อยอดได้ทั้งชั้น 1, F2L และ OLL",
+      "difficulty": "เริ่มต้น"
+    },
+    {
+      "id": "beg-left-trigger",
+      "category": "beginner",
+      "name": "Left Trigger",
+      "nameTh": "สูตรมือซ้ายพื้นฐาน (ชั้น 1)",
+      "moves": "L' U' L U",
+      "triggerHint": "(L' U' L U)",
+      "whenToUseTh": "เหมือนสูตรมือขวาแต่ใช้ฝั่งซ้าย เวลามุมอยู่ทางหน้า-ซ้าย",
+      "tipsTh": "สมมาตรกับ R U R' U' แบบกระจกเงา",
+      "difficulty": "เริ่มต้น"
+    },
+    {
+      "id": "beg-corner-top",
+      "category": "beginner",
+      "name": "Top-Facing White Corner",
+      "nameTh": "ใส่มุมชั้น 1 กรณีขาวหงายขึ้นบน",
+      "moves": "R U2 R' U' R U R'",
+      "triggerHint": "(R U2 R') U' (R U R')",
+      "whenToUseTh": "เมื่อมุมขาวอยู่เหนือช่องเป้าหมาย (URF) แต่สีขาวหงายชี้ขึ้นฟ้า",
+      "tipsTh": "พลิกสีขาวให้หันออกด้านข้างในจังหวะแรกแล้วเสียบลงทันที",
+      "difficulty": "เริ่มต้น"
+    },
+    {
+      "id": "beg-mid-right",
+      "category": "beginner",
+      "name": "Middle Layer Right Insert",
+      "nameTh": "ใส่ขอบชั้นที่ 2 ไปด้านขวา",
+      "moves": "U R U' R' U' F' U F",
+      "triggerHint": "U (R U' R') (U' F' U F)",
+      "whenToUseTh": "จับคู่สีหน้าขอบตรงกับจุดกลางแล้ว สีด้านบนตรงกับหน้าขวา",
+      "tipsTh": "จำง่ายๆ: หนีไปซ้าย (U) → ยกขวาจับคู่มุมขาว → ใส่กลับทางด้านหน้า",
+      "difficulty": "เริ่มต้น"
+    },
+    {
+      "id": "beg-mid-left",
+      "category": "beginner",
+      "name": "Middle Layer Left Insert",
+      "nameTh": "ใส่ขอบชั้นที่ 2 ไปด้านซ้าย",
+      "moves": "U' L' U L U F U' F'",
+      "triggerHint": "U' (L' U L) (U F U' F')",
+      "whenToUseTh": "จับคู่สีหน้าขอบตรงกับจุดกลางแล้ว สีด้านบนตรงกับหน้าซ้าย",
+      "tipsTh": "สมมาตรซ้ายของสูตรใส่ขอบขวา: หนีไปขวา (U') แล้วค่อยเก็บเข้าซ้าย",
+      "difficulty": "เริ่มต้น"
+    },
+    {
+      "id": "beg-ycross-line",
+      "category": "beginner",
+      "name": "Yellow Cross (Line / Dot)",
+      "nameTh": "สร้างกากบาทเหลือง (กรณีเส้นตรง/จุด)",
+      "moves": "F R U R' U' F'",
+      "triggerHint": "F (R U R' U') F'",
+      "whenToUseTh": "วางเส้นตรงเหลืองในแนวนอน แล้วกด F + Sexy Move + F'",
+      "tipsTh": "ถ้าเริ่มจากจุดกลาง ไม่มีขอบเหลืองเลย ให้ใช้สูตรนี้ก่อน 1 รอบ",
+      "difficulty": "เริ่มต้น"
+    },
+    {
+      "id": "beg-ycross-hook",
+      "category": "beginner",
+      "name": "Yellow Cross (L-Shape Shortcut)",
+      "nameTh": "สร้างกากบาทเหลือง (กรณีรูปตัว L)",
+      "moves": "F U R U' R' F'",
+      "triggerHint": "F (U R U' R') F'",
+      "whenToUseTh": "วางรูปตัว L ไว้ที่มุมหลัง-ซ้าย (9 นาฬิกา) แล้วกดสูตรรอบเดียวจบ",
+      "tipsTh": "ย่อเวลาจาก 2 รอบเหลือรอบเดียว ถ้าจำสลับกับสูตรเส้นตรงไม่ได้ ให้กดสูตรเส้นตรงซ้ำ 2 รอบแทนได้",
+      "difficulty": "เริ่มต้น"
+    },
+    {
+      "id": "beg-sune",
+      "category": "beginner",
+      "name": "Sune (Edge Cycle / OLL 27)",
+      "nameTh": "Sune — เรียงสีขอบเหลืองชั้น 3",
+      "moves": "R U R' U R U2 R'",
+      "triggerHint": "(R U R') U (R U2 R')",
+      "whenToUseTh": "วางขอบ 2 ด้านที่สีตรงแล้วไว้ด้านหลัง (B) และขวา (R) เพื่อสลับอีก 2 ขอบ",
+      "tipsTh": "หลังจบสูตร หมุน U อีก 1 ครั้งเพื่อเช็กว่าตรงครบ 4 ด้าน",
+      "difficulty": "เริ่มต้น"
+    },
+    {
+      "id": "beg-niklas",
+      "category": "beginner",
+      "name": "Niklas (Corner 3-Cycle)",
+      "nameTh": "Niklas — จัดตำแหน่งมุมเหลือง",
+      "moves": "U R U' L' U R' U' L",
+      "triggerHint": "U R U' L' U R' U' L",
+      "whenToUseTh": "วางมุมที่ตำแหน่งถูกต้องแล้วไว้ที่หน้า-ขวา (URF) แล้วหมุนสลับอีก 3 มุม",
+      "tipsTh": "ถ้าทำ 1 รอบยังไม่ครบ ให้ทำซ้ำอีกรอบ (สูงสุด 2 รอบ)",
+      "difficulty": "เริ่มต้น"
+    },
+    {
+      "id": "beg-orient-corner",
+      "category": "beginner",
+      "name": "Corner Twist Commutator",
+      "nameTh": "พลิกมุมเหลืองปิดเกม (ขั้นที่ 7)",
+      "moves": "R' D' R D",
+      "triggerHint": "(R' D' R D) × 2 หรือ × 4",
+      "whenToUseTh": "ทำซ้ำที่มุม URF จนสีเหลืองหงายขึ้น แล้วหมุนเฉพาะ U เพื่อพามุมถัดไปมาพลิกต่อ",
+      "tipsTh": "ห้ามหมุนทั้งลูกระหว่างขั้นนี้ และอย่าตกใจที่ 2 ชั้นล่างดูสลับกัน เพราะจะกลับมาตรงเองเมื่อครบทุกมุม",
+      "difficulty": "เริ่มต้น"
+    },
+
+    {
+      "id": "f2l-basic-right",
+      "category": "f2l",
+      "name": "F2L Case 1 (Right Insert)",
+      "nameTh": "F2L: เก็บคู่มุม-ขอบพร้อมกันด้านขวา",
+      "moves": "U R U' R'",
+      "whenToUseTh": "มุม-ขอบชั้นบนจับคู่แยกกันพร้อมเสียบลงช่องหน้า-ขวา (FR)",
+      "tipsTh": "เป็นจังหวะพื้นฐานที่สุดของ F2L",
+      "difficulty": "กลาง"
+    },
+    {
+      "id": "f2l-basic-front",
+      "category": "f2l",
+      "name": "F2L Case 2 (Front Insert)",
+      "nameTh": "F2L: เก็บคู่มุม-ขอบจากด้านหน้า",
+      "moves": "U' F' U F",
+      "whenToUseTh": "คู่ F2L ต่อกันอยู่บน U พร้อมเสียบลงด้านหน้า",
+      "tipsTh": "หรือพลิกมุม y' แล้วใช้ L' U' L",
+      "difficulty": "กลาง"
+    },
+    {
+      "id": "f2l-pair-connected",
+      "category": "f2l",
+      "name": "F2L Case 3 (Pair Connected)",
+      "nameTh": "F2L: คู่มุม-ขอบติดกันแล้วพร้อมลงตรงๆ",
+      "moves": "R U R'",
+      "whenToUseTh": "เมื่อมุมกับขอบเชื่อมสีตรงกันแล้วด้านบน ให้เก็บลง FR ใน 3 จังหวะ",
+      "tipsTh": "ระวังไม่ให้ช่อง FR เสียหายก่อนเก็บ",
+      "difficulty": "กลาง"
+    },
+    {
+      "id": "f2l-top-white",
+      "category": "f2l",
+      "name": "F2L Case 4 (White Top Pair)",
+      "nameTh": "F2L: สีขาวชี้ขึ้นบน จัดคู่แล้วเก็บ",
+      "moves": "R U2 R' U' R U R'",
+      "whenToUseTh": "สีขาวของมุมชี้ขึ้นบนและขอบอยู่ตำแหน่งด้านหลังพร้อมจับคู่",
+      "tipsTh": "ชุดเดียวกับท่าพลิกมุมขาวขั้นพื้นฐาน แต่ได้ทั้งมุมและขอบพร้อมกัน",
+      "difficulty": "กลาง"
+    },
+    {
+      "id": "f2l-split-pair",
+      "category": "f2l",
+      "name": "F2L Case 5 (Split & Insert)",
+      "nameTh": "F2L: แยกคู่ที่ติดกันผิดด้านแล้วประกอบใหม่",
+      "moves": "R U' R' U2 F' U' F",
+      "whenToUseTh": "มุม-ขอบอยู่ติดกันด้านบนแต่สีด้านข้างไม่ตรงกัน",
+      "tipsTh": "ซ่อนมุมลงด้านล่างแล้วดึงขอบมาประกอบใหม่",
+      "difficulty": "กลาง"
+    },
+    {
+      "id": "f2l-corner-in-slot",
+      "category": "f2l",
+      "name": "F2L Case 6 (Corner in Slot)",
+      "nameTh": "F2L: มุมอยู่ในช่องแล้ว เหลือขอบข้างบน",
+      "moves": "U R U' R' U' F' U F",
+      "whenToUseTh": "มุมขาววางถูกที่แล้วใน DFR เหลือแค่ขอบชั้น 2",
+      "tipsTh": "เหมือนสูตรใส่ขอบชั้น 2 ในโหมดเริ่มต้น",
+      "difficulty": "กลาง"
+    },
+
+    {
+      "id": "oll-27-sune",
+      "category": "oll",
+      "name": "OLL 27 (Sune)",
+      "nameTh": "OLL 27 — Sune (กากบาทเหลือง + 1 มุม)",
+      "moves": "R U R' U R U2 R'",
+      "whenToUseTh": "กากบาทเหลืองครบแล้ว มีมุมหงายเหลือง 1 มุม (วางไว้มุมหน้า-ซ้าย)",
+      "tipsTh": "สูตร OLL ที่ใช้บ่อยที่สุดในโลก",
+      "difficulty": "กลาง"
+    },
+    {
+      "id": "oll-26-antisune",
+      "category": "oll",
+      "name": "OLL 26 (Anti-Sune)",
+      "nameTh": "OLL 26 — Anti-Sune",
+      "moves": "R U2 R' U' R U' R'",
+      "whenToUseTh": "กากบาทเหลืองครบ มี 1 มุมหงายเหลือง (วางไว้หลัง-ขวา หรือมุมชี้ขวา)",
+      "tipsTh": "เป็นท่าย้อนกลับของ Sune",
+      "difficulty": "กลาง"
+    },
+    {
+      "id": "oll-21-h",
+      "category": "oll",
+      "name": "OLL 21 (H / Double Sune)",
+      "nameTh": "OLL 21 — รูปตัว H (ไฟหน้า 2 คู่)",
+      "moves": "F R U R' U' R U R' U' R U R' U' F'",
+      "whenToUseTh": "กากบาทเหลืองครบ ไม่มีมุมหงายเลย และมีสีเหลืองหันหน้า-หลังคู่ละ 2 ดวง",
+      "tipsTh": "จำง่ายสุด: F + (Sexy Move × 3) + F'",
+      "difficulty": "กลาง"
+    },
+    {
+      "id": "oll-22-pi",
+      "category": "oll",
+      "name": "OLL 22 (Pi / Bruno)",
+      "nameTh": "OLL 22 — รูป Pi (ไฟหน้า 1 ด้าน + ข้าง 2)",
+      "moves": "R U2 R2 U' R2 U' R2 U2 R",
+      "whenToUseTh": "ไม่มีมุมหงายเหลือง ด้านซ้ายมีไฟหน้าเหลือง 2 ดวง ขวาชี้แยกหน้า-หลัง",
+      "tipsTh": "กด R2 ต่อเนื่องด้วยนิ้วขวาไวมาก",
+      "difficulty": "กลาง"
+    },
+    {
+      "id": "oll-23-u",
+      "category": "oll",
+      "name": "OLL 23 (Headlights / U)",
+      "nameTh": "OLL 23 — ไฟหน้ารถคู่หน้า",
+      "moves": "R2 D R' U2 R D' R' U2 R'",
+      "whenToUseTh": "หงายแล้ว 2 มุมด้านหลัง เหลือ 2 มุมด้านหน้าชี้มาหาตัว (ไฟหน้า)",
+      "tipsTh": "วางไฟหน้ารถชี้เข้าหาตัวแล้วทำตามสูตร",
+      "difficulty": "โปร"
+    },
+    {
+      "id": "oll-24-t",
+      "category": "oll",
+      "name": "OLL 24 (Chameleon / T)",
+      "nameTh": "OLL 24 — มุมหงาย 2 ด้านซ้ายชี้แยกหน้า-หลัง",
+      "moves": "r U R' U' r' F R F'",
+      "whenToUseTh": "หงายแล้ว 2 มุมด้านขวา ส่วน 2 มุมด้านซ้ายชี้หน้าและหลัง",
+      "tipsTh": "ใช้ r (2 ชั้นขวา) ในจังหวะแรกและท้าย",
+      "difficulty": "โปร"
+    },
+    {
+      "id": "oll-25-l",
+      "category": "oll",
+      "name": "OLL 25 (Bowtie / L)",
+      "nameTh": "OLL 25 — โบว์ไท (2 มุมแนวทแยง)",
+      "moves": "F' r U R' U' r' F R",
+      "whenToUseTh": "หงาย 2 มุมทแยงกัน วางให้เหลืองที่ไม่หงายชี้เข้าหาตัวที่ด้านหน้า-ซ้าย",
+      "tipsTh": "คล้ายสูตร T-case แต่ย้าย F' มาไว้ต้นสูตร",
+      "difficulty": "โปร"
+    },
+
+    {
+      "id": "pll-ua",
+      "category": "pll",
+      "name": "Ua Perm",
+      "nameTh": "PLL: Ua Perm (วนขอบ 3 ชิ้นทวนเข็ม)",
+      "moves": "R U' R U R U R U' R' U' R2",
+      "whenToUseTh": "มุมครบแล้ว เหลือขอบ 3 ด้านสลับกันทวนเข็ม (วางด้านเต็มไว้ด้านหลัง)",
+      "tipsTh": "มีเวอร์ชัน M2 ด้วย: R2 U' R' U' R U R U R U' R",
+      "difficulty": "กลาง"
+    },
+    {
+      "id": "pll-ub",
+      "category": "pll",
+      "name": "Ub Perm",
+      "nameTh": "PLL: Ub Perm (วนขอบ 3 ชิ้นตามเข็ม)",
+      "moves": "R2 U R U R' U' R' U' R' U R'",
+      "whenToUseTh": "มุมครบแล้ว เหลือขอบ 3 ด้านสลับกันตามเข็ม (วางด้านเต็มไว้ด้านหลัง)",
+      "tipsTh": "ฝึกคู่กับ Ua Perm จะจบ 2-Look PLL ได้ทุกกรณี",
+      "difficulty": "กลาง"
+    },
+    {
+      "id": "pll-h",
+      "category": "pll",
+      "name": "H Perm",
+      "nameTh": "PLL: H Perm (สลับขอบคู่ตรงข้ามทั้ง 2 คู่)",
+      "moves": "M2 U M2 U2 M2 U M2",
+      "whenToUseTh": "มุมครบแล้ว ขอบหน้า-หลังสลับกัน และขอบซ้าย-ขวาตรงข้ามสลับกัน",
+      "tipsTh": "กดง่ายและเร็วที่สุดในตระกูล PLL ใช้แค่นิ้วนางดีด M2",
+      "difficulty": "กลาง"
+    },
+    {
+      "id": "pll-z",
+      "category": "pll",
+      "name": "Z Perm",
+      "nameTh": "PLL: Z Perm (สลับขอบคู่เฉียง)",
+      "moves": "M' U M2 U M2 U M' U2 M2",
+      "whenToUseTh": "มุมครบแล้ว ขอบหน้า-ขวา และ ซ้าย-หลัง สลับกัน",
+      "tipsTh": "จับแนวเฉียงที่ต้องการสลับให้อยู่ด้าน หน้า-ขวา",
+      "difficulty": "กลาง"
+    },
+    {
+      "id": "pll-t",
+      "category": "pll",
+      "name": "T Perm",
+      "nameTh": "PLL: T Perm (สูตรยอดนิยมสลับมุม+ขอบ)",
+      "moves": "R U R' U' R' F R2 U' R' U' R U R' F'",
+      "whenToUseTh": "มีไฟหน้าด้านซ้าย และแท่ง 2 ชิ้นต่อกันด้านหลัง-หน้า สลับมุมขวาคู่ + ขอบซ้าย-ขวา",
+      "tipsTh": "สูตร PLL ที่นักแข่งใช้บ่อยมากและต่อยอดจาก Sexy Move ได้ง่าย",
+      "difficulty": "กลาง"
+    },
+    {
+      "id": "pll-jb",
+      "category": "pll",
+      "name": "Jb Perm",
+      "nameTh": "PLL: Jb Perm (บล็อกยาวซ้าย + สลับขวา)",
+      "moves": "R U R' F' R U R' U' R' F R2 U' R' U'",
+      "whenToUseTh": "มีแถบเต็ม 3 ช่องด้านซ้าย (L) สลับมุมขวาคู่กับขอบหน้า-ขวา",
+      "tipsTh": "เหมือน T Perm ที่ย้ายจังหวะ R U R' F' มาขึ้นต้น",
+      "difficulty": "กลาง"
+    },
+    {
+      "id": "pll-ja",
+      "category": "pll",
+      "name": "Ja Perm",
+      "nameTh": "PLL: Ja Perm (บล็อกยาวขวา/ซ้าย)",
+      "moves": "L' U' L F L' U' L U L F' L2 U L U",
+      "whenToUseTh": "สมมาตรด้านซ้ายของ Jb Perm",
+      "tipsTh": "หรือใช้ท่า R-gen: x R2 F R F' R U2 r' U r U2 x'",
+      "difficulty": "โปร"
+    },
+    {
+      "id": "pll-aa",
+      "category": "pll",
+      "name": "Aa Perm",
+      "nameTh": "PLL: Aa Perm (วนมุม 3 ชิ้น)",
+      "moves": "x R' U R' D2 R U' R' D2 R2 x'",
+      "whenToUseTh": "ขอบครบ (หรือเป็นบล็อก 2x2) มีไฟหน้ามุมอยู่ด้านหลัง วนมุม 3 ตัว",
+      "tipsTh": "เอียงลูกขึ้น (x) ครั้งเดียวแล้วดีด D2 ด้วยนิ้วนาง",
+      "difficulty": "กลาง"
+    },
+    {
+      "id": "pll-ab",
+      "category": "pll",
+      "name": "Ab Perm",
+      "nameTh": "PLL: Ab Perm (วนมุม 3 ชิ้นย้อนกลับ)",
+      "moves": "x R2 D2 R U R' D2 R U' R x'",
+      "whenToUseTh": "ท่าย้อนกลับของ Aa Perm",
+      "tipsTh": "วางบล็อกมุม-ขอบ 2x2 ไว้ที่ด้านหลัง-ซ้ายหรือหน้า-ซ้ายตามมุมที่ตรง",
+      "difficulty": "กลาง"
+    },
+    {
+      "id": "pll-e",
+      "category": "pll",
+      "name": "E Perm",
+      "nameTh": "PLL: E Perm (สลับมุม 2 คู่ขนาน)",
+      "moves": "x' R U' R' D R U R' D' R U R' D R U' R' D' x",
+      "whenToUseTh": "ขอบถูกหมดแล้ว แต่มุมหน้า-หลังสลับกันเป็นคู่",
+      "tipsTh": "ไม่มีไฟหน้าสักด้าน เช็กให้ชัวร์ว่าขอบหน้าขวาตรงก่อนเอียง x'",
+      "difficulty": "โปร"
+    },
+    {
+      "id": "pll-y",
+      "category": "pll",
+      "name": "Y Perm",
+      "nameTh": "PLL: Y Perm (สลับมุมแนวทแยง + ขอบคู่)",
+      "moves": "F R U' R' U' R U R' F' R U R' U' R' F R F'",
+      "whenToUseTh": "สลับมุมแนวทแยง (URF <-> ULB) ใช้เป็น 2-Look PLL Corner ได้ด้วย",
+      "tipsTh": "จำง่าย: แบ่งเป็น 2 ท่อน OLL ที่คุ้นเคยต่อกัน",
+      "difficulty": "กลาง"
+    },
+    {
+      "id": "pll-f",
+      "category": "pll",
+      "name": "F Perm",
+      "nameTh": "PLL: F Perm (แถบเต็ม 1 ด้าน + สลับมุมขวา)",
+      "moves": "R' U' F' R U R' U' R' F R2 U' R' U' R U R' U R",
+      "whenToUseTh": "มีแถบเต็ม 3 ช่อง 1 ด้าน (วางไว้ซ้าย L) และมุมขวาไม่มีไฟหน้า",
+      "tipsTh": "ตรงกลางคือ T Perm ที่ใส่ R' U' F' นำหน้า",
+      "difficulty": "โปร"
+    },
+    {
+      "id": "pll-ra",
+      "category": "pll",
+      "name": "Ra Perm",
+      "nameTh": "PLL: Ra Perm",
+      "moves": "R U' R' U' R U R D R' U' R D' R' U2 R' U'",
+      "whenToUseTh": "มีไฟหน้าด้านซ้ายและบล็อก 2 ชิ้นติดกันอยู่ด้านหน้า-ขวา",
+      "tipsTh": "เช็กตำแหน่งบล็อก 2 ชิ้นเทียบกับไฟหน้าเพื่อแยก Ra/Rb",
+      "difficulty": "โปร"
+    },
+    {
+      "id": "pll-rb",
+      "category": "pll",
+      "name": "Rb Perm",
+      "nameTh": "PLL: Rb Perm",
+      "moves": "R' U2 R U2 R' F R U R' U' R' F' R2 U'",
+      "whenToUseTh": "มีไฟหน้าด้านหลังและบล็อก 2 ชิ้นด้านหน้า-ขวา",
+      "tipsTh": "ใช้การไหลของ R' U2 R U2 คล้าย Sune แล้วต่อ F R...",
+      "difficulty": "โปร"
+    },
+    {
+      "id": "pll-v",
+      "category": "pll",
+      "name": "V Perm",
+      "nameTh": "PLL: V Perm (บล็อก 2x2 ด้านหน้า-ซ้าย)",
+      "moves": "R' U R' U' y R' F' R2 U' R' U R' F R F",
+      "whenToUseTh": "มีมุม+ขอบ 2 คู่ต่อเป็นบล็อก 2x2 ที่มุมหน้า-ซ้าย (UFL) สลับแนวทแยง",
+      "tipsTh": "สังเกตบล็อก 2x2 ที่หัวมุมเดียวกับมุมตรงข้ามที่ไม่มีไฟหน้า",
+      "difficulty": "โปร"
+    },
+    {
+      "id": "pll-na",
+      "category": "pll",
+      "name": "Na Perm",
+      "nameTh": "PLL: Na Perm (บล็อกคู่ขนานขวา)",
+      "moves": "R U R' U R U R' F' R U R' U' R' F R2 U' R' U2 R U' R'",
+      "whenToUseTh": "ขอบและมุมตรงข้ามสลับกันทั้งหมด มีบล็อก 2 ชิ้นขวา-หน้าและซ้าย-หลัง",
+      "tipsTh": "โครงสร้างคือตั้งต้นด้วย R U R' U แล้วต่อ Jb Perm!",
+      "difficulty": "โปร"
+    },
+    {
+      "id": "pll-nb",
+      "category": "pll",
+      "name": "Nb Perm",
+      "nameTh": "PLL: Nb Perm (บล็อกคู่ขนานซ้าย)",
+      "moves": "R' U R U' R' F' U' F R U R' F R' F' R U' R",
+      "whenToUseTh": "สลับคู่ตรงข้ามสมมาตรกับ Na Perm",
+      "tipsTh": "สังเกตบล็อก 2 ชิ้นอยู่ด้านซ้าย-หน้าและขวา-หลัง",
+      "difficulty": "โปร"
+    },
+    {
+      "id": "pll-ga",
+      "category": "pll",
+      "name": "Ga Perm",
+      "nameTh": "PLL: Ga Perm",
+      "moves": "R2 U R' U R' U' R U' R2 D U' R' U R D'",
+      "whenToUseTh": "ไฟหน้าอยู่ซ้าย (L) และบล็อก 2 ชิ้นอยู่หน้า-ขวา",
+      "tipsTh": "กลุ่ม G Perm จำคู่ไฟหน้า + ตำแหน่งบล็อก 2 ชิ้น",
+      "difficulty": "โปร"
+    },
+    {
+      "id": "pll-gb",
+      "category": "pll",
+      "name": "Gb Perm",
+      "nameTh": "PLL: Gb Perm",
+      "moves": "R' U' R U D' R2 U R' U R U' R U' R2 D",
+      "whenToUseTh": "ไฟหน้าอยู่ซ้าย (L) และบล็อก 2 ชิ้นอยู่หลัง-ขวา",
+      "tipsTh": "เป็นท่าย้อนกลับของ Ga Perm",
+      "difficulty": "โปร"
+    },
+    {
+      "id": "pll-gc",
+      "category": "pll",
+      "name": "Gc Perm",
+      "nameTh": "PLL: Gc Perm",
+      "moves": "R2 U' R U' R U R' U R2 D' U R U' R' D",
+      "whenToUseTh": "ไฟหน้าอยู่ซ้าย (L) และบล็อก 2 ชิ้นอยู่หน้า-ซ้ายด้านหน้า",
+      "tipsTh": "ทำต่อด้วย D' U พร้อมกันทั้ง 2 มือ",
+      "difficulty": "โปร"
+    },
+    {
+      "id": "pll-gd",
+      "category": "pll",
+      "name": "Gd Perm",
+      "nameTh": "PLL: Gd Perm",
+      "moves": "R U R' U' D R2 U' R U' R' U R' U R2 D'",
+      "whenToUseTh": "ไฟหน้าอยู่ซ้าย (L) และบล็อก 2 ชิ้นอยู่ด้านหน้า-ขวา (ชี้ขวา)",
+      "tipsTh": "เป็นท่าย้อนกลับของ Gc Perm",
+      "difficulty": "โปร"
+    }
+  ]
+}

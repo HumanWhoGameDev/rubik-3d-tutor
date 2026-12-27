@@ -1,0 +1,7 @@
+name = "rubik-3d-tutor"
+compatibility_date = "2025-12-01"
+pages_build_output_dir = "dist"
+
+[vars]
+GITHUB_REPO = "HumanWhoGameDev/rubik-3d-tutor"
+GITHUB_BRANCH = "main"
